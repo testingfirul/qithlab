@@ -613,6 +613,21 @@
                 <i data-lucide="qr-code" class="w-4 h-4 text-lime-300"></i>
                 Buat QR Code
               </button>
+              <button type="button" data-tool-tab="sensor-blur" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-left">
+                <i data-lucide="eye-off" class="w-4 h-4 text-rose-300"></i>
+                Sensor / Blur Data
+              </button>
+              <button type="button" data-tool-tab="audio-trim" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-left">
+                <i data-lucide="audio-waveform" class="w-4 h-4 text-teal-300"></i>
+                Potong Audio / MP3
+              </button>
+              <button id="btnInstallPwa" type="button" class="hidden w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-left bg-[#d8ff4f]/15 text-[#d8ff4f] border border-[#d8ff4f]/35 hover:bg-[#d8ff4f] hover:text-[#0a0a0d] transition mt-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="smartphone" class="w-4 h-4"></i>
+                  Install App (Offline)
+                </span>
+                <span class="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#d8ff4f]/20">PWA</span>
+              </button>
             </div>
           </div>
 
@@ -797,10 +812,10 @@
             <span class="hidden sm:inline text-[10px] font-mono-code text-zinc-500">100% Lokal di Perangkat</span>
           </div>
           <button type="button" data-quick-tool="compress-pdf" class="text-[11px] font-bold text-[#d8ff4f] hover:underline shrink-0">
-            Lihat Semua (12) →
+            Lihat Semua (14) →
           </button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button type="button" data-quick-tool="compress-pdf" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-[#242430] hover:border-[#ffa575]/50 text-left transition">
             <i data-lucide="file-down" class="w-4 h-4 text-[#ffa575] shrink-0"></i>
             <span class="text-xs font-bold text-zinc-100 truncate">Kompres PDF</span>
@@ -813,6 +828,10 @@
             <i data-lucide="stamp" class="w-4 h-4 text-amber-400 shrink-0"></i>
             <span class="text-xs font-bold text-zinc-100 truncate">Watermark KTP</span>
           </button>
+          <button type="button" data-quick-tool="sensor-blur" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-[#242430] hover:border-rose-300/50 text-left transition">
+            <i data-lucide="eye-off" class="w-4 h-4 text-rose-300 shrink-0"></i>
+            <span class="text-xs font-bold text-zinc-100 truncate">Sensor Data</span>
+          </button>
           <button type="button" data-quick-tool="remove-bg" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-[#242430] hover:border-violet-400/50 text-left transition">
             <i data-lucide="eraser" class="w-4 h-4 text-violet-400 shrink-0"></i>
             <span class="text-xs font-bold text-zinc-100 truncate">Hapus BG</span>
@@ -820,6 +839,10 @@
           <button type="button" data-quick-tool="pas-foto" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-[#242430] hover:border-sky-400/50 text-left transition">
             <i data-lucide="crop" class="w-4 h-4 text-sky-400 shrink-0"></i>
             <span class="text-xs font-bold text-zinc-100 truncate">Crop Pas Foto</span>
+          </button>
+          <button type="button" data-quick-tool="audio-trim" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-[#242430] hover:border-teal-300/50 text-left transition">
+            <i data-lucide="audio-waveform" class="w-4 h-4 text-teal-300 shrink-0"></i>
+            <span class="text-xs font-bold text-zinc-100 truncate">Potong Audio</span>
           </button>
           <button type="button" data-quick-tool="qr-gen" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-[#242430] hover:border-[#d8ff4f]/50 text-left transition">
             <i data-lucide="qr-code" class="w-4 h-4 text-[#d8ff4f] shrink-0"></i>
@@ -1344,6 +1367,12 @@
           <button type="button" data-tool-pill="qr-gen" class="tool-pill-btn text-xs font-bold px-4 py-2 rounded-full bg-[#18181f] text-zinc-300 border border-[#282834] hover:text-white transition">
             Buat QR Code
           </button>
+          <button type="button" data-tool-pill="sensor-blur" class="tool-pill-btn text-xs font-bold px-4 py-2 rounded-full bg-[#18181f] text-zinc-300 border border-[#282834] hover:text-white transition">
+            Sensor / Blur Data
+          </button>
+          <button type="button" data-tool-pill="audio-trim" class="tool-pill-btn text-xs font-bold px-4 py-2 rounded-full bg-[#18181f] text-zinc-300 border border-[#282834] hover:text-white transition">
+            Potong Audio / MP3
+          </button>
         </div>
 
         <!-- PANEL 1: KOMPRES PDF -->
@@ -1380,6 +1409,24 @@
               <div class="text-xs font-bold text-white">Ekstrem</div>
               <p class="text-[11px] text-zinc-400 mt-0.5">Ukuran paling kecil untuk kirim cepat</p>
             </button>
+          </div>
+
+          <div class="rounded-2xl bg-[#111116] border border-[#242430] p-3 space-y-2">
+            <p class="text-[11px] font-bold text-zinc-300">Preset Target Ukuran (Siap Lamar Kerja / CPNS)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" data-pdf-level="target200" class="pdf-level-btn rounded-xl p-2.5 text-left bg-[#18181f] border border-[#282834] transition">
+                <div class="text-xs font-bold text-white">Maks 200 KB</div>
+                <p class="text-[10px] text-zinc-400 mt-0.5">Portal CPNS / SSCASN</p>
+              </button>
+              <button type="button" data-pdf-level="target500" class="pdf-level-btn rounded-xl p-2.5 text-left bg-[#18181f] border border-[#282834] transition">
+                <div class="text-xs font-bold text-white">Maks 500 KB</div>
+                <p class="text-[10px] text-zinc-400 mt-0.5">Berkas Lamaran Kerja</p>
+              </button>
+              <button type="button" data-pdf-level="target1000" class="pdf-level-btn rounded-xl p-2.5 text-left bg-[#18181f] border border-[#282834] transition">
+                <div class="text-xs font-bold text-white">Maks 1 MB</div>
+                <p class="text-[10px] text-zinc-400 mt-0.5">Kirim Email / HRD</p>
+              </button>
+            </div>
           </div>
 
           <p class="text-[11px] text-zinc-500">
@@ -1610,6 +1657,13 @@
                 <option value="800">800 px (Sangat Hemat)</option>
               </select>
             </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-semibold text-zinc-400">Target cepat:</span>
+            <button type="button" data-img-target="200" class="img-target-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#111116] text-zinc-300 border border-[#282834] hover:border-[#d8ff4f] transition">Maks 200 KB (Pas Foto/CPNS)</button>
+            <button type="button" data-img-target="500" class="img-target-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#111116] text-zinc-300 border border-[#282834] hover:border-[#d8ff4f] transition">Maks 500 KB</button>
+            <button type="button" data-img-target="1000" class="img-target-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#111116] text-zinc-300 border border-[#282834] hover:border-[#d8ff4f] transition">Maks 1 MB</button>
           </div>
 
           <button id="btnRunImgCompress" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#d8ff4f] hover:brightness-105 text-[#0a0a0d] text-xs font-extrabold transition">
@@ -2174,6 +2228,124 @@
             </div>
           </div>
         </section>
+
+        <!-- PANEL 13: SENSOR / BLUR DATA SENSITIF -->
+        <section id="toolPanelSensorBlur" class="tool-panel hidden bento-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i data-lucide="eye-off" class="w-4 h-4 text-rose-300"></i>
+                Sensor / Blur Data Sensitif
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Tutup NIK, nomor rekening, alamat, atau tanda tangan di foto/dokumen dengan geser jari langsung di HP.</p>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-400/15 text-rose-300 border border-rose-400/30 shrink-0">100% Lokal</span>
+          </div>
+
+          <div class="studio-input rounded-2xl p-3 flex flex-wrap items-center gap-3">
+            <label for="sensorBlurInput" class="cursor-pointer shrink-0 bg-rose-400 hover:bg-white text-[#0a0a0d] font-bold text-xs px-4 py-2 rounded-full transition">
+              Pilih Foto / Dokumen
+            </label>
+            <input id="sensorBlurInput" type="file" accept="image/*" class="hidden" />
+            <span id="sensorBlurFileName" class="text-xs text-zinc-400 truncate flex-1">Belum ada gambar dipilih</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label for="sensorBlurMode" class="block text-[11px] font-semibold text-zinc-400 mb-1">Gaya Sensor</label>
+              <select id="sensorBlurMode" class="studio-input w-full rounded-xl px-3 py-2 text-xs text-zinc-200">
+                <option value="pixel">Mozaik / Pixelate (Rapi)</option>
+                <option value="blur">Blur Halus</option>
+                <option value="black">Blok Hitam Pekat</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-zinc-400 mb-1">
+                <label for="sensorBlurStrength">Tingkat Kekuatan</label>
+                <span id="sensorBlurStrengthVal" class="font-mono-code text-[#d8ff4f]">18 px</span>
+              </div>
+              <input id="sensorBlurStrength" type="range" min="8" max="36" value="18" class="w-full accent-[#d8ff4f]" />
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnSensorUndo" type="button" class="flex-1 px-3 py-2 rounded-xl bg-[#18181f] hover:bg-[#23232f] border border-[#2c2c38] text-xs font-bold text-zinc-200 transition">Undo</button>
+              <button id="btnSensorReset" type="button" class="flex-1 px-3 py-2 rounded-xl bg-[#18181f] hover:bg-rose-500/20 border border-[#2c2c38] text-xs font-bold text-rose-300 transition">Reset</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#111116] border border-[#242430] p-3 flex flex-col items-center gap-2">
+            <canvas id="sensorBlurCanvas" width="640" height="360" class="max-w-full max-h-[420px] w-auto h-auto rounded-xl border border-[#2c2c38] touch-none cursor-crosshair bg-[#0d0d12]"></canvas>
+            <p class="text-[11px] text-zinc-500 text-center">Sentuh &amp; geser di atas gambar untuk membuat kotak sensor. Bisa buat banyak kotak sekaligus.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btnDownloadSensorImg" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#d8ff4f] hover:brightness-105 text-[#0a0a0d] text-xs font-extrabold transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Unduh Gambar Aman (PNG)
+            </button>
+            <button id="btnSensorToWatermark" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#18181f] hover:bg-[#242432] text-amber-300 border border-amber-400/35 text-xs font-bold transition">
+              <i data-lucide="stamp" class="w-4 h-4"></i>
+              Lanjut ke Watermark KTP →
+            </button>
+          </div>
+        </section>
+
+        <!-- PANEL 14: POTONG AUDIO / MP3 -->
+        <section id="toolPanelAudioTrim" class="tool-panel hidden bento-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i data-lucide="audio-waveform" class="w-4 h-4 text-teal-300"></i>
+                Potong Audio / MP3 Lokal
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Ambil bagian terbaik lagu atau voiceover untuk backsound Reels/TikTok &amp; Studio Video tanpa upload.</p>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-teal-400/15 text-teal-300 border border-teal-400/30 shrink-0">Web Audio</span>
+          </div>
+
+          <div class="studio-input rounded-2xl p-3 flex flex-wrap items-center gap-3">
+            <label for="audioTrimInput" class="cursor-pointer shrink-0 bg-teal-300 hover:bg-white text-[#0a0a0d] font-bold text-xs px-4 py-2 rounded-full transition">
+              Pilih File Audio (MP3/WAV)
+            </label>
+            <input id="audioTrimInput" type="file" accept="audio/*" class="hidden" />
+            <span id="audioTrimFileName" class="text-xs text-zinc-400 truncate flex-1">Belum ada file audio dipilih</span>
+          </div>
+
+          <div class="rounded-2xl bg-[#111116] border border-[#242430] p-3 space-y-2">
+            <canvas id="audioTrimWaveCanvas" width="720" height="120" class="w-full h-24 rounded-xl bg-[#0a0a0d] border border-[#242430]"></canvas>
+            <div class="flex items-center justify-between text-[11px] font-mono-code text-zinc-400">
+              <span id="audioTrimDurationInfo">Durasi asli: 0.0 dtk</span>
+              <span id="audioTrimClipInfo" class="text-[#d8ff4f] font-bold">Potongan: 0.0 dtk</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-zinc-400 mb-1">
+                <label for="audioTrimStart">Mulai (detik)</label>
+                <span id="audioTrimStartVal" class="font-mono-code text-teal-300">0.0s</span>
+              </div>
+              <input id="audioTrimStart" type="range" min="0" max="60" step="0.1" value="0" class="w-full accent-teal-300" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-zinc-400 mb-1">
+                <label for="audioTrimEnd">Selesai (detik)</label>
+                <span id="audioTrimEndVal" class="font-mono-code text-teal-300">15.0s</span>
+              </div>
+              <input id="audioTrimEnd" type="range" min="0.5" max="60" step="0.1" value="15" class="w-full accent-teal-300" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btnPlayAudioTrim" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#18181f] hover:bg-[#252534] border border-[#2c2c38] text-xs font-bold text-white transition">
+              <i data-lucide="play" class="w-4 h-4 text-teal-300"></i>
+              Putar Potongan
+            </button>
+            <button id="btnExportAudioTrim" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#d8ff4f] hover:brightness-105 text-[#0a0a0d] text-xs font-extrabold transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Unduh Potongan (WAV)
+            </button>
+          </div>
+        </section>
       </div><!-- /#viewTools -->
 
       <!-- Bottom Footer -->
@@ -2613,7 +2785,9 @@
         'pdf-to-img': document.getElementById('toolPanelPdfToImg'),
         'remove-bg': document.getElementById('toolPanelRemoveBg'),
         'pas-foto': document.getElementById('toolPanelPasFoto'),
-        'qr-gen': document.getElementById('toolPanelQrGen')
+        'qr-gen': document.getElementById('toolPanelQrGen'),
+        'sensor-blur': document.getElementById('toolPanelSensorBlur'),
+        'audio-trim': document.getElementById('toolPanelAudioTrim')
       };
 
       function showStudioView(targetId) {
@@ -6276,19 +6450,22 @@ TOPIK & DURASI VIDEO SAYA:
           pdfCompressStatusText.textContent = 'Membaca dokumen PDF...';
           try {
             const presets = {
-              light: { scale: 1.35, quality: 0.82 },
-              medium: { scale: 1.05, quality: 0.64 },
-              extreme: { scale: 0.78, quality: 0.44 }
+              light: { scale: 1.35, quality: 0.82, targetKb: 0 },
+              medium: { scale: 1.05, quality: 0.64, targetKb: 0 },
+              extreme: { scale: 0.78, quality: 0.44, targetKb: 0 },
+              target200: { scale: 1.05, quality: 0.65, targetKb: 200 },
+              target500: { scale: 1.15, quality: 0.72, targetKb: 500 },
+              target1000: { scale: 1.25, quality: 0.78, targetKb: 1000 }
             };
             const cfg = presets[pdfCompressLevel] || presets.medium;
             const buf = await pdfCompressFile.arrayBuffer();
             const pdfDoc = await openPdfJsDocument(buf);
             const totalPages = pdfDoc.numPages;
-            const outPdf = await window.PDFLib.PDFDocument.create();
 
+            const renderedPages = [];
             for (let p = 1; p <= totalPages; p++) {
-              pdfCompressStatusText.textContent = `Mengompres halaman ${p} dari ${totalPages}...`;
-              const pct = Math.round((p / totalPages) * 92);
+              pdfCompressStatusText.textContent = `Merender halaman ${p} dari ${totalPages}...`;
+              const pct = Math.round((p / totalPages) * 75);
               pdfCompressBar.style.width = `${pct}%`;
               pdfCompressPercent.textContent = `${pct}%`;
 
@@ -6302,20 +6479,54 @@ TOPIK & DURASI VIDEO SAYA:
               cCtx.fillStyle = '#ffffff';
               cCtx.fillRect(0, 0, c.width, c.height);
               await page.render({ canvasContext: cCtx, viewport: renderVp }).promise;
-
-              const jpgDataUrl = c.toDataURL('image/jpeg', cfg.quality);
-              const jpgBytes = Uint8Array.from(atob(jpgDataUrl.split(',')[1]), (ch) => ch.charCodeAt(0));
-              const jpgImg = await outPdf.embedJpg(jpgBytes);
-              const newPage = outPdf.addPage([origVp.width, origVp.height]);
-              newPage.drawImage(jpgImg, { x: 0, y: 0, width: origVp.width, height: origVp.height });
+              renderedPages.push({ canvas: c, w: origVp.width, h: origVp.height });
             }
 
-            pdfCompressStatusText.textContent = 'Menyusun file PDF baru...';
+            async function buildPdfWith(scaleMult, quality) {
+              const doc = await window.PDFLib.PDFDocument.create();
+              for (const item of renderedPages) {
+                let srcCanvas = item.canvas;
+                if (scaleMult < 0.99) {
+                  const sc = document.createElement('canvas');
+                  sc.width = Math.max(1, Math.round(item.canvas.width * scaleMult));
+                  sc.height = Math.max(1, Math.round(item.canvas.height * scaleMult));
+                  const sCtx = sc.getContext('2d');
+                  sCtx.fillStyle = '#ffffff';
+                  sCtx.fillRect(0, 0, sc.width, sc.height);
+                  sCtx.drawImage(item.canvas, 0, 0, sc.width, sc.height);
+                  srcCanvas = sc;
+                }
+                const jpgDataUrl = srcCanvas.toDataURL('image/jpeg', quality);
+                const jpgBytes = Uint8Array.from(atob(jpgDataUrl.split(',')[1]), (ch) => ch.charCodeAt(0));
+                const jpgImg = await doc.embedJpg(jpgBytes);
+                const newPage = doc.addPage([item.w, item.h]);
+                newPage.drawImage(jpgImg, { x: 0, y: 0, width: item.w, height: item.h });
+              }
+              const bytes = await doc.save();
+              return new Blob([bytes], { type: 'application/pdf' });
+            }
+
+            pdfCompressStatusText.textContent = cfg.targetKb ? `Menyesuaikan ke target ≤ ${cfg.targetKb} KB...` : 'Menyusun file PDF baru...';
+            pdfCompressBar.style.width = '88%';
+            pdfCompressPercent.textContent = '88%';
+
+            let blob = await buildPdfWith(1.0, cfg.quality);
+            if (cfg.targetKb > 0) {
+              const targetBytes = cfg.targetKb * 1024;
+              const attempts = [
+                [0.9, 0.52],
+                [0.78, 0.42],
+                [0.65, 0.35],
+                [0.52, 0.28]
+              ];
+              for (const [sm, q] of attempts) {
+                if (blob.size <= targetBytes) break;
+                blob = await buildPdfWith(sm, q);
+              }
+            }
+
             pdfCompressBar.style.width = '100%';
             pdfCompressPercent.textContent = '100%';
-
-            const outBytes = await outPdf.save();
-            const blob = new Blob([outBytes], { type: 'application/pdf' });
             const url = URL.createObjectURL(blob);
             const baseName = pdfCompressFile.name.replace(/\.pdf$/i, '');
             pdfCompressDownload.href = url;
@@ -6591,6 +6802,26 @@ TOPIK & DURASI VIDEO SAYA:
         });
       }
 
+      let imgCompressTargetKb = 0;
+      document.querySelectorAll('.img-target-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kb = Number(btn.getAttribute('data-img-target') || 0);
+          imgCompressTargetKb = imgCompressTargetKb === kb ? 0 : kb;
+          document.querySelectorAll('.img-target-btn').forEach((b) => {
+            const act = Number(b.getAttribute('data-img-target') || 0) === imgCompressTargetKb && imgCompressTargetKb > 0;
+            b.classList.toggle('bg-[#d8ff4f]', act);
+            b.classList.toggle('text-[#0a0a0d]', act);
+            b.classList.toggle('border-[#d8ff4f]', act);
+            b.classList.toggle('bg-[#111116]', !act);
+            b.classList.toggle('text-zinc-300', !act);
+          });
+          if (imgCompressTargetKb > 0 && imgCompressFormat) {
+            imgCompressFormat.value = 'image/jpeg';
+            if (imgCompressFile && btnRunImgCompress) btnRunImgCompress.click();
+          }
+        });
+      });
+
       if (btnRunImgCompress) {
         btnRunImgCompress.addEventListener('click', async () => {
           if (!imgCompressFile) {
@@ -6618,8 +6849,15 @@ TOPIK & DURASI VIDEO SAYA:
             }
             cCtx.drawImage(imgEl, 0, 0, w, h);
 
-            const q = Number(imgCompressQuality.value || 75) / 100;
-            const blob = await new Promise((res) => c.toBlob(res, mime, q));
+            let q = Number(imgCompressQuality.value || 75) / 100;
+            let blob = await new Promise((res) => c.toBlob(res, mime, q));
+            if (imgCompressTargetKb > 0 && mime !== 'image/png') {
+              const targetBytes = imgCompressTargetKb * 1024;
+              for (const tryQ of [0.85, 0.72, 0.6, 0.48, 0.36, 0.25]) {
+                if (blob && blob.size <= targetBytes) break;
+                blob = await new Promise((res) => c.toBlob(res, mime, tryQ));
+              }
+            }
             if (!blob) throw new Error('Gagal menghasilkan gambar.');
             const url = URL.createObjectURL(blob);
             const ext = mime === 'image/webp' ? 'webp' : (mime === 'image/png' ? 'png' : 'jpg');
@@ -8094,6 +8332,441 @@ TOPIK & DURASI VIDEO SAYA:
       if (aboutPrivacyModal) {
         aboutPrivacyModal.addEventListener('click', (e) => {
           if (e.target === aboutPrivacyModal) closeAboutPrivacyModal();
+        });
+      }
+
+      // --- 13. SENSOR / BLUR DATA SENSITIF ---
+      let sensorImgEl = null;
+      let sensorRegions = [];
+      let sensorDragStart = null;
+      let sensorDragCurr = null;
+      const sensorBlurInput = document.getElementById('sensorBlurInput');
+      const sensorBlurFileName = document.getElementById('sensorBlurFileName');
+      const sensorBlurMode = document.getElementById('sensorBlurMode');
+      const sensorBlurStrength = document.getElementById('sensorBlurStrength');
+      const sensorBlurStrengthVal = document.getElementById('sensorBlurStrengthVal');
+      const sensorBlurCanvas = document.getElementById('sensorBlurCanvas');
+      const btnSensorUndo = document.getElementById('btnSensorUndo');
+      const btnSensorReset = document.getElementById('btnSensorReset');
+      const btnDownloadSensorImg = document.getElementById('btnDownloadSensorImg');
+      const btnSensorToWatermark = document.getElementById('btnSensorToWatermark');
+
+      function drawSensorCanvas() {
+        if (!sensorBlurCanvas) return;
+        const ctx = sensorBlurCanvas.getContext('2d');
+        if (!sensorImgEl) {
+          sensorBlurCanvas.width = 640;
+          sensorBlurCanvas.height = 360;
+          ctx.fillStyle = '#0d0d12';
+          ctx.fillRect(0, 0, 640, 360);
+          ctx.fillStyle = '#71717a';
+          ctx.font = 'bold 14px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Pilih foto / dokumen lalu geser di sini untuk menyensor', 320, 185);
+          return;
+        }
+        const w = sensorImgEl.naturalWidth || sensorImgEl.width;
+        const h = sensorImgEl.naturalHeight || sensorImgEl.height;
+        sensorBlurCanvas.width = w;
+        sensorBlurCanvas.height = h;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(sensorImgEl, 0, 0, w, h);
+
+        for (const r of sensorRegions) {
+          const rx = Math.max(0, Math.min(w, r.x));
+          const ry = Math.max(0, Math.min(h, r.y));
+          const rw = Math.max(1, Math.min(w - rx, r.w));
+          const rh = Math.max(1, Math.min(h - ry, r.h));
+          if (r.mode === 'black') {
+            ctx.fillStyle = '#0a0a0d';
+            ctx.fillRect(rx, ry, rw, rh);
+          } else if (r.mode === 'blur') {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(rx, ry, rw, rh);
+            ctx.clip();
+            ctx.filter = `blur(${Math.max(4, r.strength)}px)`;
+            ctx.drawImage(sensorImgEl, 0, 0, w, h);
+            ctx.restore();
+          } else {
+            const blk = Math.max(6, Math.round(r.strength * (Math.max(w, h) / 600)));
+            const tw = Math.max(1, Math.ceil(rw / blk));
+            const th = Math.max(1, Math.ceil(rh / blk));
+            const tmp = document.createElement('canvas');
+            tmp.width = tw;
+            tmp.height = th;
+            const tCtx = tmp.getContext('2d');
+            tCtx.drawImage(sensorImgEl, rx, ry, rw, rh, 0, 0, tw, th);
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(tmp, 0, 0, tw, th, rx, ry, rw, rh);
+            ctx.restore();
+          }
+        }
+
+        if (sensorDragStart && sensorDragCurr) {
+          const x = Math.min(sensorDragStart.x, sensorDragCurr.x);
+          const y = Math.min(sensorDragStart.y, sensorDragCurr.y);
+          const rw = Math.abs(sensorDragCurr.x - sensorDragStart.x);
+          const rh = Math.abs(sensorDragCurr.y - sensorDragStart.y);
+          ctx.save();
+          ctx.strokeStyle = '#d8ff4f';
+          ctx.lineWidth = Math.max(2, Math.round(w / 300));
+          ctx.setLineDash([8, 6]);
+          ctx.strokeRect(x, y, rw, rh);
+          ctx.restore();
+        }
+      }
+
+      function getSensorPointerPos(e) {
+        const rect = sensorBlurCanvas.getBoundingClientRect();
+        const scaleX = sensorBlurCanvas.width / Math.max(1, rect.width);
+        const scaleY = sensorBlurCanvas.height / Math.max(1, rect.height);
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      }
+
+      if (sensorBlurStrength) {
+        sensorBlurStrength.addEventListener('input', () => {
+          sensorBlurStrengthVal.textContent = `${sensorBlurStrength.value} px`;
+        });
+      }
+
+      if (sensorBlurInput) {
+        sensorBlurInput.addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          try {
+            sensorImgEl = await loadImageFromBlob(f);
+            sensorRegions = [];
+            sensorBlurFileName.textContent = `${f.name} (${sensorImgEl.naturalWidth}x${sensorImgEl.naturalHeight})`;
+            sensorBlurFileName.classList.remove('text-zinc-400');
+            sensorBlurFileName.classList.add('text-white', 'font-semibold');
+            drawSensorCanvas();
+          } catch (err) {
+            showToast(`Gagal memuat gambar: ${err.message}`, 'error');
+          }
+        });
+      }
+
+      if (sensorBlurCanvas) {
+        sensorBlurCanvas.addEventListener('pointerdown', (e) => {
+          if (!sensorImgEl) return;
+          e.preventDefault();
+          sensorBlurCanvas.setPointerCapture(e.pointerId);
+          sensorDragStart = getSensorPointerPos(e);
+          sensorDragCurr = sensorDragStart;
+          drawSensorCanvas();
+        });
+        sensorBlurCanvas.addEventListener('pointermove', (e) => {
+          if (!sensorDragStart) return;
+          sensorDragCurr = getSensorPointerPos(e);
+          drawSensorCanvas();
+        });
+        const finishSensorDrag = () => {
+          if (!sensorDragStart || !sensorDragCurr) return;
+          const x = Math.min(sensorDragStart.x, sensorDragCurr.x);
+          const y = Math.min(sensorDragStart.y, sensorDragCurr.y);
+          const rw = Math.abs(sensorDragCurr.x - sensorDragStart.x);
+          const rh = Math.abs(sensorDragCurr.y - sensorDragStart.y);
+          if (rw > 6 && rh > 6) {
+            sensorRegions.push({
+              x,
+              y,
+              w: rw,
+              h: rh,
+              mode: sensorBlurMode ? sensorBlurMode.value : 'pixel',
+              strength: sensorBlurStrength ? Number(sensorBlurStrength.value) : 18
+            });
+          }
+          sensorDragStart = null;
+          sensorDragCurr = null;
+          drawSensorCanvas();
+        };
+        sensorBlurCanvas.addEventListener('pointerup', finishSensorDrag);
+        sensorBlurCanvas.addEventListener('pointercancel', finishSensorDrag);
+      }
+
+      if (btnSensorUndo) {
+        btnSensorUndo.addEventListener('click', () => {
+          sensorRegions.pop();
+          drawSensorCanvas();
+        });
+      }
+      if (btnSensorReset) {
+        btnSensorReset.addEventListener('click', () => {
+          sensorRegions = [];
+          drawSensorCanvas();
+        });
+      }
+      if (btnDownloadSensorImg) {
+        btnDownloadSensorImg.addEventListener('click', () => {
+          if (!sensorImgEl) {
+            showToast('Pilih foto/dokumen terlebih dahulu.', 'warn');
+            return;
+          }
+          drawSensorCanvas();
+          sensorBlurCanvas.toBlob((blob) => {
+            if (!blob) return;
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'dokumen_tersensor.png';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('Gambar aman berhasil diunduh!', 'success');
+          }, 'image/png');
+        });
+      }
+      if (btnSensorToWatermark) {
+        btnSensorToWatermark.addEventListener('click', () => {
+          if (!sensorImgEl) {
+            showToast('Pilih foto/dokumen terlebih dahulu.', 'warn');
+            return;
+          }
+          drawSensorCanvas();
+          sensorBlurCanvas.toBlob((blob) => {
+            if (!blob) return;
+            const wmInput = document.getElementById('wmImgInput');
+            const dt = new DataTransfer();
+            dt.items.add(new File([blob], 'dokumen_tersensor.png', { type: 'image/png' }));
+            if (wmInput) {
+              wmInput.files = dt.files;
+              wmInput.dispatchEvent(new Event('change'));
+            }
+            showToolView('watermark-img');
+            showToast('Hasil sensor dikirim ke Watermark KTP!', 'success');
+          }, 'image/png');
+        });
+      }
+      drawSensorCanvas();
+
+      // --- 14. POTONG AUDIO / MP3 LOKAL ---
+      let trimAudioBuffer = null;
+      let trimAudioCtx = null;
+      let trimPreviewSource = null;
+      const audioTrimInput = document.getElementById('audioTrimInput');
+      const audioTrimFileName = document.getElementById('audioTrimFileName');
+      const audioTrimWaveCanvas = document.getElementById('audioTrimWaveCanvas');
+      const audioTrimDurationInfo = document.getElementById('audioTrimDurationInfo');
+      const audioTrimClipInfo = document.getElementById('audioTrimClipInfo');
+      const audioTrimStart = document.getElementById('audioTrimStart');
+      const audioTrimEnd = document.getElementById('audioTrimEnd');
+      const audioTrimStartVal = document.getElementById('audioTrimStartVal');
+      const audioTrimEndVal = document.getElementById('audioTrimEndVal');
+      const btnPlayAudioTrim = document.getElementById('btnPlayAudioTrim');
+      const btnExportAudioTrim = document.getElementById('btnExportAudioTrim');
+
+      function drawAudioTrimWave() {
+        if (!audioTrimWaveCanvas) return;
+        const ctx = audioTrimWaveCanvas.getContext('2d');
+        const w = audioTrimWaveCanvas.width;
+        const h = audioTrimWaveCanvas.height;
+        ctx.fillStyle = '#0a0a0d';
+        ctx.fillRect(0, 0, w, h);
+        if (!trimAudioBuffer) {
+          ctx.fillStyle = '#71717a';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Pilih file MP3/WAV untuk melihat gelombang audio', w / 2, h / 2 + 4);
+          return;
+        }
+        const dur = trimAudioBuffer.duration;
+        const start = Math.max(0, Math.min(dur - 0.1, Number(audioTrimStart.value || 0)));
+        const end = Math.max(start + 0.1, Math.min(dur, Number(audioTrimEnd.value || dur)));
+        const sx = (start / dur) * w;
+        const ex = (end / dur) * w;
+        ctx.fillStyle = 'rgba(216, 255, 79, 0.14)';
+        ctx.fillRect(sx, 0, Math.max(2, ex - sx), h);
+
+        const chData = trimAudioBuffer.getChannelData(0);
+        const step = Math.max(1, Math.floor(chData.length / w));
+        for (let x = 0; x < w; x++) {
+          let peak = 0;
+          const idx = x * step;
+          for (let j = 0; j < step && idx + j < chData.length; j++) {
+            const v = Math.abs(chData[idx + j]);
+            if (v > peak) peak = v;
+          }
+          const barH = Math.max(2, peak * (h - 14));
+          ctx.fillStyle = (x >= sx && x <= ex) ? '#d8ff4f' : '#3f3f4e';
+          ctx.fillRect(x, (h - barH) / 2, 1, barH);
+        }
+        audioTrimStartVal.textContent = `${start.toFixed(1)}s`;
+        audioTrimEndVal.textContent = `${end.toFixed(1)}s`;
+        audioTrimDurationInfo.textContent = `Durasi asli: ${dur.toFixed(1)} dtk`;
+        audioTrimClipInfo.textContent = `Potongan: ${(end - start).toFixed(1)} dtk`;
+      }
+
+      function stopTrimPreview() {
+        if (trimPreviewSource) {
+          try { trimPreviewSource.stop(); } catch (_) {}
+          trimPreviewSource = null;
+        }
+        if (btnPlayAudioTrim) {
+          btnPlayAudioTrim.innerHTML = '<i data-lucide="play" class="w-4 h-4 text-teal-300"></i> Putar Potongan';
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      if (audioTrimInput) {
+        audioTrimInput.addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          stopTrimPreview();
+          try {
+            if (!trimAudioCtx) trimAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const buf = await f.arrayBuffer();
+            trimAudioBuffer = await trimAudioCtx.decodeAudioData(buf);
+            const dur = trimAudioBuffer.duration;
+            audioTrimStart.max = dur.toFixed(1);
+            audioTrimEnd.max = dur.toFixed(1);
+            audioTrimStart.value = '0';
+            audioTrimEnd.value = Math.min(dur, 15).toFixed(1);
+            audioTrimFileName.textContent = `${f.name} (${dur.toFixed(1)} dtk)`;
+            audioTrimFileName.classList.remove('text-zinc-400');
+            audioTrimFileName.classList.add('text-white', 'font-semibold');
+            drawAudioTrimWave();
+          } catch (err) {
+            showToast(`Gagal membaca audio: ${err.message}`, 'error');
+          }
+        });
+      }
+
+      if (audioTrimStart) {
+        audioTrimStart.addEventListener('input', () => {
+          if (Number(audioTrimStart.value) >= Number(audioTrimEnd.value)) {
+            audioTrimEnd.value = Math.min(Number(audioTrimEnd.max), Number(audioTrimStart.value) + 0.5).toFixed(1);
+          }
+          drawAudioTrimWave();
+        });
+      }
+      if (audioTrimEnd) {
+        audioTrimEnd.addEventListener('input', () => {
+          if (Number(audioTrimEnd.value) <= Number(audioTrimStart.value)) {
+            audioTrimStart.value = Math.max(0, Number(audioTrimEnd.value) - 0.5).toFixed(1);
+          }
+          drawAudioTrimWave();
+        });
+      }
+
+      if (btnPlayAudioTrim) {
+        btnPlayAudioTrim.addEventListener('click', async () => {
+          if (!trimAudioBuffer) {
+            showToast('Pilih file audio terlebih dahulu.', 'warn');
+            return;
+          }
+          if (trimPreviewSource) {
+            stopTrimPreview();
+            return;
+          }
+          if (trimAudioCtx.state === 'suspended') await trimAudioCtx.resume();
+          const start = Number(audioTrimStart.value || 0);
+          const end = Number(audioTrimEnd.value || trimAudioBuffer.duration);
+          const dur = Math.max(0.1, end - start);
+          const src = trimAudioCtx.createBufferSource();
+          src.buffer = trimAudioBuffer;
+          src.connect(trimAudioCtx.destination);
+          src.onended = () => {
+            if (trimPreviewSource === src) stopTrimPreview();
+          };
+          trimPreviewSource = src;
+          btnPlayAudioTrim.innerHTML = '<i data-lucide="square" class="w-4 h-4 text-rose-400"></i> Hentikan';
+          if (window.lucide) lucide.createIcons();
+          src.start(0, start, dur);
+        });
+      }
+
+      if (btnExportAudioTrim) {
+        btnExportAudioTrim.addEventListener('click', () => {
+          if (!trimAudioBuffer) {
+            showToast('Pilih file audio terlebih dahulu.', 'warn');
+            return;
+          }
+          const start = Number(audioTrimStart.value || 0);
+          const end = Number(audioTrimEnd.value || trimAudioBuffer.duration);
+          const sr = trimAudioBuffer.sampleRate;
+          const startSample = Math.max(0, Math.floor(start * sr));
+          const endSample = Math.min(trimAudioBuffer.length, Math.floor(end * sr));
+          const frameCount = Math.max(1, endSample - startSample);
+          const numCh = trimAudioBuffer.numberOfChannels;
+          const bytesPerSample = 2;
+          const dataBytes = frameCount * numCh * bytesPerSample;
+          const wavBuf = new ArrayBuffer(44 + dataBytes);
+          const view = new DataView(wavBuf);
+          const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+          writeStr(0, 'RIFF');
+          view.setUint32(4, 36 + dataBytes, true);
+          writeStr(8, 'WAVE');
+          writeStr(12, 'fmt ');
+          view.setUint32(16, 16, true);
+          view.setUint16(20, 1, true);
+          view.setUint16(22, numCh, true);
+          view.setUint32(24, sr, true);
+          view.setUint32(28, sr * numCh * bytesPerSample, true);
+          view.setUint16(32, numCh * bytesPerSample, true);
+          view.setUint16(34, 16, true);
+          writeStr(36, 'data');
+          view.setUint32(40, dataBytes, true);
+          let offset = 44;
+          const fadeSamples = Math.min(Math.floor(sr * 0.02), Math.floor(frameCount / 4));
+          for (let i = 0; i < frameCount; i++) {
+            let gain = 1;
+            if (fadeSamples > 0) {
+              if (i < fadeSamples) gain = i / fadeSamples;
+              else if (i > frameCount - fadeSamples) gain = (frameCount - i) / fadeSamples;
+            }
+            for (let ch = 0; ch < numCh; ch++) {
+              const s = Math.max(-1, Math.min(1, trimAudioBuffer.getChannelData(ch)[startSample + i] * gain));
+              view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+              offset += 2;
+            }
+          }
+          const blob = new Blob([wavBuf], { type: 'audio/wav' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `potongan_audio_${start.toFixed(0)}-${end.toFixed(0)}s.wav`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('Potongan audio WAV berhasil diunduh!', 'success');
+        });
+      }
+      drawAudioTrimWave();
+
+      // --- 15. PWA OFFLINE SERVICE WORKER & INSTALL PROMPT ---
+      let deferredInstallPrompt = null;
+      const btnInstallPwa = document.getElementById('btnInstallPwa');
+      if (window.location.protocol === 'https:' && !window.location.hostname.includes('googleusercontent')) {
+        try {
+          if (!document.querySelector('link[rel="manifest"]')) {
+            const mf = document.createElement('link');
+            mf.rel = 'manifest';
+            mf.href = './manifest.json';
+            document.head.appendChild(mf);
+          }
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          }
+        } catch (_) {}
+      }
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (btnInstallPwa) btnInstallPwa.classList.remove('hidden');
+      });
+      if (btnInstallPwa) {
+        btnInstallPwa.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          const res = await deferredInstallPrompt.userChoice;
+          if (res && res.outcome === 'accepted') {
+            btnInstallPwa.classList.add('hidden');
+            showToast('QithLab terpasang! Bisa dibuka meski tanpa internet.', 'success');
+          }
+          deferredInstallPrompt = null;
         });
       }
 
