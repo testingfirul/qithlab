@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qithlab-v1.1-offline';
+const CACHE_NAME = 'qithlab-v1.2-offline';
 const CORE_ASSETS = [
   './',
   './index.html',

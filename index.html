@@ -17,6 +17,12 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="QithLab — Studio Video &amp; Alat PDF Lokal, 100% Privat Tanpa Upload" />
   <meta name="twitter:description" content="Studio Video &amp; Alat PDF Lokal, 100% Privat Tanpa Upload — langsung di browser HP &amp; laptop." />
+  <meta property="og:url" content="https://qithlab.my.id/" />
+  <meta property="og:image" content="https://qithlab.my.id/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://qithlab.my.id/og-cover.png" />
+  <link rel="apple-touch-icon" href="https://qithlab.my.id/icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
@@ -90,7 +96,8 @@
     #tutorialModal.flex > div,
     #galleryModal.flex > div,
     #comingSoonModal.flex > div,
-    #aboutPrivacyModal.flex > div {
+    #aboutPrivacyModal.flex > div,
+    #shareQithLabModal.flex > div {
       animation: modalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -212,6 +219,23 @@
 
     input[type="range"] {
       accent-color: #d8ff4f;
+    }
+
+    /* Tactile micro-press for native mobile feel (GPU-only) */
+    button:not(:disabled),
+    [data-quick-tool],
+    .tool-pill-btn,
+    .nav-item,
+    .style-chip {
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:not(:disabled):active,
+    [data-quick-tool]:active,
+    .tool-pill-btn:active,
+    .nav-item:active,
+    .style-chip:active {
+      transform: scale(0.965);
     }
 
     /* === QithLab Studio Opening & Living Animations (GPU-only, auto-pause on render) === */
@@ -734,6 +758,14 @@
           <span id="heroSpecBadge" class="px-3 py-1 rounded-full bg-[#18181f] border border-[#272733] text-zinc-400">
             Browser Lokal
           </span>
+          <button id="btnHeroTutorial" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#18181f] hover:bg-[#232330] border border-[#2b2b39] hover:border-[#d8ff4f]/50 text-[#d8ff4f] font-sans font-bold transition">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            Panduan &amp; Privasi
+          </button>
+          <button id="btnShareQithLab" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d8ff4f]/15 hover:bg-[#d8ff4f] border border-[#d8ff4f]/40 text-[#d8ff4f] hover:text-[#0a0a0d] font-sans font-bold transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            Bagikan
+          </button>
         </div>
       </div>
 
@@ -2399,8 +2431,8 @@
             <i data-lucide="book-open" class="w-4 h-4"></i>
           </span>
           <div>
-            <h3 class="text-sm font-extrabold text-white">Tutorial Lengkap QithLab</h3>
-            <p class="text-[11px] text-zinc-400">Panduan praktis bikin video 2D MP4 langsung dari HP &amp; laptop</p>
+            <h3 class="text-sm font-extrabold text-white">Tutorial Lengkap &amp; Edukasi Privasi</h3>
+            <p class="text-[11px] text-zinc-400">Panduan Studio Video, 14 Alat PDF/Foto/Audio, Mode Offline PWA &amp; Keamanan Data</p>
           </div>
         </div>
         <button id="btnCloseTutorialModal" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#242430] text-zinc-300 hover:bg-zinc-700 transition">
@@ -2460,6 +2492,38 @@
             <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#f472b6]">KOSAN</strong> — Horor kartun malam hujan + chat HP</div>
             <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#93c5fd]">MALAM</strong> — Horor siluet kota dingin &amp; lampu berkedip</div>
             <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#fb923c]">OBOR</strong> — Horor kampung rumah panggung jingga</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/35 p-4 space-y-2.5">
+          <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
+            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+            <span>5. Edukasi Penting: Kenapa QithLab 100% Lokal &amp; Offline?</span>
+          </div>
+          <p class="text-zinc-200">
+            Banyak situs kompres PDF, hapus background, atau edit KTP gratis di internet bekerja dengan cara <strong class="text-white">mengunggah file kamu ke server mereka</strong>. Sekali KTP, KK, ijazah, slip gaji, atau tanda tanganmu masuk ke server orang lain, kamu tidak pernah tahu apakah file itu benar-benar dihapus atau disimpan/disalahgunakan.
+          </p>
+          <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
+            <li><strong class="text-white">Zero Upload (100% di Browser):</strong> Di QithLab, seluruh proses terjadi di RAM HP atau laptopmu sendiri. Tidak ada 1 byte pun foto, KTP, PDF, atau audio yang dikirim ke internet.</li>
+            <li><strong class="text-white">Bisa Dipakai Saat Mode Pesawat (PWA):</strong> Setelah membuka <code class="text-[#d8ff4f]">qithlab.my.id</code> sekali, klik <strong class="text-white">Install App (Offline)</strong> di menu kiri (atau <em>Tambahkan ke Layar Utama</em> di Chrome). Setelah terpasang, QithLab tetap jalan penuh meski internet dimatikan.</li>
+            <li><strong class="text-white">Tips Aman Kirim KTP/Dokumen:</strong> Sebelum mengirim foto KTP ke mana pun, biasakan tutup bagian sensitif pakai <strong class="text-rose-300">Sensor / Blur Data</strong> lalu beri label tujuan &amp; tanggal lewat <strong class="text-amber-300">Watermark KTP</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-[#111116] border border-[#242430] p-4 space-y-2.5">
+          <div class="flex items-center gap-2 text-sm font-bold text-[#d8ff4f]">
+            <span>6.</span>
+            <span>Panduan 14 Alat PDF, Pas Foto &amp; Audio</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#ffa575]">Kompres PDF (Preset CPNS):</strong> Pilih level Ringan/Sedang/Ekstrem atau target cepat <em>Maks 200 KB, 500 KB, 1 MB</em>.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#a8dcff]">Gabung &amp; Pisah PDF:</strong> Satukan beberapa PDF (lalu lanjut kompres 1 klik) atau ambil halaman tertentu saja.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-emerald-400">Scan PDF + Auto-Crop:</strong> Foto dokumen dari kamera, aktifkan Auto-Crop &amp; filter Cerah/Hitam-Putih tajam.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#c7a7ff]">Gambar ↔ PDF:</strong> Ubah foto/JPG menjadi satu PDF rapi, atau ekstrak halaman PDF jadi gambar PNG/JPG (.zip).</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-rose-300">Sensor / Blur Data:</strong> Sentuh &amp; geser jari di atas foto untuk menutup NIK, nomor rekening, atau alamat (Mozaik/Blur/Blok).</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-amber-400">Watermark KTP &amp; TTD PDF:</strong> Beri teks pengaman miring berulang pada foto, atau tempel tanda tangan langsung di halaman PDF.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-violet-400">Hapus BG &amp; Crop Pas Foto:</strong> Hapus latar polos lalu lanjut 1 klik ke Crop 3×4, 4×6, 2×3 &amp; Lembar Cetak 4R.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-teal-300">Kompres Gambar, QR &amp; Audio:</strong> Perkecil foto sesuai target KB, buat QR Code HD (Link/WA/Wi-Fi), &amp; potong lagu MP3 jadi WAV.</div>
           </div>
         </div>
 
@@ -2551,6 +2615,55 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bagikan QithLab Modal -->
+  <div id="shareQithLabModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bento-card max-w-md w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#262632]">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#d8ff4f] text-[#0a0a0d] inline-flex items-center justify-center">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-[#d8ff4f]">Bagikan QithLab</p>
+            <h3 class="text-sm font-extrabold text-white">Sebarkan ke Teman &amp; Sosmed</h3>
+          </div>
+        </div>
+        <button id="btnCloseShareModal" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#242430] text-zinc-300 hover:bg-zinc-700 transition">
+          Tutup
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <p class="text-zinc-400">Pilih platform untuk membagikan <strong class="text-white">qithlab.my.id</strong> (alat PDF, pas foto &amp; studio video 100% lokal tanpa upload):</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="https://wa.me/?text=Cobain%20QithLab%20%E2%80%94%20Kompres%20PDF%2C%20scan%2C%20watermark%2Fsensor%20KTP%2C%20pas%20foto%20%26%20studio%20video%20100%25%20lokal%20tanpa%20upload%20(bisa%20offline!)%3A%20https%3A%2F%2Fqithlab.my.id" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-bold transition">
+            <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+            WhatsApp
+          </a>
+          <a href="https://t.me/share/url?url=https%3A%2F%2Fqithlab.my.id&text=QithLab%20%E2%80%94%20Alat%20PDF%2C%20KTP%20%26%20Studio%20Video%20100%25%20Privat%20Tanpa%20Upload!" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 font-bold transition">
+            <i data-lucide="send" class="w-4 h-4 shrink-0"></i>
+            Telegram
+          </a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fqithlab.my.id" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/30 text-blue-300 font-bold transition">
+            <i data-lucide="facebook" class="w-4 h-4 shrink-0"></i>
+            Facebook
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=QithLab%20%E2%80%94%20Studio%20Video%20%26%2014%20Alat%20PDF%2FFoto%20Lokal%20100%25%20Privat%20Tanpa%20Upload%20(Bisa%20Offline!)&url=https%3A%2F%2Fqithlab.my.id" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-700/30 hover:bg-zinc-700/50 border border-zinc-500/30 text-zinc-100 font-bold transition">
+            <i data-lucide="at-sign" class="w-4 h-4 shrink-0"></i>
+            X / Twitter
+          </a>
+        </div>
+        <button id="btnNativeShare" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#18181f] hover:bg-[#232330] border border-[#2c2c38] text-zinc-100 font-bold transition">
+          <i data-lucide="smartphone" class="w-4 h-4 text-[#c7a7ff]"></i>
+          Bagikan ke Instagram / TikTok / Aplikasi HP
+        </button>
+        <button id="btnCopyShareLink" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#d8ff4f] hover:brightness-105 text-[#0a0a0d] font-extrabold transition">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          Salin Link (https://qithlab.my.id)
+        </button>
       </div>
     </div>
   </div>
@@ -8768,6 +8881,78 @@ TOPIK & DURASI VIDEO SAYA:
           }
           deferredInstallPrompt = null;
         });
+      }
+
+      const btnHeroTutorial = document.getElementById('btnHeroTutorial');
+      if (btnHeroTutorial) {
+        btnHeroTutorial.addEventListener('click', openTutorialModal);
+      }
+      const shareQithLabModal = document.getElementById('shareQithLabModal');
+      const btnShareQithLab = document.getElementById('btnShareQithLab');
+      const btnCloseShareModal = document.getElementById('btnCloseShareModal');
+      const btnNativeShare = document.getElementById('btnNativeShare');
+      const btnCopyShareLink = document.getElementById('btnCopyShareLink');
+
+      function copyQithLabLink() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('https://qithlab.my.id').then(() => {
+            showToast('Link qithlab.my.id berhasil disalin! Tempel ke IG/TikTok.', 'success');
+          }).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = 'https://qithlab.my.id';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('Link qithlab.my.id berhasil disalin!', 'success');
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = 'https://qithlab.my.id';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Link qithlab.my.id berhasil disalin!', 'success');
+        }
+      }
+
+      if (btnShareQithLab && shareQithLabModal) {
+        btnShareQithLab.addEventListener('click', () => {
+          shareQithLabModal.classList.remove('hidden');
+          shareQithLabModal.classList.add('flex');
+          if (window.lucide) lucide.createIcons();
+        });
+      }
+      if (btnCloseShareModal && shareQithLabModal) {
+        btnCloseShareModal.addEventListener('click', () => {
+          shareQithLabModal.classList.add('hidden');
+          shareQithLabModal.classList.remove('flex');
+        });
+        shareQithLabModal.addEventListener('click', (e) => {
+          if (e.target === shareQithLabModal) {
+            shareQithLabModal.classList.add('hidden');
+            shareQithLabModal.classList.remove('flex');
+          }
+        });
+      }
+      if (btnNativeShare) {
+        btnNativeShare.addEventListener('click', async () => {
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: 'QithLab — Studio Video & Alat PDF Lokal',
+                text: 'Alat PDF, scan, watermark/sensor KTP, pas foto & studio video 100% privat tanpa upload (bisa offline)!',
+                url: 'https://qithlab.my.id'
+              });
+              return;
+            } catch (_) {}
+          }
+          copyQithLabLink();
+        });
+      }
+      if (btnCopyShareLink) {
+        btnCopyShareLink.addEventListener('click', copyQithLabLink);
       }
 
       // STAGGERED ENTRANCE (langsung masuk dashboard tanpa splash)
