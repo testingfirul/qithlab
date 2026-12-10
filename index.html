@@ -2557,11 +2557,12 @@
 
       <div class="px-5 py-3.5 border-b border-[#22222d] bg-[#111116] space-y-3">
         <div class="flex flex-wrap items-center gap-1.5" id="galleryFilterGroup">
-          <button type="button" data-gallery-cat="all" class="gallery-cat-btn text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#d8ff4f] text-[#0a0a0d] transition">Semua (8)</button>
+          <button type="button" data-gallery-cat="all" class="gallery-cat-btn text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#d8ff4f] text-[#0a0a0d] transition">Semua (20)</button>
           <button type="button" data-gallery-cat="horor" class="gallery-cat-btn text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#23232f] text-zinc-300 hover:text-white border border-[#323242] transition">Horor</button>
           <button type="button" data-gallery-cat="cerita" class="gallery-cat-btn text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#23232f] text-zinc-300 hover:text-white border border-[#323242] transition">Cerita &amp; Kartun</button>
+          <button type="button" data-gallery-cat="sejarah" class="gallery-cat-btn text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#23232f] text-zinc-300 hover:text-white border border-[#323242] transition">Sejarah &amp; Arsip</button>
           <button type="button" data-gallery-cat="tech" class="gallery-cat-btn text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#23232f] text-zinc-300 hover:text-white border border-[#323242] transition">Teknologi &amp; Kode</button>
-          <button type="button" data-gallery-cat="edukasi" class="gallery-cat-btn text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#23232f] text-zinc-300 hover:text-white border border-[#323242] transition">Edukasi</button>
+          <button type="button" data-gallery-cat="edukasi" class="gallery-cat-btn text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#23232f] text-zinc-300 hover:text-white border border-[#323242] transition">Edukasi &amp; Sains</button>
         </div>
         <div class="relative">
           <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -2707,6 +2708,148 @@
 
   <script>
     (() => {
+      // =========================================================
+      // SECURITY, COMPATIBILITY & MEMORY HELPERS
+      // =========================================================
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function setElementBlobUrl(elTarget, attr, blob) {
+        if (!elTarget) return '';
+        const prev = elTarget.dataset && elTarget.dataset.qlBlobUrl;
+        if (prev && prev.startsWith('blob:')) {
+          try { URL.revokeObjectURL(prev); } catch (_) {}
+        }
+        const nextUrl = URL.createObjectURL(blob);
+        if (elTarget.dataset) elTarget.dataset.qlBlobUrl = nextUrl;
+        elTarget[attr] = nextUrl;
+        return nextUrl;
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => {
+          try { URL.revokeObjectURL(url); } catch (_) {}
+        }, 1500);
+      }
+
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, radii) {
+          let r = radii;
+          if (typeof r === 'number') r = [r, r, r, r];
+          else if (!Array.isArray(r)) r = [0, 0, 0, 0];
+          else if (r.length === 1) r = [r[0], r[0], r[0], r[0]];
+          else if (r.length === 2) r = [r[0], r[1], r[0], r[1]];
+          else if (r.length === 3) r = [r[0], r[1], r[2], r[1]];
+          const [tl, tr, br, bl] = r.map((v) => Math.max(0, Number(v) || 0));
+          const maxR = Math.min(Math.abs(w) / 2, Math.abs(h) / 2);
+          const rtl = Math.min(tl, maxR), rtr = Math.min(tr, maxR), rbr = Math.min(br, maxR), rbl = Math.min(bl, maxR);
+          this.moveTo(x + rtl, y);
+          this.lineTo(x + w - rtr, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + rtr);
+          this.lineTo(x + w, y + h - rbr);
+          this.quadraticCurveTo(x + w, y + h, x + w - rbr, y + h);
+          this.lineTo(x + rbl, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - rbl);
+          this.lineTo(x, y + rtl);
+          this.quadraticCurveTo(x, y, x + rtl, y);
+          this.closePath();
+          return this;
+        };
+      }
+
+      let __qlCanvasFilterSupported = null;
+      function supportsCanvasFilter() {
+        if (__qlCanvasFilterSupported !== null) return __qlCanvasFilterSupported;
+        try {
+          const tc = document.createElement('canvas');
+          tc.width = 2;
+          tc.height = 2;
+          const tctx = tc.getContext('2d', { willReadFrequently: true });
+          if (!tctx || !('filter' in tctx)) {
+            __qlCanvasFilterSupported = false;
+            return false;
+          }
+          tctx.fillStyle = '#000000';
+          tctx.fillRect(0, 0, 2, 2);
+          tctx.filter = 'invert(1)';
+          tctx.fillStyle = '#000000';
+          tctx.fillRect(0, 0, 2, 2);
+          const px = tctx.getImageData(0, 0, 1, 1).data;
+          __qlCanvasFilterSupported = px[0] >= 245;
+        } catch (_) {
+          __qlCanvasFilterSupported = false;
+        }
+        return __qlCanvasFilterSupported;
+      }
+
+      function applyScanFilterFallback(ctx, w, h, mode) {
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        const contrast = mode === 'bw' ? 1.65 : 1.28;
+        const brightness = mode === 'bw' ? 1.12 : 1.08;
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i + 1], b = d[i + 2];
+          if (mode === 'bw') {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            r = g = b = lum;
+          } else {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            r = lum + (r - lum) * 0.9;
+            g = lum + (g - lum) * 0.9;
+            b = lum + (b - lum) * 0.9;
+          }
+          r = ((r * brightness) - 128) * contrast + 128;
+          g = ((g * brightness) - 128) * contrast + 128;
+          b = ((b * brightness) - 128) * contrast + 128;
+          d[i] = Math.max(0, Math.min(255, r));
+          d[i + 1] = Math.max(0, Math.min(255, g));
+          d[i + 2] = Math.max(0, Math.min(255, b));
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function applyRegionBlurFallback(ctx, srcImg, rx, ry, rw, rh, radius) {
+        const scale = Math.max(0.05, Math.min(0.28, 3.2 / Math.max(4, radius)));
+        const sw = Math.max(2, Math.round(rw * scale));
+        const sh = Math.max(2, Math.round(rh * scale));
+        const c1 = document.createElement('canvas');
+        c1.width = sw;
+        c1.height = sh;
+        const c1Ctx = c1.getContext('2d');
+        c1Ctx.imageSmoothingEnabled = true;
+        c1Ctx.imageSmoothingQuality = 'high';
+        c1Ctx.drawImage(srcImg, rx, ry, rw, rh, 0, 0, sw, sh);
+
+        const c2 = document.createElement('canvas');
+        c2.width = Math.max(2, Math.round(sw * 0.65));
+        c2.height = Math.max(2, Math.round(sh * 0.65));
+        const c2Ctx = c2.getContext('2d');
+        c2Ctx.imageSmoothingEnabled = true;
+        c2Ctx.drawImage(c1, 0, 0, sw, sh, 0, 0, c2.width, c2.height);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(rx, ry, rw, rh);
+        ctx.clip();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(c2, 0, 0, c2.width, c2.height, rx, ry, rw, rh);
+        ctx.restore();
+      }
+
       // =========================================================
       // STATE
       // =========================================================
@@ -2995,8 +3138,8 @@
           master.connect(ctx.destination);
 
           const style = (state.project.style || 'cerita').toLowerCase();
-          const isHorror = ['malam', 'obor', 'kosan'].includes(style);
-          const isTech = ['ketik', 'hacker'].includes(style);
+          const isHorror = ['malam', 'obor', 'kosan', 'merinding'].includes(style);
+          const isTech = ['ketik', 'hacker', 'blueprint', 'terminal'].includes(style);
 
           if (isHorror) {
             const drone1 = ctx.createOscillator();
@@ -3365,7 +3508,7 @@
             : 'Perangkat ini : mode kompatibilitas WebM (buka di Chrome HTTPS untuk MP4 HD)');
 
         el.deviceDetailBox.innerHTML = `
-          <div>GPU: <span class="text-white">${specs.gpu}</span></div>
+          <div>GPU: <span class="text-white">${escapeHtml(specs.gpu)}</span></div>
           <div>CPU &amp; RAM: <span class="text-white">${specs.cpuCores} · ${specs.ramGb}</span></div>
           <div>Encoder MP4 HD: <span class="${canMakeHd ? 'text-[#d8ff4f]' : 'text-[#ffa575]'}">${supportsHd1080 ? '720p & 1080p H.264 siap' : (supportsHd720 ? '720p H.264 siap' : 'Fallback WebM')}</span></div>
           <div>Audio AAC: <span class="${supportsAac ? 'text-[#d8ff4f]' : 'text-zinc-400'}">${supportsAac ? 'Didukung (MP4 + Suara)' : 'Video saja / browser terbatas'}</span></div>
@@ -3749,6 +3892,429 @@
       "subtitle": "Lalu bayangan di dinding ruang tengah perlahan membesar.",
       "flicker": true,
       "accent": "#ef4444"
+    }
+  ]
+}`,
+        arsip: `// @studio-film {"gaya": "arsip"}
+{
+  "title": "Berkas Misteri 1987",
+  "style": "arsip",
+  "backgroundColor": "#1B1712",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "BERKAS · FAKTA",
+      "text": "Dokumen yang hilang selama 30 tahun",
+      "subtitle": "Catatan arsip tahun 1987 ini baru dibuka kembali untuk publik.",
+      "stamp": "RAHASIA",
+      "accent": "#C22F26"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "BUKTI LAPANGAN",
+      "text": "Tiga saksi menyebut jam yang sama",
+      "subtitle": "Semua laporan mencatat bunyi lonceng tepat pukul dua belas malam.",
+      "stamp": "TERBUKTI",
+      "accent": "#CFAE6E"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "KESIMPULAN ARSIP",
+      "text": "Kasus resmi ditutup",
+      "subtitle": "Fakta sejarah ini membantah rumor yang beredar selama puluhan tahun.",
+      "stamp": "SELESAI",
+      "accent": "#FFD54A"
+    }
+  ]
+}`,
+        blueprint: `// @studio-film {"gaya": "blueprint"}
+{
+  "title": "Cara Kerja Mesin Turbo",
+  "style": "blueprint",
+  "backgroundColor": "#071A33",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "CARA KERJA · SKEMA 01",
+      "text": "Udara bertekanan tinggi masuk turbin",
+      "subtitle": "Kompresor memadatkan oksigen hingga dua kali lipat tekanan normal.",
+      "metric": "2.4 BAR",
+      "accent": "#38BDF8"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "RASIO PRESISI",
+      "text": "Putaran mencapai 120.000 RPM",
+      "subtitle": "Bilah turbin berputar mulus di atas lapisan oli bertekanan.",
+      "metric": "120K RPM",
+      "accent": "#7DD3FC"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "EFISIENSI ENERGI",
+      "text": "Tenaga naik tanpa boros ruang",
+      "subtitle": "Gas buang yang tadinya terbuang diubah kembali menjadi dorongan.",
+      "metric": "+38%",
+      "accent": "#34D399"
+    }
+  ]
+}`,
+        sketsa: `// @studio-film {"gaya": "sketsa"}
+{
+  "title": "Kenapa Kita Suka Menunda?",
+  "style": "sketsa",
+  "backgroundColor": "#FAF7F0",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "PSIKOLOGI · CATATAN",
+      "text": "Pernah menunda tugas sampai mepet?",
+      "subtitle": "Bukan karena malas, otak kita sebenarnya sedang menghindari rasa cemas.",
+      "highlight": "rasa cemas",
+      "accent": "#F59E0B"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "EKSPERIMEN HARIAN",
+      "text": "Aturan 5 menit memecah kebuntuan",
+      "subtitle": "Begitu mulai lima menit pertama, resistensi mental turun drastis.",
+      "highlight": "lima menit",
+      "accent": "#FB923C"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "INTI PELAJARAN",
+      "text": "Mulai kecil lebih kuat dari niat besar",
+      "subtitle": "Langkah pertama yang ringan selalu mengalahkan rencana sempurna.",
+      "highlight": "Langkah pertama",
+      "accent": "#10B981"
+    }
+  ]
+}`,
+        hikayat: `// @studio-film {"gaya": "hikayat"}
+{
+  "title": "Legenda Danau Nusantara",
+  "style": "hikayat",
+  "backgroundColor": "#1A120B",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "LEGENDA · DAHULU KALA",
+      "text": "Konon sebuah desa berdiri di lembah hijau",
+      "subtitle": "Penduduknya hidup makmur di bawah lereng gunung yang tenang.",
+      "accent": "#D4AF37"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "KISAH RAKYAT",
+      "text": "Satu pantangan dilupakan saat pesta panen",
+      "subtitle": "Mata air kecil di tengah alun-alun terus membesar tanpa henti.",
+      "accent": "#F59E0B"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "SAINS & SEJARAH",
+      "text": "Kaldera purba membentuk danau raksasa",
+      "subtitle": "Cerita turun-temurun sering menyimpan memori geologi masa lampau.",
+      "accent": "#FDE68A"
+    }
+  ]
+}`,
+        geometrik: `// @studio-film {"gaya": "geometrik"}
+{
+  "title": "Efek Bunga Majemuk",
+  "style": "geometrik",
+  "backgroundColor": "#0B1117",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "FAKTA & ANGKA",
+      "text": "Naik 1% setiap hari selama setahun",
+      "subtitle": "Perubahan kecil harian terlihat sepele di minggu pertama.",
+      "metric": "1.01^365",
+      "bars": [20, 35, 55, 85],
+      "accent": "#34D399"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "PERBANDINGAN",
+      "text": "Hasil akhirnya bukan 3x, tapi 37x lipat",
+      "subtitle": "Pertumbuhan eksponensial melesat tajam di paruh kedua waktu.",
+      "metric": "37.7x",
+      "bars": [15, 28, 52, 98],
+      "accent": "#d8ff4f"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "ILUSTRASI · BUKAN SARAN KEUANGAN",
+      "text": "Konsistensi mengalahkan kecepatan sesaat",
+      "subtitle": "Grafik selalu memberi hadiah pada proses yang tidak terputus.",
+      "metric": "+3.678%",
+      "bars": [25, 48, 74, 100],
+      "accent": "#38BDF8"
+    }
+  ]
+}`,
+        terminal: `// @studio-film {"gaya": "terminal"}
+{
+  "title": "Cara Kerja Penipuan OTP",
+  "style": "terminal",
+  "backgroundColor": "#050B0E",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "EDUKASI · KEAMANAN",
+      "alert": "AUTH_REQUEST",
+      "text": "Penipu memicu login dari perangkat asing",
+      "subtitle": "Sistem bank mengirim kode OTP asli ke ponsel korban.",
+      "accent": "#22D3EE"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "REKAYASA SOSIAL",
+      "alert": "OTP_INTERCEPT",
+      "text": "Pelaku menyamar jadi kurir atau CS resmi",
+      "subtitle": "Mereka meminta 6 digit angka dengan alasan verifikasi paket.",
+      "accent": "#F43F5E"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "PERLINDUNGAN AKUN",
+      "alert": "ACCESS_BLOCKED",
+      "text": "Jangan pernah bagikan kode OTP ke siapa pun",
+      "subtitle": "Petugas resmi tidak pernah meminta kode rahasia lewat telepon.",
+      "accent": "#4ADE80"
+    }
+  ]
+}`,
+        lantang: `// @studio-film {"gaya": "lantang"}
+{
+  "title": "Hukum Parkinson",
+  "style": "lantang",
+  "backgroundColor": "#09090B",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "FOLIO 01 · ATURAN WAKTU",
+      "text": "PEKERJAAN SELALU MELEBAR",
+      "subtitle": "Tugas dua jam bisa terasa seharian jika kamu memberi tenggat seminggu.",
+      "accent": "#FB7185"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "FOLIO 02 · PRINSIP FOKUS",
+      "text": "BATASI WAKTU SECARA TEGAS",
+      "subtitle": "Tenggat pendek memaksa otak membuang hal yang tidak penting.",
+      "accent": "#d8ff4f"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "FOLIO 03 · KESIMPULAN",
+      "text": "SELESAI LEBIH BAIK DARI SEMPURNA",
+      "subtitle": "Kunci produktivitas bukan menambah jam kerja, tapi memangkas jeda.",
+      "accent": "#FACC15"
+    }
+  ]
+}`,
+        semesta: `// @studio-film {"gaya": "semesta"}
+{
+  "title": "Kenapa Terjadi Gerhana Bulan?",
+  "style": "semesta",
+  "backgroundColor": "#070B1E",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "BUMI · BULAN · MATAHARI",
+      "text": "Tiga benda langit sejajar di satu garis",
+      "subtitle": "Bumi berada tepat di tengah menghalangi cahaya Matahari menuju Bulan.",
+      "accent": "#818CF8"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "UMBRA BUMI",
+      "text": "Bayangan Bumi menyelimuti purnama",
+      "subtitle": "Atmosfer kita membiaskan cahaya merah sehingga Bulan tampak tembaga.",
+      "accent": "#FB7185"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "ASTRONOMI",
+      "text": "Aman dilihat langsung dengan mata telanjang",
+      "subtitle": "Berbeda dengan gerhana matahari, pantulan Bulan tidak menyilaukan mata.",
+      "accent": "#FDE047"
+    }
+  ]
+}`,
+        tubuh: `// @studio-film {"gaya": "tubuh"}
+{
+  "title": "Kenapa Cabai Terasa Pedas?",
+  "style": "tubuh",
+  "backgroundColor": "#1A0B12",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "[KAPSAISIN] · [LIDAH]",
+      "text": "Pedas sebenarnya bukan sebuah rasa",
+      "subtitle": "Senyawa kapsaisin menempel di reseptor panas tubuh bernama TRPV1.",
+      "accent": "#F43F5E"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "[OTAK] · SINYAL PANAS",
+      "text": "Otak mengira mulut sedang kepanasan",
+      "subtitle": "Tubuh langsung merespons dengan keringat dan detak jantung lebih cepat.",
+      "accent": "#FB923C"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "SAINS · TUBUH",
+      "text": "Susu lebih ampuh meredakan pedas",
+      "subtitle": "Protein kasein mengikat kapsaisin yang tidak bisa larut dalam air biasa.",
+      "accent": "#38BDF8"
+    }
+  ]
+}`,
+        kliping: `// @studio-film {"gaya": "kliping"}
+{
+  "title": "Cara Cek Berita Viral",
+  "style": "kliping",
+  "backgroundColor": "#17171B",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "MEDIA · CEK FAKTA",
+      "text": "Judul heboh sering memancing emosi",
+      "subtitle": "Berita palsu sengaja memakai tanda seru berlebihan agar langsung disebar.",
+      "stamp": "VIRAL?",
+      "accent": "#FACC15"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "GRUP KELUARGA",
+      "text": "Cek tanggal dan sumber aslinya dulu",
+      "subtitle": "Banyak foto lama tahun lalu dipakai ulang seolah kejadian hari ini.",
+      "stamp": "HOAKS!",
+      "accent": "#EF4444"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "LITERASI DIGITAL",
+      "text": "Saring sebelum membagikan ke grup",
+      "subtitle": "Satu menit verifikasi menyelamatkan banyak orang dari salah paham.",
+      "stamp": "FAKTA",
+      "accent": "#4ADE80"
+    }
+  ]
+}`,
+        kaset: `// @studio-film {"gaya": "kaset"}
+{
+  "title": "Kenangan Rental Kaset 90-an",
+  "style": "kaset",
+  "backgroundColor": "#140F0B",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "KANAL 9 · ARSIP 1996",
+      "text": "Dulu kita memutar ulang pita kaset",
+      "subtitle": "Suara desis analog dan klik tombol pemutar selalu terasa khas.",
+      "accent": "#FB923C"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "ERA VHS & WALKMAN",
+      "text": "Satu pita hanya muat beberapa lagu",
+      "subtitle": "Setiap sisi A dan B dipilih hati-hati sebagai kompilasi terbaik.",
+      "accent": "#FBBF24"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "NOSTALGIA ANALOG",
+      "text": "Keterbatasan justru membuat momen berharga",
+      "subtitle": "Menunggu lagu favorit diputar di radio jadi kenangan tak tergantikan.",
+      "accent": "#38BDF8"
+    }
+  ]
+}`,
+        merinding: `// @studio-film {"gaya": "merinding"}
+{
+  "title": "Grup Chat Kamar Kos 00:00",
+  "style": "merinding",
+  "backgroundColor": "#0A0710",
+  "watermark": "",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "badge": "SAPA · GRUP KOS (00:04)",
+      "chat": "Penghuni baru: Kak, yang di lorong belakang itu siapa ya?",
+      "text": "Pesan masuk tepat tengah malam",
+      "subtitle": "Padahal semua penghuni kos sedang mudik libur panjang.",
+      "flicker": true,
+      "accent": "#E879F9"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "badge": "NOMOR TIDAK DIKENAL",
+      "chat": "08xx: Pintumu belum dikunci kan?",
+      "text": "Status mengetik muncul di layar",
+      "subtitle": "Layar ponsel mendadak redup bersamaan dengan ketukan pelan di pintu.",
+      "flicker": true,
+      "accent": "#F43F5E"
+    },
+    {
+      "start": 10,
+      "end": 15,
+      "badge": "BERSAMBUNG",
+      "chat": "Sinyal hilang · Terhubung ke jaringan misterius",
+      "text": "Gagang pintu berputar perlahan",
+      "subtitle": "Dan notifikasi baru muncul: Aku sudah di dalam.",
+      "flicker": true,
+      "accent": "#FB7185"
     }
   ]
 }`
@@ -4998,6 +5564,30 @@
           drawStyleMalam(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
         } else if (styleMode === 'obor' && !scene.image) {
           drawStyleObor(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'arsip' && !scene.image) {
+          drawStyleArsip(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'blueprint' && !scene.image) {
+          drawStyleBlueprint(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'sketsa' && !scene.image) {
+          drawStyleSketsa(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'hikayat' && !scene.image) {
+          drawStyleHikayat(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'geometrik' && !scene.image) {
+          drawStyleGeometrik(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'terminal' && !scene.image) {
+          drawStyleTerminal(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'lantang' && !scene.image) {
+          drawStyleLantang(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'semesta' && !scene.image) {
+          drawStyleSemesta(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'tubuh' && !scene.image) {
+          drawStyleTubuh(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'kliping' && !scene.image) {
+          drawStyleKliping(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'kaset' && !scene.image) {
+          drawStyleKaset(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
+        } else if (styleMode === 'merinding' && !scene.image) {
+          drawStyleMerinding(ctx, scene, w, h, timeSec, progress, scaleUnit, accent);
         } else if (styleMode === 'ketik' && !scene.image) {
           const bg = ctx.createLinearGradient(0, 0, w, h);
           bg.addColorStop(0, '#09090d');
@@ -5148,6 +5738,685 @@
           }
         }
         ctx.restore();
+      }
+
+      function drawStyleArsip(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#1B1712';
+        ctx.fillRect(0, 0, w, h);
+
+        const lamp = ctx.createRadialGradient(w * 0.5, h * 0.35, 10, w * 0.5, h * 0.35, w * 0.85);
+        lamp.addColorStop(0, 'rgba(255,215,150,0.14)');
+        lamp.addColorStop(1, 'rgba(0,0,0,0.55)');
+        ctx.fillStyle = lamp;
+        ctx.fillRect(0, 0, w, h);
+
+        // Paper sheet tilted slightly
+        const cardW = w * 0.84;
+        const cardH = h * 0.50;
+        const cx = w * 0.5;
+        const cy = h * 0.43;
+        const dropY = (1 - Math.min(1, progress * 3)) * 28 * scaleUnit;
+        ctx.save();
+        ctx.translate(cx, cy + dropY);
+        ctx.rotate(-0.02);
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath();
+        ctx.roundRect(-cardW / 2 + 8 * scaleUnit, -cardH / 2 + 12 * scaleUnit, cardW, cardH, 10 * scaleUnit);
+        ctx.fill();
+
+        ctx.fillStyle = '#EEE5D0';
+        ctx.beginPath();
+        ctx.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 10 * scaleUnit);
+        ctx.fill();
+
+        // Tape at top
+        ctx.fillStyle = 'rgba(207, 174, 110, 0.75)';
+        ctx.fillRect(-55 * scaleUnit, -cardH / 2 - 10 * scaleUnit, 110 * scaleUnit, 24 * scaleUnit);
+
+        // Red push pin
+        ctx.fillStyle = '#C22F26';
+        ctx.beginPath();
+        ctx.arc(0, -cardH / 2 + 14 * scaleUnit, 9 * scaleUnit, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Badge
+        ctx.fillStyle = '#1E1C19';
+        ctx.font = `700 ${Math.round(16 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'left';
+        ctx.fillText(String(scene.badge || 'BERKAS · FAKTA').toUpperCase(), -cardW / 2 + 28 * scaleUnit, -cardH / 2 + 48 * scaleUnit);
+
+        // Ruled lines on paper
+        ctx.strokeStyle = 'rgba(30,28,25,0.12)';
+        ctx.lineWidth = 1.5 * scaleUnit;
+        for (let r = 0; r < 6; r++) {
+          const ly = -cardH / 2 + (88 + r * 38) * scaleUnit;
+          ctx.beginPath();
+          ctx.moveTo(-cardW / 2 + 26 * scaleUnit, ly);
+          ctx.lineTo(cardW / 2 - 26 * scaleUnit, ly);
+          ctx.stroke();
+        }
+
+        // Main headline text on paper
+        ctx.fillStyle = '#1E1C19';
+        ctx.font = `800 ${Math.round(30 * scaleUnit)}px Georgia, serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', cardW - 56 * scaleUnit);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, -cardW / 2 + 28 * scaleUnit, -cardH / 2 + (98 + idx * 42) * scaleUnit);
+        });
+
+        // Red stamp slam
+        const stampText = String(scene.stamp || 'FAKTA').toUpperCase();
+        const stampScale = progress < 0.25 ? 1.35 - (progress / 0.25) * 0.35 : 1;
+        ctx.save();
+        ctx.translate(cardW * 0.2, cardH * 0.24);
+        ctx.rotate(-0.18);
+        ctx.scale(stampScale, stampScale);
+        ctx.strokeStyle = '#C22F26';
+        ctx.lineWidth = 4 * scaleUnit;
+        ctx.strokeRect(-86 * scaleUnit, -26 * scaleUnit, 172 * scaleUnit, 52 * scaleUnit);
+        ctx.fillStyle = '#C22F26';
+        ctx.font = `900 ${Math.round(24 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(stampText, 0, 1);
+        ctx.restore();
+        ctx.restore();
+
+        if (scene.subtitle) {
+          ctx.font = `700 ${Math.round(25 * scaleUnit)}px "JetBrains Mono", monospace`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.84);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleBlueprint(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#071A33';
+        ctx.fillRect(0, 0, w, h);
+
+        // Blueprint grid
+        const step = 36 * scaleUnit;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Outer technical border
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+        ctx.lineWidth = 2 * scaleUnit;
+        ctx.strokeRect(w * 0.06, h * 0.08, w * 0.88, h * 0.84);
+
+        // Animated gear schematic
+        const gx = w * 0.5;
+        const gy = h * 0.34;
+        const gr = 74 * scaleUnit;
+        ctx.save();
+        ctx.translate(gx, gy);
+        ctx.rotate(timeSec * 0.7);
+        ctx.strokeStyle = accent || '#38BDF8';
+        ctx.lineWidth = 3 * scaleUnit;
+        ctx.beginPath();
+        ctx.arc(0, 0, gr, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, gr * 0.45, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let i = 0; i < 8; i++) {
+          const ang = (i / 8) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ang) * gr, Math.sin(ang) * gr);
+          ctx.lineTo(Math.cos(ang) * (gr + 16 * scaleUnit), Math.sin(ang) * (gr + 16 * scaleUnit));
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Metric callout
+        if (scene.metric) {
+          ctx.fillStyle = accent || '#38BDF8';
+          ctx.font = `800 ${Math.round(32 * scaleUnit)}px "JetBrains Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillText(String(scene.metric), w / 2, h * 0.50);
+        }
+
+        // Badge + Main Text
+        ctx.fillStyle = '#7DD3FC';
+        ctx.font = `700 ${Math.round(16 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(scene.badge || 'CARA KERJA').toUpperCase(), w / 2, h * 0.14);
+
+        ctx.fillStyle = '#F0F9FF';
+        ctx.font = `800 ${Math.round(32 * scaleUnit)}px Inter, sans-serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', w * 0.78);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h * 0.58 + idx * 42 * scaleUnit);
+        });
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(24 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.8);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleSketsa(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#FAF7F0';
+        ctx.fillRect(0, 0, w, h);
+
+        // Notebook ruled lines
+        ctx.strokeStyle = 'rgba(59, 130, 246, 0.16)';
+        ctx.lineWidth = 1.5 * scaleUnit;
+        for (let y = h * 0.14; y < h * 0.9; y += 38 * scaleUnit) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        // Left red margin
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.35)';
+        ctx.lineWidth = 2 * scaleUnit;
+        ctx.beginPath(); ctx.moveTo(w * 0.12, 0); ctx.lineTo(w * 0.12, h); ctx.stroke();
+
+        // Highlighter sweep
+        const sweepW = Math.min(1, progress * 2.2) * (w * 0.68);
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+        ctx.fillRect(w * 0.16, h * 0.42, sweepW, 46 * scaleUnit);
+
+        // Badge pill
+        ctx.fillStyle = '#18181B';
+        ctx.font = `700 ${Math.round(16 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'left';
+        ctx.fillText(String(scene.badge || 'PSIKOLOGI · CATATAN'), w * 0.16, h * 0.22);
+
+        // Hand-note style main text
+        ctx.fillStyle = '#18181B';
+        ctx.font = `800 ${Math.round(36 * scaleUnit)}px Georgia, serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', w * 0.72);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, w * 0.16, h * 0.34 + idx * 48 * scaleUnit);
+        });
+
+        // Simple doodle bulb / star
+        const bx = w * 0.78;
+        const by = h * 0.22 + Math.sin(timeSec * 2) * 4 * scaleUnit;
+        ctx.strokeStyle = accent || '#F59E0B';
+        ctx.lineWidth = 3.5 * scaleUnit;
+        ctx.beginPath();
+        ctx.arc(bx, by, 22 * scaleUnit, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (scene.subtitle) {
+          ctx.fillStyle = '#27272A';
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.76);
+          ctx.textAlign = 'left';
+          subLines.forEach((ln, idx) => {
+            ctx.fillText(ln, w * 0.16, h * 0.68 + idx * 34 * scaleUnit);
+          });
+        }
+      }
+
+      function drawStyleHikayat(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#1A120B');
+        bg.addColorStop(0.55, '#2A1B12');
+        bg.addColorStop(1, '#120B07');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Golden frame
+        ctx.strokeStyle = accent || '#D4AF37';
+        ctx.lineWidth = 3 * scaleUnit;
+        ctx.strokeRect(w * 0.06, h * 0.07, w * 0.88, h * 0.86);
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+        ctx.lineWidth = 1.5 * scaleUnit;
+        ctx.strokeRect(w * 0.08, h * 0.09, w * 0.84, h * 0.82);
+
+        // Gunungan silhouette
+        const gx = w * 0.5;
+        const gy = h * 0.35 + Math.sin(timeSec * 1.1) * 4 * scaleUnit;
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(gx, gy - 110 * scaleUnit);
+        ctx.quadraticCurveTo(gx + 95 * scaleUnit, gy + 10 * scaleUnit, gx + 70 * scaleUnit, gy + 95 * scaleUnit);
+        ctx.lineTo(gx - 70 * scaleUnit, gy + 95 * scaleUnit);
+        ctx.quadraticCurveTo(gx - 95 * scaleUnit, gy + 10 * scaleUnit, gx, gy - 110 * scaleUnit);
+        ctx.fill();
+        ctx.strokeStyle = accent || '#D4AF37';
+        ctx.lineWidth = 2.5 * scaleUnit;
+        ctx.stroke();
+
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = `700 ${Math.round(16 * scaleUnit)}px Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(scene.badge || 'HIKAYAT NUSANTARA').toUpperCase(), w / 2, h * 0.15);
+
+        ctx.fillStyle = '#FFFBEB';
+        ctx.font = `800 ${Math.round(34 * scaleUnit)}px Georgia, serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', w * 0.76);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h * 0.55 + idx * 46 * scaleUnit);
+        });
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Georgia, serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.78);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleGeometrik(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#0B1117';
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle dot grid
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        for (let x = w * 0.08; x < w * 0.94; x += 34 * scaleUnit) {
+          for (let y = h * 0.08; y < h * 0.92; y += 34 * scaleUnit) {
+            ctx.beginPath();
+            ctx.arc(x, y, 1.5 * scaleUnit, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Animated bar chart
+        const bars = Array.isArray(scene.bars) && scene.bars.length ? scene.bars : [25, 45, 72, 96];
+        const barW = 46 * scaleUnit;
+        const gap = 22 * scaleUnit;
+        const totalW = bars.length * barW + (bars.length - 1) * gap;
+        const startX = (w - totalW) / 2;
+        const baseY = h * 0.44;
+        const growth = Math.min(1, progress * 1.8);
+        bars.forEach((val, idx) => {
+          const bh = (Math.max(10, Math.min(100, val)) / 100) * 140 * scaleUnit * growth;
+          ctx.fillStyle = idx === bars.length - 1 ? (accent || '#34D399') : 'rgba(255,255,255,0.18)';
+          ctx.beginPath();
+          ctx.roundRect(startX + idx * (barW + gap), baseY - bh, barW, bh, 8 * scaleUnit);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = accent || '#34D399';
+        ctx.font = `900 ${Math.round(54 * scaleUnit)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(scene.metric || '37.7x'), w / 2, h * 0.24);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = `700 ${Math.round(15 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.fillText(String(scene.badge || 'FAKTA & ANGKA').toUpperCase(), w / 2, h * 0.13);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 ${Math.round(33 * scaleUnit)}px Inter, sans-serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', w * 0.8);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h * 0.54 + idx * 44 * scaleUnit);
+        });
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.82);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleTerminal(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#050B0E';
+        ctx.fillRect(0, 0, w, h);
+
+        // Top security status bar
+        ctx.fillStyle = '#0B161C';
+        ctx.fillRect(0, 0, w, 58 * scaleUnit);
+        ctx.fillStyle = accent || '#22D3EE';
+        ctx.font = `700 ${Math.round(15 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'left';
+        ctx.fillText(`SYS://SEC_MONITOR  [${scene.alert || 'ACTIVE'}]`, w * 0.06, 36 * scaleUnit);
+
+        // Packet stream lines
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.16)';
+        ctx.font = `500 ${Math.round(13 * scaleUnit)}px "JetBrains Mono", monospace`;
+        const tick = Math.floor(timeSec * 8);
+        for (let i = 0; i < 6; i++) {
+          const hex = ((tick + i * 17) * 2654435761 >>> 0).toString(16).padStart(8, '0').toUpperCase();
+          ctx.fillText(`0x${hex}  >>  PKT_${i + 1}  VERIFIED`, w * 0.07, h * 0.14 + i * 24 * scaleUnit);
+        }
+
+        // Main security card
+        ctx.fillStyle = '#091318';
+        ctx.strokeStyle = accent || '#22D3EE';
+        ctx.lineWidth = 2 * scaleUnit;
+        ctx.beginPath();
+        ctx.roundRect(w * 0.07, h * 0.34, w * 0.86, h * 0.32, 16 * scaleUnit);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = accent || '#22D3EE';
+        ctx.font = `700 ${Math.round(15 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.fillText(String(scene.badge || 'KEAMANAN SIBER').toUpperCase(), w * 0.11, h * 0.39);
+
+        ctx.fillStyle = '#ECFEFF';
+        ctx.font = `800 ${Math.round(31 * scaleUnit)}px Inter, sans-serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', w * 0.76);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, w * 0.11, h * 0.45 + idx * 42 * scaleUnit);
+        });
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.82);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleLantang(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#09090B';
+        ctx.fillRect(0, 0, w, h);
+
+        // Bold accent bar on left
+        ctx.fillStyle = accent || '#FB7185';
+        ctx.fillRect(w * 0.08, h * 0.24, 10 * scaleUnit, h * 0.34);
+
+        ctx.fillStyle = '#A1A1AA';
+        ctx.font = `700 ${Math.round(16 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'left';
+        ctx.fillText(String(scene.badge || 'FOLIO 01').toUpperCase(), w * 0.13, h * 0.27);
+
+        // Slam kinetic typography
+        const slam = progress < 0.2 ? 1.18 - (progress / 0.2) * 0.18 : 1;
+        ctx.save();
+        ctx.translate(w * 0.13, h * 0.35);
+        ctx.scale(slam, slam);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 ${Math.round(44 * scaleUnit)}px Inter, sans-serif`;
+        const lines = wrapTextLines(ctx, String(scene.text || '').toUpperCase(), w * 0.78);
+        lines.forEach((ln, idx) => {
+          ctx.fillStyle = idx === 0 ? (accent || '#FB7185') : '#FFFFFF';
+          ctx.fillText(ln, 0, idx * 54 * scaleUnit);
+        });
+        ctx.restore();
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(26 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.82);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.78, Math.round(36 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleSemesta(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#050816');
+        sky.addColorStop(0.6, '#0F172A');
+        sky.addColorStop(1, '#1E1B4B');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Twinkling stars
+        for (let i = 0; i < 28; i++) {
+          const sx = ((i * 197) % 100) / 100 * w;
+          const sy = ((i * 313) % 70) / 100 * h;
+          const alpha = 0.3 + 0.7 * Math.abs(Math.sin(timeSec * 1.8 + i));
+          ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, ((i % 3) + 1) * scaleUnit, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Orbit ellipse
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.35)';
+        ctx.lineWidth = 2 * scaleUnit;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.33, w * 0.34, h * 0.11, -0.2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Moon/Planet with eclipse shadow
+        const mx = w * 0.5;
+        const my = h * 0.33;
+        const mr = 64 * scaleUnit;
+        ctx.fillStyle = accent || '#818CF8';
+        ctx.beginPath();
+        ctx.arc(mx, my, mr, 0, Math.PI * 2);
+        ctx.fill();
+
+        const shadowOffset = (progress - 0.5) * 40 * scaleUnit;
+        ctx.fillStyle = 'rgba(7, 11, 30, 0.72)';
+        ctx.beginPath();
+        ctx.arc(mx + 22 * scaleUnit + shadowOffset, my - 8 * scaleUnit, mr * 0.92, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#C7D2FE';
+        ctx.font = `700 ${Math.round(16 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(scene.badge || 'SEMESTA · ASTRONOMI').toUpperCase(), w / 2, h * 0.13);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 ${Math.round(33 * scaleUnit)}px Inter, sans-serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', w * 0.82);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h * 0.55 + idx * 44 * scaleUnit);
+        });
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.82);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleTubuh(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.36, 20, w * 0.5, h * 0.36, w * 0.8);
+        bg.addColorStop(0, '#3B0D1E');
+        bg.addColorStop(1, '#1A0B12');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Cute pulsing cell character
+        const pulse = 1 + Math.sin(timeSec * 4) * 0.05;
+        const cx = w * 0.5;
+        const cy = h * 0.33;
+        const cr = 68 * scaleUnit * pulse;
+        ctx.fillStyle = accent || '#F43F5E';
+        ctx.beginPath();
+        ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = 4 * scaleUnit;
+        ctx.stroke();
+
+        // Cute eyes
+        const blink = Math.sin(timeSec * 2.3) > 0.94 ? 0.2 : 1;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.ellipse(cx - 20 * scaleUnit, cy - 8 * scaleUnit, 8 * scaleUnit, 10 * scaleUnit * blink, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + 20 * scaleUnit, cy - 8 * scaleUnit, 8 * scaleUnit, 10 * scaleUnit * blink, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#18181B';
+        ctx.beginPath(); ctx.arc(cx - 20 * scaleUnit, cy - 7 * scaleUnit, 4 * scaleUnit, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 20 * scaleUnit, cy - 7 * scaleUnit, 4 * scaleUnit, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#FDA4AF';
+        ctx.font = `700 ${Math.round(16 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(scene.badge || '[SEL] · SAINS TUBUH').toUpperCase(), w / 2, h * 0.14);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 ${Math.round(33 * scaleUnit)}px Inter, sans-serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', w * 0.82);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h * 0.54 + idx * 44 * scaleUnit);
+        });
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.82);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleKliping(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#17171B';
+        ctx.fillRect(0, 0, w, h);
+
+        // Stop-motion stepped tilt
+        const stepAngle = (Math.floor(timeSec * 3) % 2 === 0 ? -0.025 : 0.015);
+        ctx.save();
+        ctx.translate(w * 0.5, h * 0.42);
+        ctx.rotate(stepAngle);
+        const cw = w * 0.84;
+        const ch = h * 0.48;
+        ctx.fillStyle = '#F5F5F0';
+        ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+
+        // Yellow tape corners
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.85)';
+        ctx.fillRect(-cw / 2 + 12 * scaleUnit, -ch / 2 - 10 * scaleUnit, 76 * scaleUnit, 22 * scaleUnit);
+        ctx.fillRect(cw / 2 - 88 * scaleUnit, -ch / 2 - 10 * scaleUnit, 76 * scaleUnit, 22 * scaleUnit);
+
+        ctx.fillStyle = '#18181B';
+        ctx.font = `800 ${Math.round(16 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'left';
+        ctx.fillText(String(scene.badge || 'MEDIA · CEK FAKTA').toUpperCase(), -cw / 2 + 24 * scaleUnit, -ch / 2 + 44 * scaleUnit);
+
+        ctx.font = `900 ${Math.round(34 * scaleUnit)}px Georgia, serif`;
+        const lines = wrapTextLines(ctx, scene.text || '', cw - 48 * scaleUnit);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, -cw / 2 + 24 * scaleUnit, -ch / 2 + (98 + idx * 44) * scaleUnit);
+        });
+
+        // Stamp HOAKS / FAKTA
+        ctx.save();
+        ctx.translate(cw * 0.22, ch * 0.24);
+        ctx.rotate(-0.14);
+        ctx.fillStyle = accent || '#EF4444';
+        ctx.fillRect(-78 * scaleUnit, -24 * scaleUnit, 156 * scaleUnit, 48 * scaleUnit);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 ${Math.round(22 * scaleUnit)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(scene.stamp || 'CEK FAKTA').toUpperCase(), 0, 1);
+        ctx.restore();
+        ctx.restore();
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.82);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleKaset(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#140F0B';
+        ctx.fillRect(0, 0, w, h);
+
+        // VHS Scanlines
+        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        for (let y = 0; y < h; y += 6 * scaleUnit) {
+          ctx.fillRect(0, y, w, 2 * scaleUnit);
+        }
+
+        // Top VHS OSD
+        ctx.fillStyle = '#4ADE80';
+        ctx.font = `700 ${Math.round(18 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'left';
+        ctx.fillText(`PLAY ▶  00:${String(Math.floor(timeSec)).padStart(2, '0')}`, w * 0.08, h * 0.11);
+        ctx.fillStyle = accent || '#FB923C';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(scene.badge || 'KANAL 9').toUpperCase(), w * 0.92, h * 0.11);
+
+        // Cassette shell
+        const kw = w * 0.72;
+        const kh = 150 * scaleUnit;
+        const kx = (w - kw) / 2;
+        const ky = h * 0.24;
+        ctx.fillStyle = '#261D17';
+        ctx.strokeStyle = accent || '#FB923C';
+        ctx.lineWidth = 3 * scaleUnit;
+        ctx.beginPath();
+        ctx.roundRect(kx, ky, kw, kh, 14 * scaleUnit);
+        ctx.fill();
+        ctx.stroke();
+
+        // Spinning reels
+        [kx + kw * 0.3, kx + kw * 0.7].forEach((rx) => {
+          const ry = ky + kh * 0.5;
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.rotate(timeSec * 3.2);
+          ctx.strokeStyle = '#FDE68A';
+          ctx.lineWidth = 3 * scaleUnit;
+          ctx.beginPath(); ctx.arc(0, 0, 26 * scaleUnit, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-18 * scaleUnit, 0); ctx.lineTo(18 * scaleUnit, 0); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, -18 * scaleUnit); ctx.lineTo(0, 18 * scaleUnit); ctx.stroke();
+          ctx.restore();
+        });
+
+        ctx.fillStyle = '#FFF7ED';
+        ctx.font = `800 ${Math.round(33 * scaleUnit)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        const lines = wrapTextLines(ctx, scene.text || '', w * 0.82);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h * 0.54 + idx * 44 * scaleUnit);
+        });
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.82);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.79, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
+      }
+
+      function drawStyleMerinding(ctx, scene, w, h, timeSec, progress, scaleUnit, accent) {
+        ctx.fillStyle = '#0A0710';
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle red/purple horror flicker
+        const flick = scene.flicker && Math.sin(timeSec * 19) > 0.86 ? 0.14 : 0;
+        if (flick > 0) {
+          ctx.fillStyle = `rgba(244, 63, 94, ${flick})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Phone frame
+        const pw = w * 0.78;
+        const ph = h * 0.48;
+        const px = (w - pw) / 2;
+        const py = h * 0.15;
+        ctx.fillStyle = '#120E1D';
+        ctx.strokeStyle = 'rgba(232, 121, 249, 0.35)';
+        ctx.lineWidth = 2.5 * scaleUnit;
+        ctx.beginPath();
+        ctx.roundRect(px, py, pw, ph, 24 * scaleUnit);
+        ctx.fill();
+        ctx.stroke();
+
+        // Chat app header ("Sapa")
+        ctx.fillStyle = '#1D152E';
+        ctx.beginPath();
+        ctx.roundRect(px, py, pw, 48 * scaleUnit, [24 * scaleUnit, 24 * scaleUnit, 0, 0]);
+        ctx.fill();
+        ctx.fillStyle = accent || '#E879F9';
+        ctx.font = `700 ${Math.round(15 * scaleUnit)}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.fillText(String(scene.badge || 'SAPA · 00:00'), px + 18 * scaleUnit, py + 30 * scaleUnit);
+
+        // Chat bubble
+        const msg = String(scene.chat || scene.text || 'Sedang mengetik...');
+        ctx.fillStyle = '#2A1B3D';
+        ctx.beginPath();
+        ctx.roundRect(px + 18 * scaleUnit, py + 72 * scaleUnit, pw - 36 * scaleUnit, 110 * scaleUnit, 16 * scaleUnit);
+        ctx.fill();
+        ctx.fillStyle = '#F5D0FE';
+        ctx.font = `600 ${Math.round(20 * scaleUnit)}px Inter, sans-serif`;
+        const msgLines = wrapTextLines(ctx, msg, pw - 68 * scaleUnit);
+        msgLines.forEach((ln, idx) => {
+          ctx.fillText(ln, px + 34 * scaleUnit, py + 104 * scaleUnit + idx * 28 * scaleUnit);
+        });
+
+        // Typing dots
+        const dots = '.'.repeat((Math.floor(timeSec * 3) % 3) + 1);
+        ctx.fillStyle = '#F43F5E';
+        ctx.font = `600 ${Math.round(15 * scaleUnit)}px "JetBrains Mono", monospace`;
+        ctx.fillText(`sedang mengetik${dots}`, px + 22 * scaleUnit, py + ph - 24 * scaleUnit);
+
+        if (scene.subtitle) {
+          ctx.font = `600 ${Math.round(25 * scaleUnit)}px Inter, sans-serif`;
+          const subLines = wrapTextLines(ctx, scene.subtitle, w * 0.82);
+          drawSubtitleWithBox(ctx, subLines, w / 2, h * 0.78, Math.round(34 * scaleUnit), scaleUnit, true);
+        }
       }
 
       function renderFrameToCanvas(ctx, w, h, timeSec) {
@@ -5536,39 +6805,94 @@
         offCanvas.width = width;
         offCanvas.height = height;
         const offCtx = offCanvas.getContext('2d');
-        const stream = offCanvas.captureStream(fps);
-        const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-          ? 'video/webm;codecs=vp9'
-          : 'video/webm';
+        const videoStream = offCanvas.captureStream(fps);
+
+        const activeAudio = getActiveAudio();
+        let fallbackAudioCtx = null;
+        let fallbackAudioSrc = null;
+        let hasAudioTrack = false;
+        let combinedStream = videoStream;
+
+        if (activeAudio && activeAudio.buffer) {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            fallbackAudioCtx = new AudioCtx();
+            if (fallbackAudioCtx.state === 'suspended') {
+              await fallbackAudioCtx.resume();
+            }
+            if (typeof fallbackAudioCtx.createMediaStreamDestination === 'function') {
+              const dest = fallbackAudioCtx.createMediaStreamDestination();
+              fallbackAudioSrc = fallbackAudioCtx.createBufferSource();
+              fallbackAudioSrc.buffer = activeAudio.buffer;
+              fallbackAudioSrc.connect(dest);
+              const offsetSec = Math.max(0, segStartSec + getAudioOffsetSec());
+              const availDur = Math.max(0.05, activeAudio.buffer.duration - offsetSec);
+              if (offsetSec < activeAudio.buffer.duration) {
+                fallbackAudioSrc.start(0, offsetSec, Math.min(segDurSec, availDur));
+                combinedStream = new MediaStream([
+                  ...videoStream.getVideoTracks(),
+                  ...dest.stream.getAudioTracks()
+                ]);
+                hasAudioTrack = true;
+              }
+            }
+          } catch (_) {
+            hasAudioTrack = false;
+            combinedStream = videoStream;
+          }
+        }
+
+        const mimeCandidates = hasAudioTrack
+          ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+          : ['video/webm;codecs=vp9', 'video/webm'];
+        const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || 'video/webm';
 
         const chunks = [];
-        const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: bitrate });
+        const recorder = new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: bitrate });
         recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
         const donePromise = new Promise((resolve) => {
           recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
         });
 
-        recorder.start();
-        const startWall = performance.now();
-        const totalFramesEst = Math.max(1, Math.round(segDurSec * fps));
+        let startWall = performance.now();
         let drawn = 0;
-        while (!state.cancelRequested) {
-          const elapsed = (performance.now() - startWall) / 1000;
-          if (elapsed >= segDurSec) break;
-          renderFrameToCanvas(offCtx, width, height, segStartSec + elapsed);
-          drawn++;
-          const pct = Math.min(99, Math.round((elapsed / segDurSec) * 100));
-          const secPerFrame = elapsed / Math.max(1, drawn);
-          const remSec = Math.max(0, segDurSec - elapsed);
-          el.progressElapsed.textContent = `${elapsed.toFixed(1).replace('.', ',')} dtk`;
-          el.progressPercent.textContent = `${pct}%`;
-          el.progressBar.style.width = `${pct}%`;
-          el.progressFrameInfo.textContent = `Frame ${Math.min(drawn, totalFramesEst)}/${totalFramesEst} · ${secPerFrame.toFixed(2).replace('.', ',')} dtk per frame · ${formatRemainingShort(remSec)}`;
-          await new Promise((r) => setTimeout(r, 1000 / fps));
+        try {
+          recorder.start();
+          startWall = performance.now();
+          const totalFramesEst = Math.max(1, Math.round(segDurSec * fps));
+          const frameMs = 1000 / fps;
+          let nextFrameAt = startWall;
+
+          while (!state.cancelRequested) {
+            const now = performance.now();
+            const elapsed = (now - startWall) / 1000;
+            if (elapsed >= segDurSec) break;
+            renderFrameToCanvas(offCtx, width, height, segStartSec + elapsed);
+            drawn++;
+            const pct = Math.min(99, Math.round((elapsed / segDurSec) * 100));
+            const secPerFrame = elapsed / Math.max(1, drawn);
+            const remSec = Math.max(0, segDurSec - elapsed);
+            el.progressElapsed.textContent = `${elapsed.toFixed(1).replace('.', ',')} dtk`;
+            el.progressPercent.textContent = `${pct}%`;
+            el.progressBar.style.width = `${pct}%`;
+            el.progressFrameInfo.textContent = `Frame ${Math.min(drawn, totalFramesEst)}/${totalFramesEst} · ${secPerFrame.toFixed(2).replace('.', ',')} dtk per frame · ${formatRemainingShort(remSec)}`;
+            nextFrameAt += frameMs;
+            const waitMs = Math.max(0, nextFrameAt - performance.now());
+            await new Promise((r) => setTimeout(r, waitMs));
+          }
+        } finally {
+          if (recorder.state !== 'inactive') recorder.stop();
+          if (fallbackAudioSrc) {
+            try { fallbackAudioSrc.stop(); } catch (_) {}
+          }
+          if (fallbackAudioCtx) {
+            try { await fallbackAudioCtx.close(); } catch (_) {}
+          }
+          videoStream.getTracks().forEach((t) => t.stop());
+          combinedStream.getTracks().forEach((t) => t.stop());
         }
 
-        recorder.stop();
         const blob = await donePromise;
         const totalWallSec = Math.max(0.1, (performance.now() - startWall) / 1000);
         return state.cancelRequested ? null : {
@@ -5578,7 +6902,7 @@
           framesRendered: Math.max(1, drawn),
           firstFrameSec: 0.1,
           totalWallSec,
-          audioStatusText: 'fallback webm (tanpa audio)'
+          audioStatusText: hasAudioTrack ? 'fallback webm + audio' : 'fallback webm (tanpa audio)'
         };
       }
 
@@ -5818,7 +7142,7 @@
           const meta = document.createElement('div');
           meta.className = 'min-w-0 flex-1';
           meta.innerHTML = `
-            <p class="text-xs sm:text-sm font-bold text-white truncate">${item.name}</p>
+            <p class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(item.name)}</p>
             <p class="text-[11px] text-zinc-400 font-mono-code">${item.durationSec.toFixed(1)} dtk • ${formatBytes(item.sizeBytes)}</p>
           `;
 
@@ -6164,6 +7488,114 @@ TOPIK, GAYA & DURASI VIDEO SAYA:
           tag: 'Kartu Fakta',
           color: '#a8dcff',
           desc: 'Kartu edukasi bersih dengan lencana badge fakta dan sorot warna.',
+          sampleTime: 2.2
+        },
+        {
+          id: 'merinding',
+          name: 'MERINDING',
+          cat: 'horor',
+          tag: 'Horor Grup Chat',
+          color: '#E879F9',
+          desc: 'Teror tengah malam lewat layar obrolan Sapa dengan efek ketikan & kilatan.',
+          sampleTime: 2.2
+        },
+        {
+          id: 'arsip',
+          name: 'ARSIP',
+          cat: 'sejarah',
+          tag: 'Berkas Fakta',
+          color: '#CFAE6E',
+          desc: 'Meja kayu gelap, kertas berkas sejarah, pin merah, dan stempel bukti.',
+          sampleTime: 2.4
+        },
+        {
+          id: 'hikayat',
+          name: 'HIKAYAT',
+          cat: 'sejarah',
+          tag: 'Legenda Nusantara',
+          color: '#D4AF37',
+          desc: 'Bingkai emas klasik dengan siluet gunungan untuk legenda & sejarah.',
+          sampleTime: 2.2
+        },
+        {
+          id: 'blueprint',
+          name: 'BLUEPRINT',
+          cat: 'tech',
+          tag: 'Skema Teknik',
+          color: '#38BDF8',
+          desc: 'Latar biru teknik, grid presisi, roda gigi berputar, dan metrik teknis.',
+          sampleTime: 2.2
+        },
+        {
+          id: 'terminal',
+          name: 'TERMINAL',
+          cat: 'tech',
+          tag: 'Keamanan Siber',
+          color: '#22D3EE',
+          desc: 'Monitor keamanan siber dengan aliran paket hex dan kartu peringatan.',
+          sampleTime: 2.2
+        },
+        {
+          id: 'sketsa',
+          name: 'SKETSA',
+          cat: 'cerita',
+          tag: 'Buku Catatan',
+          color: '#F59E0B',
+          desc: 'Kertas catatan bergaris dengan sorot stabilo kuning untuk topik psikologi.',
+          sampleTime: 2.2
+        },
+        {
+          id: 'kaset',
+          name: 'KASET',
+          cat: 'cerita',
+          tag: 'Retro Analog',
+          color: '#FB923C',
+          desc: 'Nuansa TV/VHS tahun 90-an dengan scanline, kode PLAY, dan roda kaset.',
+          sampleTime: 2.2
+        },
+        {
+          id: 'geometrik',
+          name: 'GEOMETRIK',
+          cat: 'edukasi',
+          tag: 'Angka & Grafik',
+          color: '#34D399',
+          desc: 'Angka raksasa & grafik batang animasi untuk fakta ekonomi dan statistik.',
+          sampleTime: 2.5
+        },
+        {
+          id: 'lantang',
+          name: 'LANTANG',
+          cat: 'edukasi',
+          tag: 'Tipografi Tegas',
+          color: '#FB7185',
+          desc: 'Tipografi kontras tinggi beranimasi slam untuk opini dan aturan hidup.',
+          sampleTime: 2.0
+        },
+        {
+          id: 'semesta',
+          name: 'SEMESTA',
+          cat: 'edukasi',
+          tag: 'Buku Langit',
+          color: '#818CF8',
+          desc: 'Langit berbintang, lintasan orbit elips, dan bayangan gerhana bergerak.',
+          sampleTime: 2.5
+        },
+        {
+          id: 'tubuh',
+          name: 'TUBUH',
+          cat: 'edukasi',
+          tag: 'Sains Tubuh',
+          color: '#F43F5E',
+          desc: 'Karakter sel menggemaskan yang berkedip & berdenyut untuk sains biologi.',
+          sampleTime: 2.2
+        },
+        {
+          id: 'kliping',
+          name: 'KLIPING',
+          cat: 'edukasi',
+          tag: 'Cek Fakta Media',
+          color: '#FACC15',
+          desc: 'Kolase koran miring ala zine dengan selotip dan stempel cek fakta.',
           sampleTime: 2.2
         }
       ];
@@ -6640,9 +8072,8 @@ TOPIK & DURASI VIDEO SAYA:
 
             pdfCompressBar.style.width = '100%';
             pdfCompressPercent.textContent = '100%';
-            const url = URL.createObjectURL(blob);
             const baseName = pdfCompressFile.name.replace(/\.pdf$/i, '');
-            pdfCompressDownload.href = url;
+            setElementBlobUrl(pdfCompressDownload, 'href', blob);
             pdfCompressDownload.download = `${baseName}_kompres.pdf`;
 
             const savedPct = Math.max(0, Math.round((1 - blob.size / pdfCompressFile.size) * 100));
@@ -6677,7 +8108,7 @@ TOPIK & DURASI VIDEO SAYA:
           const row = document.createElement('div');
           row.className = 'rounded-xl bg-[#111116] border border-[#242430] px-3 py-2 flex items-center justify-between gap-2 text-xs';
           row.innerHTML = `
-            <span class="truncate text-zinc-200"><strong class="text-[#a8dcff] mr-1.5">${idx + 1}.</strong>${file.name} <span class="text-zinc-500">(${formatBytesLocal(file.size)})</span></span>
+            <span class="truncate text-zinc-200"><strong class="text-[#a8dcff] mr-1.5">${idx + 1}.</strong>${escapeHtml(file.name)} <span class="text-zinc-500">(${formatBytesLocal(file.size)})</span></span>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" data-merge-up="${idx}" class="px-2 py-1 rounded-lg bg-[#20202b] hover:bg-zinc-700 text-zinc-300 text-[11px]">↑</button>
               <button type="button" data-merge-down="${idx}" class="px-2 py-1 rounded-lg bg-[#20202b] hover:bg-zinc-700 text-zinc-300 text-[11px]">↓</button>
@@ -6748,7 +8179,7 @@ TOPIK & DURASI VIDEO SAYA:
             const outBytes = await merged.save();
             const blob = new Blob([outBytes], { type: 'application/pdf' });
             window.__qlLastMergePdf = { blob, name: 'gabungan_qithlab.pdf' };
-            pdfMergeDownload.href = URL.createObjectURL(blob);
+            setElementBlobUrl(pdfMergeDownload, 'href', blob);
             pdfMergeStats.textContent = `${mergePdfFiles.length} file -> ${totalPages} halaman (${formatBytesLocal(blob.size)})`;
             pdfMergeResult.classList.remove('hidden');
             showToast('File PDF berhasil digabung!', 'success');
@@ -6783,11 +8214,11 @@ TOPIK & DURASI VIDEO SAYA:
           card.className = 'rounded-xl bg-[#111116] border border-[#242430] p-2 space-y-1.5';
           card.innerHTML = `
             <div class="relative aspect-square rounded-lg overflow-hidden bg-black">
-              <img src="${item.url}" alt="${item.file.name}" class="w-full h-full object-cover" />
+              <img src="${item.url}" alt="${escapeHtml(item.file.name)}" class="w-full h-full object-cover" />
               <span class="absolute top-1 left-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/75 text-[#c7a7ff]">#${idx + 1}</span>
               <button type="button" data-imgpdf-del="${idx}" class="absolute top-1 right-1 w-5 h-5 rounded bg-black/75 text-rose-400 text-[10px] font-bold">✕</button>
             </div>
-            <p class="text-[10px] text-zinc-400 truncate">${item.file.name}</p>
+            <p class="text-[10px] text-zinc-400 truncate">${escapeHtml(item.file.name)}</p>
           `;
           imgToPdfList.appendChild(card);
         });
@@ -6871,7 +8302,7 @@ TOPIK & DURASI VIDEO SAYA:
 
             const outBytes = await doc.save();
             const blob = new Blob([outBytes], { type: 'application/pdf' });
-            imgToPdfDownload.href = URL.createObjectURL(blob);
+            setElementBlobUrl(imgToPdfDownload, 'href', blob);
             imgToPdfStats.textContent = `${imgPdfFiles.length} halaman PDF · ${formatBytesLocal(blob.size)}`;
             imgToPdfResult.classList.remove('hidden');
             showToast('PDF berhasil dibuat dari gambar!', 'success');
@@ -6972,11 +8403,10 @@ TOPIK & DURASI VIDEO SAYA:
               }
             }
             if (!blob) throw new Error('Gagal menghasilkan gambar.');
-            const url = URL.createObjectURL(blob);
+            const url = setElementBlobUrl(imgCompressDownload, 'href', blob);
             const ext = mime === 'image/webp' ? 'webp' : (mime === 'image/png' ? 'png' : 'jpg');
             const base = imgCompressFile.name.replace(/\.[^.]+$/, '');
             imgCompressPreview.src = url;
-            imgCompressDownload.href = url;
             imgCompressDownload.download = `${base}_kompres.${ext}`;
             const savedPct = Math.max(0, Math.round((1 - blob.size / imgCompressFile.size) * 100));
             imgCompressStats.textContent = `${formatBytesLocal(imgCompressFile.size)} -> ${formatBytesLocal(blob.size)} (hemat ${savedPct}% · ${w}x${h})`;
@@ -7086,16 +8516,23 @@ TOPIK & DURASI VIDEO SAYA:
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, c.width, c.height);
 
+        const canFilter = supportsCanvasFilter();
         ctx.save();
         ctx.translate(c.width / 2, c.height / 2);
         ctx.rotate((rot * Math.PI) / 180);
-        if (filterMode === 'clean') {
-          ctx.filter = 'contrast(1.28) brightness(1.08) saturate(0.9)';
-        } else if (filterMode === 'bw') {
-          ctx.filter = 'grayscale(1) contrast(1.65) brightness(1.12)';
+        if (canFilter) {
+          if (filterMode === 'clean') {
+            ctx.filter = 'contrast(1.28) brightness(1.08) saturate(0.9)';
+          } else if (filterMode === 'bw') {
+            ctx.filter = 'grayscale(1) contrast(1.65) brightness(1.12)';
+          }
         }
         ctx.drawImage(imgEl, -dw / 2, -dh / 2, dw, dh);
         ctx.restore();
+
+        if (!canFilter && (filterMode === 'clean' || filterMode === 'bw')) {
+          applyScanFilterFallback(ctx, c.width, c.height, filterMode);
+        }
 
         if (filterMode === 'bw') {
           const imgData = ctx.getImageData(0, 0, c.width, c.height);
@@ -7312,11 +8749,10 @@ TOPIK & DURASI VIDEO SAYA:
 
             const outBytes = await pdfDoc.save();
             const outBlob = new Blob([outBytes], { type: 'application/pdf' });
-            const outUrl = URL.createObjectURL(outBlob);
+            const outUrl = setElementBlobUrl(scanPdfDownload, 'href', outBlob);
             let outName = ((scanPdfFileName && scanPdfFileName.value) || 'hasil_scan.pdf').trim();
             window.__qlLastScanPdf = { blob: outBlob, name: outName.toLowerCase().endsWith('.pdf') ? outName : outName + '.pdf' };
             if (!outName.toLowerCase().endsWith('.pdf')) outName += '.pdf';
-            scanPdfDownload.href = outUrl;
             scanPdfDownload.download = outName;
             scanPdfStats.textContent = `${scanPdfPages.length} halaman · ${formatBytesLocal(outBlob.size)}`;
             scanPdfResult.classList.remove('hidden');
@@ -7403,8 +8839,7 @@ TOPIK & DURASI VIDEO SAYA:
         wmPreviewWrap.classList.remove('hidden');
         wmPreviewCanvas.toBlob((blob) => {
           if (!blob) return;
-          const url = URL.createObjectURL(blob);
-          wmDownloadBtn.href = url;
+          setElementBlobUrl(wmDownloadBtn, 'href', blob);
           wmDownloadBtn.download = `${wmSourceName}_watermark.jpg`;
           wmResultStats.textContent = `${w}x${h} px · ${formatBytesLocal(blob.size)}`;
         }, 'image/jpeg', 0.9);
@@ -7667,7 +9102,7 @@ TOPIK & DURASI VIDEO SAYA:
             page.drawImage(sigEmbed, { x, y, width: drawW, height: drawH });
             const outBytes = await pdfDoc.save();
             const outBlob = new Blob([outBytes], { type: 'application/pdf' });
-            signPdfDownload.href = URL.createObjectURL(outBlob);
+            setElementBlobUrl(signPdfDownload, 'href', outBlob);
             signPdfDownload.download = `${signPdfBaseName}_ttd.pdf`;
             signPdfStats.textContent = `Hal ${pageIdx + 1} · ${formatBytesLocal(outBlob.size)}`;
             signPdfResult.classList.remove('hidden');
@@ -7777,12 +9212,7 @@ TOPIK & DURASI VIDEO SAYA:
           const zip = new window.JSZip();
           pdfToImgOutputs.forEach((o) => zip.file(o.name, o.blob));
           const zipBlob = await zip.generateAsync({ type: 'blob' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(zipBlob);
-          a.download = `${(pdfToImgFile?.name || 'pdf').replace(/\.pdf$/i, '')}_gambar.zip`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+          triggerBlobDownload(zipBlob, `${(pdfToImgFile?.name || 'pdf').replace(/\.pdf$/i, '')}_gambar.zip`);
         });
       }
 
@@ -7856,7 +9286,7 @@ TOPIK & DURASI VIDEO SAYA:
         const base = (rmbgFile?.name || 'foto').replace(/\.[^.]+$/, '');
         rmbgPreviewCanvas.toBlob((blob) => {
           if (!blob) return;
-          rmbgDownloadBtn.href = URL.createObjectURL(blob);
+          setElementBlobUrl(rmbgDownloadBtn, 'href', blob);
           rmbgDownloadBtn.download = `${base}_nobg.${ext}`;
           rmbgResultStats.textContent = `${w}x${h} px · ${ext.toUpperCase()} · ${formatBytesLocal(blob.size)}`;
           rmbgResultWrap.classList.remove('hidden');
@@ -8039,12 +9469,7 @@ TOPIK & DURASI VIDEO SAYA:
           drawPasFotoToCanvas(out, false);
           out.toBlob((blob) => {
             if (!blob) return;
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `${pasFotoBase}_${key}.jpg`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            triggerBlobDownload(blob, `${pasFotoBase}_${key}.jpg`);
             showToast(`Pas foto ${key} berhasil diunduh!`, 'success');
           }, 'image/jpeg', 0.95);
         });
@@ -8088,12 +9513,7 @@ TOPIK & DURASI VIDEO SAYA:
 
           sheet.toBlob((blob) => {
             if (!blob) return;
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `${pasFotoBase}_${key}_lembar4R.jpg`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            triggerBlobDownload(blob, `${pasFotoBase}_${key}_lembar4R.jpg`);
             showToast(`Lembar cetak 4R (${cols * rows} foto) siap dicetak!`, 'success');
           }, 'image/jpeg', 0.95);
         });
@@ -8210,12 +9630,7 @@ TOPIK & DURASI VIDEO SAYA:
           renderQrToCanvas(hd, 1024);
           hd.toBlob((blob) => {
             if (!blob) return;
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `qrcode_${qrMode}.png`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            triggerBlobDownload(blob, `qrcode_${qrMode}.png`);
             showToast('QR Code PNG HD berhasil diunduh!', 'success');
           }, 'image/png');
         });
@@ -8374,7 +9789,7 @@ TOPIK & DURASI VIDEO SAYA:
             const outBytes = await outDoc.save();
             const blob = new Blob([outBytes], { type: 'application/pdf' });
             const base = pdfSplitFile.name.replace(/\.pdf$/i, '');
-            pdfSplitDownload.href = URL.createObjectURL(blob);
+            setElementBlobUrl(pdfSplitDownload, 'href', blob);
             pdfSplitDownload.download = `${base}_hal_${picked[0]}-${picked[picked.length - 1]}.pdf`;
             pdfSplitStats.textContent = `${picked.length} halaman diambil (${picked.join(', ')}) · ${formatBytesLocal(blob.size)}`;
             pdfSplitResult.classList.remove('hidden');
@@ -8494,13 +9909,17 @@ TOPIK & DURASI VIDEO SAYA:
             ctx.fillStyle = '#0a0a0d';
             ctx.fillRect(rx, ry, rw, rh);
           } else if (r.mode === 'blur') {
-            ctx.save();
-            ctx.beginPath();
-            ctx.rect(rx, ry, rw, rh);
-            ctx.clip();
-            ctx.filter = `blur(${Math.max(4, r.strength)}px)`;
-            ctx.drawImage(sensorImgEl, 0, 0, w, h);
-            ctx.restore();
+            if (supportsCanvasFilter()) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(rx, ry, rw, rh);
+              ctx.clip();
+              ctx.filter = `blur(${Math.max(4, r.strength)}px)`;
+              ctx.drawImage(sensorImgEl, 0, 0, w, h);
+              ctx.restore();
+            } else {
+              applyRegionBlurFallback(ctx, sensorImgEl, rx, ry, rw, rh, Math.max(4, r.strength));
+            }
           } else {
             const blk = Math.max(6, Math.round(r.strength * (Math.max(w, h) / 600)));
             const tw = Math.max(1, Math.ceil(rw / blk));
@@ -8623,12 +10042,7 @@ TOPIK & DURASI VIDEO SAYA:
           drawSensorCanvas();
           sensorBlurCanvas.toBlob((blob) => {
             if (!blob) return;
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'dokumen_tersensor.png';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            triggerBlobDownload(blob, 'dokumen_tersensor.png');
             showToast('Gambar aman berhasil diunduh!', 'success');
           }, 'image/png');
         });
@@ -8838,12 +10252,7 @@ TOPIK & DURASI VIDEO SAYA:
             }
           }
           const blob = new Blob([wavBuf], { type: 'audio/wav' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `potongan_audio_${start.toFixed(0)}-${end.toFixed(0)}s.wav`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+          triggerBlobDownload(blob, `potongan_audio_${start.toFixed(0)}-${end.toFixed(0)}s.wav`);
           showToast('Potongan audio WAV berhasil diunduh!', 'success');
         });
       }
