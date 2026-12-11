@@ -2969,7 +2969,7 @@
 
   <!-- Tutorial Lengkap Modal -->
   <div id="tutorialModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-    <div class="bento-card max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+    <div class="bento-card max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-[#262632]">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-xl bg-[#d8ff4f] text-[#0a0a0d] inline-flex items-center justify-center">
@@ -2977,7 +2977,7 @@
           </span>
           <div>
             <h3 class="text-sm font-extrabold text-white">Tutorial Lengkap &amp; Edukasi Privasi</h3>
-            <p class="text-[11px] text-zinc-400">Panduan Studio Video, 14 Alat PDF/Foto/Audio, Mode Offline PWA &amp; Keamanan Data</p>
+            <p class="text-[11px] text-zinc-400">Panduan Studio Video (20 Gaya), Cek Rekam Medis KLPCM/BPJS, 15 Alat Lokal, Tema Terang &amp; Mode Offline PWA</p>
           </div>
         </div>
         <button id="btnCloseTutorialModal" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#242430] text-zinc-300 hover:bg-zinc-700 transition">
@@ -2985,95 +2985,99 @@
         </button>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4 text-xs text-zinc-300 leading-relaxed">
+      <div class="p-5 overflow-y-auto space-y-4 text-xs text-zinc-300 leading-relaxed gallery-scroll">
+        <!-- 1. Studio Video & Galeri 20 Gaya -->
         <div class="rounded-2xl bg-[#111116] border border-[#242430] p-4 space-y-2">
           <div class="flex items-center gap-2 text-sm font-bold text-[#d8ff4f]">
             <span>1.</span>
-            <span>Siapkan Proyek (Pilih Salah Satu Cara)</span>
+            <span>Studio Video 2D &amp; Galeri 20 Gaya 9:16</span>
           </div>
           <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
-            <li><strong class="text-white">Coba Cepat:</strong> Klik salah satu chip gaya (<span class="text-[#d8ff4f]">CERITA, KETIK, INFOGRAFIS, SENJA, HACKER, KOSAN, MALAM, OBOR</span>) atau tombol <strong class="text-white">Muat Demo 22 dtk</strong> untuk langsung melihat pratinjau animasi.</li>
-            <li><strong class="text-white">Buat Pakai AI:</strong> Tekan <strong class="text-[#ffa575]">Salin Prompt AI</strong>, tempel ke chat AI, isi topik &amp; durasi video yang kamu mau, lalu tempel kode JSON hasilnya ke kotak kode dan tekan <strong class="text-white">Muat dari Kode</strong>.</li>
-            <li><strong class="text-white">Paket .zip Bergambar:</strong> Jika ingin memakai foto/gambar sendiri beserta audio, kemas <code class="text-[#a8dcff]">project.json</code> + gambar + audio ke dalam file <code class="text-[#a8dcff]">.zip</code> lalu unggah di tombol <strong class="text-white">Pilih File</strong> (lihat strukturnya lewat <strong class="text-white">Unduh Contoh .zip</strong>).</li>
+            <li><strong class="text-white">Galeri Gaya Interaktif (20 Gaya):</strong> Buka menu <strong class="text-[#c7a7ff]">Galeri Gaya</strong> di sidebar. Arahkan kursor ke kartu untuk melihat pratinjau gerak 9:16 langsung, cek panel <em>Live Preview</em> + palet warna di sisi kanan (desktop), lalu klik <strong class="text-white">Pakai Gaya</strong> atau <strong class="text-white">Salin Prompt</strong>.</li>
+            <li><strong class="text-white">Buat Pakai AI:</strong> Tekan <strong class="text-[#ffa575]">Salin Prompt AI</strong>, tempel ke chat AI, isi topik &amp; durasi video, lalu tempel kode JSON hasilnya ke kotak kode dan klik <strong class="text-white">Muat dari Kode</strong>.</li>
+            <li><strong class="text-white">Paket .zip Bergambar &amp; Audio:</strong> Kemas <code class="text-[#a8dcff]">project.json</code> + gambar + audio ke dalam <code class="text-[#a8dcff]">.zip</code>, atau unggah voice-over <code class="text-[#a8dcff]">.mp3/.wav</code> sendiri agar durasi adegan otomatis sinkron.</li>
           </ul>
         </div>
 
+        <!-- 2. Panduan Cek Rekam Medis (KLPCM & BPJS) -->
+        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/35 p-4 space-y-2.5">
+          <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
+            <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+            <span>2. Fitur Baru: Cek Kelengkapan Rekam Medis (KLPCM &amp; BPJS)</span>
+          </div>
+          <p class="text-zinc-200">
+            Dirancang khusus untuk membantu petugas PMIK/faskes menyaring kelengkapan berkas rekam medis secara <strong class="text-white">100% lokal di RAM perangkat (0% upload data pasien)</strong>:
+          </p>
+          <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
+            <li><strong class="text-white">4 Standar Formulir + Checklist Kustom:</strong> Pilih <em>Resume Medis</em>, <em>Klaim BPJS / INA-CBGs</em> (cek No. SEP, pasangan Tanggal Masuk–Keluar, kode ICD-9-CM, &amp; TTD Pasien), <em>Rawat Jalan SOAP</em>, atau <em>IGD</em>. Bisa tambah elemen wajib khas faskesmu lewat tombol <strong class="text-[#a8dcff]">Checklist Kustom</strong>.</li>
+            <li><strong class="text-white">Mode Cek Massal (Batch PDF):</strong> Pilih 10–50 file PDF sekaligus untuk diaudit otomatis dalam tabel rekap skor, status TTD, &amp; jumlah anomali, lalu unduh 1 file <strong class="text-white">Rekap Batch (CSV)</strong>.</li>
+            <li><strong class="text-white">Deteksi TTD Ganda &amp; Pilih Area Manual:</strong> Otomatis mengecek <strong>TTE kriptografis</strong> di biner PDF (<code>/Sig</code> &amp; <code>/ByteRange</code>) sekaligus kepadatan tinta di area tanda tangan. Klik thumbnail halaman PDF untuk <strong>zoom &amp; tarik kotak area TTD manual</strong> jika letak TTD di formulirmu berbeda.</li>
+            <li><strong class="text-white">Cek Anomali Typo &amp; OCR Scan:</strong> Menangkap salah ketik fatal (tanggal keluar lebih awal dari masuk, TD terbalik, suhu tanpa koma, tindakan tanpa ICD-9-CM). Untuk berkas scan kertas, tersedia tombol <strong class="text-amber-300">Baca Teks Scan (OCR Lokal)</strong> dan tombol <strong class="text-rose-300">Bersihkan Memori</strong> setelah selesai audit.</li>
+          </ul>
+        </div>
+
+        <!-- 3. Atur Suara, Kualitas & Tema Terang -->
         <div class="rounded-2xl bg-[#111116] border border-[#242430] p-4 space-y-2">
           <div class="flex items-center gap-2 text-sm font-bold text-[#a8dcff]">
-            <span>2.</span>
-            <span>Atur Pilihan Suara &amp; Sinkronisasi Durasi</span>
-          </div>
-          <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
-            <li><strong class="text-white">Suara dari proyek:</strong> Memakai file audio bawaan di dalam <code class="text-[#a8dcff]">.zip</code>.</li>
-            <li><strong class="text-white">File suara sendiri:</strong> Unggah file <code class="text-[#a8dcff]">.mp3 / .wav / .m4a</code> (misal voice-over rekamanmu). Durasi seluruh adegan otomatis menyesuaikan panjang suaramu!</li>
-            <li><strong class="text-white">Efek Bawaan:</strong> QithLab otomatis membuat musik latar &amp; efek suara (drone horor, ketik mekanis, atau pad santai) sesuai gaya proyek.</li>
-            <li><strong class="text-white">Tanpa suara:</strong> Render visual polos untuk diisi suara belakangan di aplikasi edit lain.</li>
-          </ul>
-        </div>
-
-        <div class="rounded-2xl bg-[#111116] border border-[#242430] p-4 space-y-2">
-          <div class="flex items-center gap-2 text-sm font-bold text-[#c7a7ff]">
             <span>3.</span>
-            <span>Atur Kualitas, Split &amp; Tes Kecepatan</span>
+            <span>Suara, Kualitas Render &amp; Sakelar Tema Terang/Gelap</span>
           </div>
           <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
-            <li><strong class="text-white">Rekomendasi HP:</strong> Gunakan <strong class="text-white">540×960</strong> (atau <strong class="text-white">720×1280</strong>) dengan <strong class="text-white">30 FPS</strong> agar proses render tetap cepat dan ringan.</li>
-            <li><strong class="text-white">Tes Kecepatan (3 dtk):</strong> Uji kemampuan perangkatmu sebelum merender video berdurasi 1–2 menit.</li>
-            <li><strong class="text-white">Split Otomatis:</strong> Isi kolom split (misal setiap 30 detik) jika ingin hasil video langsung terpecah menjadi beberapa bagian MP4.</li>
+            <li><strong class="text-white">Tema Terang / Gelap:</strong> Klik tombol <strong class="text-amber-300">Tema Terang</strong> di pojok kanan atas untuk tampilan cerah yang nyaman di ruang kerja terang/faskes. Pilihanmu otomatis tersimpan di browser.</li>
+            <li><strong class="text-white">Rekomendasi Render HP/PC:</strong> Gunakan <strong class="text-white">720×1280 · 30 FPS</strong> (atau 540×960 untuk HP ringan), manfaatkan <strong class="text-white">Tes Kecepatan (3 dtk)</strong> dan <strong class="text-white">Split Otomatis</strong> untuk video panjang.</li>
+            <li><strong class="text-white">Efek Suara Bawaan:</strong> Tersedia pilihan suara proyek (.zip), voice-over sendiri (.mp3/.wav), atau efek suara sintesis otomatis sesuai gaya.</li>
           </ul>
         </div>
 
+        <!-- 4. Ringkasan 20 Gaya 2D -->
         <div class="rounded-2xl bg-[#111116] border border-[#242430] p-4 space-y-2">
           <div class="flex items-center gap-2 text-sm font-bold text-[#ffa575]">
             <span>4.</span>
-            <span>Kenali 8 Gaya 2D QithLab</span>
+            <span>Kategori 20 Gaya Visual 2D QithLab</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#d8ff4f]">CERITA</strong> — Visual gelap sinematik atau foto dari .zip</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#c7a7ff]">KETIK</strong> — Editor kode mengetik huruf demi huruf</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#a8dcff]">INFOGRAFIS</strong> — Kartu fakta dengan lencana badge</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#ffa575]">SENJA</strong> — Kartun tokoh lidi di kedai + sorot kata</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#4ade80]">HACKER</strong> — Layar CRT hijau, kursor &amp; efek glitch</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#f472b6]">KOSAN</strong> — Horor kartun malam hujan + chat HP</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#93c5fd]">MALAM</strong> — Horor siluet kota dingin &amp; lampu berkedip</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#fb923c]">OBOR</strong> — Horor kampung rumah panggung jingga</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#93c5fd]">Horor (4):</strong> MALAM, OBOR, KOSAN, MERINDING</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#ffa575]">Cerita &amp; Kartun (4):</strong> SENJA, CERITA, SKETSA, KASET</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#CFAE6E]">Sejarah &amp; Arsip (2):</strong> ARSIP, HIKAYAT</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#4ade80]">Teknologi &amp; Kode (4):</strong> HACKER, KETIK, BLUEPRINT, TERMINAL</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632] sm:col-span-2"><strong class="text-[#a8dcff]">Edukasi &amp; Sains (6):</strong> INFOGRAFIS, GEOMETRIK, LANTANG, SEMESTA, TUBUH, KLIPING</div>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/35 p-4 space-y-2.5">
-          <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
-            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
-            <span>5. Edukasi Penting: Kenapa QithLab 100% Lokal &amp; Offline?</span>
+        <!-- 5. Edukasi Privasi & Mode Offline PWA -->
+        <div class="rounded-2xl bg-[#111116] border border-[#242430] p-4 space-y-2.5">
+          <div class="flex items-center gap-2 text-sm font-bold text-[#c7a7ff]">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+            <span>5. Privasi 100% Lokal &amp; Cara Pakai Offline (PWA)</span>
           </div>
-          <p class="text-zinc-200">
-            Banyak situs kompres PDF, hapus background, atau edit KTP gratis di internet bekerja dengan cara <strong class="text-white">mengunggah file kamu ke server mereka</strong>. Sekali KTP, KK, ijazah, slip gaji, atau tanda tanganmu masuk ke server orang lain, kamu tidak pernah tahu apakah file itu benar-benar dihapus atau disimpan/disalahgunakan.
-          </p>
           <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
-            <li><strong class="text-white">Zero Upload (100% di Browser):</strong> Di QithLab, seluruh proses terjadi di RAM HP atau laptopmu sendiri. Tidak ada 1 byte pun foto, KTP, PDF, atau audio yang dikirim ke internet.</li>
-            <li><strong class="text-white">Bisa Dipakai Saat Mode Pesawat (PWA):</strong> Setelah membuka <code class="text-[#d8ff4f]">qithlab.my.id</code> sekali, klik <strong class="text-white">Install App (Offline)</strong> di menu kiri (atau <em>Tambahkan ke Layar Utama</em> di Chrome). Setelah terpasang, QithLab tetap jalan penuh meski internet dimatikan.</li>
-            <li><strong class="text-white">Tips Aman Kirim KTP/Dokumen:</strong> Sebelum mengirim foto KTP ke mana pun, biasakan tutup bagian sensitif pakai <strong class="text-rose-300">Sensor / Blur Data</strong> lalu beri label tujuan &amp; tanggal lewat <strong class="text-amber-300">Watermark KTP</strong>.</li>
+            <li><strong class="text-white">Zero Upload (100% di Browser):</strong> Seluruh olah PDF, rekam medis pasien, KTP, foto, audio, dan render video diproses murni di RAM perangkatmu—tidak ada 1 byte pun berkas yang dikirim ke server.</li>
+            <li><strong class="text-white">Mode Offline Permanen (PWA):</strong> Buka <code class="text-[#d8ff4f]">qithlab.my.id</code> sekali saat ada internet lalu klik <strong class="text-white">Install App (Offline)</strong> di sidebar (atau <em>Tambahkan ke Layar Utama</em> di Chrome). Service Worker (<code class="text-[#a8dcff]">sw.js</code>) otomatis menyimpan aplikasi &amp; seluruh pustaka PDF ke cache perangkat sehingga bisa dipakai penuh tanpa internet.</li>
+            <li><strong class="text-white">Tips Aman Kirim KTP/Dokumen:</strong> Tutup bagian sensitif pakai <strong class="text-rose-300">Sensor / Blur Data</strong> lalu beri label tujuan &amp; tanggal lewat <strong class="text-amber-300">Watermark KTP</strong>.</li>
           </ul>
         </div>
 
+        <!-- 6. Panduan 15 Alat Lokal -->
         <div class="rounded-2xl bg-[#111116] border border-[#242430] p-4 space-y-2.5">
           <div class="flex items-center gap-2 text-sm font-bold text-[#d8ff4f]">
             <span>6.</span>
-            <span>Panduan 14 Alat PDF, Pas Foto &amp; Audio</span>
+            <span>Panduan 15 Alat PDF, Rekam Medis, Pas Foto &amp; Audio</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-emerald-500/30 sm:col-span-2"><strong class="text-emerald-400">Cek Rekam Medis (KLPCM &amp; BPJS):</strong> Audit kelengkapan 4 komponen + SEP/ICD-9-CM, mode batch banyak PDF, cek TTE &amp; tinta TTD visual, deteksi typo, checklist kustom, sensor privasi, &amp; ekspor CSV.</div>
             <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#ffa575]">Kompres PDF (Preset CPNS):</strong> Pilih level Ringan/Sedang/Ekstrem atau target cepat <em>Maks 200 KB, 500 KB, 1 MB</em>.</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#a8dcff]">Gabung &amp; Pisah PDF:</strong> Satukan beberapa PDF (lalu lanjut kompres 1 klik) atau ambil halaman tertentu saja.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#a8dcff]">Gabung &amp; Pisah PDF:</strong> Satukan beberapa PDF (lanjut kompres 1 klik) atau ambil halaman tertentu saja.</div>
             <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-emerald-400">Scan PDF + Auto-Crop:</strong> Foto dokumen dari kamera, aktifkan Auto-Crop &amp; filter Cerah/Hitam-Putih tajam.</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#c7a7ff]">Gambar ↔ PDF:</strong> Ubah foto/JPG menjadi satu PDF rapi, atau ekstrak halaman PDF jadi gambar PNG/JPG (.zip).</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-rose-300">Sensor / Blur Data:</strong> Sentuh &amp; geser jari di atas foto untuk menutup NIK, nomor rekening, atau alamat (Mozaik/Blur/Blok).</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-amber-400">Watermark KTP &amp; TTD PDF:</strong> Beri teks pengaman miring berulang pada foto, atau tempel tanda tangan langsung di halaman PDF.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-[#c7a7ff]">Gambar ↔ PDF:</strong> Ubah foto/JPG menjadi satu PDF rapi, atau ekstrak halaman PDF jadi PNG/JPG (.zip).</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-rose-300">Sensor / Blur Data:</strong> Geser jari/kursor di atas foto untuk menutup NIK, nomor rekening, atau alamat.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-amber-400">Watermark KTP &amp; TTD PDF:</strong> Beri teks pengaman miring berulang pada foto, atau tempel tanda tangan di PDF.</div>
             <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-violet-400">Hapus BG &amp; Crop Pas Foto:</strong> Hapus latar polos lalu lanjut 1 klik ke Crop 3×4, 4×6, 2×3 &amp; Lembar Cetak 4R.</div>
-            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-teal-300">Kompres Gambar, QR &amp; Audio:</strong> Perkecil foto sesuai target KB, buat QR Code HD (Link/WA/Wi-Fi), &amp; potong lagu MP3 jadi WAV.</div>
+            <div class="rounded-xl bg-[#18181f] p-2.5 border border-[#262632]"><strong class="text-teal-300">Kompres Gambar, QR &amp; Audio:</strong> Perkecil foto sesuai target KB, buat QR Code HD, &amp; potong MP3 jadi WAV.</div>
           </div>
         </div>
 
         <div class="rounded-2xl bg-[#d8ff4f]/10 border border-[#d8ff4f]/30 p-3.5 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs text-zinc-200">Siap mencoba? Salin template Prompt AI lalu tempel hasilnya di Proyek &amp; Kode.</span>
+          <span class="text-xs text-zinc-200">Siap mencoba? Salin template Prompt AI atau langsung uji 15 alat lokal di menu kiri.</span>
           <button id="btnTutorialCopyPrompt" type="button" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-[#d8ff4f] text-[#0a0a0d] hover:brightness-105 transition">
             Salin Prompt AI
           </button>
