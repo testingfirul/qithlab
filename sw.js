@@ -1,6 +1,6 @@
-// QithLab Service Worker — Cache Offline PWA Penuh (v2)
+// QithLab Service Worker — Cache Offline PWA Penuh (v3)
 // Letakkan file sw.js ini di folder root hosting (satu folder dengan index.html)
-const CACHE_NAME = 'qithlab-offline-v2';
+const CACHE_NAME = 'qithlab-offline-v3';
 
 const CORE_ASSETS = [
   './',
@@ -20,14 +20,13 @@ const CDN_ASSETS = [
   'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'
 ];
 
-// Domain pustaka eksternal yang diizinkan masuk cache lokal saat diakses (termasuk OCR Tesseract & font)
+// Domain pustaka eksternal & font yang diizinkan masuk cache lokal saat diakses
 const CACHEABLE_HOSTS = [
   'cdn.tailwindcss.com',
   'cdn.jsdelivr.net',
   'unpkg.com',
   'fonts.googleapis.com',
-  'fonts.gstatic.com',
-  'tessdata.projectnaptha.com'
+  'fonts.gstatic.com'
 ];
 
 self.addEventListener('install', (event) => {
@@ -69,7 +68,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Abaikan blob:, data:, chrome-extension: — data pasien/file lokal tidak pernah lewat SW
+  // Abaikan blob:, data:, chrome-extension: — file lokal pengguna tidak pernah lewat SW
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
   const isSameOrigin = url.origin === self.location.origin;
@@ -91,7 +90,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Pustaka CDN, OCR Tesseract/traineddata, Font, & aset statis lokal: Cache-First
+  // 2. Pustaka CDN, Font, & aset statis lokal: Cache-First
   if (isSameOrigin || isCacheableCdn) {
     event.respondWith(
       caches.match(req).then((cached) => {
@@ -107,3 +106,4 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
+                                 
