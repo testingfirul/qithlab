@@ -625,6 +625,158 @@
         transition: none !important;
       }
     }
+
+    /* === QithLab Tema Terang (Light Neo-Bento) === */
+    html[data-theme="light"] {
+      --bg-shell: #f3f5f9;
+      --bg-stage: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --border-subtle: #e2e8f0;
+      color-scheme: light;
+    }
+    html[data-theme="light"] body {
+      background-color: var(--bg-shell);
+      color: #0f172a;
+    }
+    html[data-theme="light"] aside,
+    html[data-theme="light"] #sidebar {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .bento-stage {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .bento-card {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.07);
+    }
+    html[data-theme="light"] .studio-input,
+    html[data-theme="light"] input[type="text"],
+    html[data-theme="light"] input[type="number"],
+    html[data-theme="light"] select,
+    html[data-theme="light"] textarea {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .studio-input::placeholder,
+    html[data-theme="light"] input::placeholder,
+    html[data-theme="light"] textarea::placeholder {
+      color: #94a3b8 !important;
+    }
+    /* Surface dark utility overrides for clean light cards & modals */
+    html[data-theme="light"] [class*="bg-[#0a0a0d]"],
+    html[data-theme="light"] [class*="bg-[#0b0b10]"],
+    html[data-theme="light"] [class*="bg-[#0d0d13]"],
+    html[data-theme="light"] [class*="bg-[#0e0e15]"],
+    html[data-theme="light"] [class*="bg-[#0f0f15]"],
+    html[data-theme="light"] [class*="bg-[#101016]"],
+    html[data-theme="light"] [class*="bg-[#101017]"],
+    html[data-theme="light"] [class*="bg-[#10121a]"],
+    html[data-theme="light"] [class*="bg-[#101318]"],
+    html[data-theme="light"] [class*="bg-[#111116]"],
+    html[data-theme="light"] [class*="bg-[#111118]"],
+    html[data-theme="light"] [class*="bg-[#121219]"],
+    html[data-theme="light"] [class*="bg-[#12121a]"],
+    html[data-theme="light"] [class*="bg-[#13131d]"],
+    html[data-theme="light"] [class*="bg-[#14141c]"],
+    html[data-theme="light"] [class*="bg-[#151520]"],
+    html[data-theme="light"] [class*="bg-[#161621]"],
+    html[data-theme="light"] [class*="bg-[#18181f]"],
+    html[data-theme="light"] [class*="bg-[#1a1a24]"],
+    html[data-theme="light"] [class*="bg-[#1c1c27]"],
+    html[data-theme="light"] [class*="bg-[#1d1d29]"],
+    html[data-theme="light"] [class*="bg-[#1f1f2b]"],
+    html[data-theme="light"] [class*="bg-[#1f1f2c]"],
+    html[data-theme="light"] [class*="bg-[#22222f]"],
+    html[data-theme="light"] [class*="bg-[#222230]"],
+    html[data-theme="light"] [class*="bg-[#23232f]"],
+    html[data-theme="light"] [class*="bg-[#242430]"] {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] #galleryModal > div,
+    html[data-theme="light"] #galleryModal .bg-gradient-to-r {
+      background: #ffffff !important;
+    }
+    html[data-theme="light"] .gallery-card {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .gallery-card:hover {
+      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.16);
+    }
+    html[data-theme="light"] [class*="border-[#1"],
+    html[data-theme="light"] [class*="border-[#2"],
+    html[data-theme="light"] [class*="border-white/"] {
+      border-color: #e2e8f0 !important;
+    }
+    /* Crisp readable text in Light Mode */
+    html[data-theme="light"] .text-white,
+    html[data-theme="light"] .text-zinc-100,
+    html[data-theme="light"] .text-zinc-200 {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .text-zinc-300 {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .text-zinc-400,
+    html[data-theme="light"] .text-zinc-500 {
+      color: #64748b !important;
+    }
+    /* Preserve white text on dark poster/video captions and dark solid badges */
+    html[data-theme="light"] .gallery-stage-916 .text-white,
+    html[data-theme="light"] .gallery-stage-916 h4,
+    html[data-theme="light"] #rmPdfPreviewStrip span {
+      color: #ffffff !important;
+    }
+    html[data-theme="light"] .bg-black\/35 {
+      background-color: #f1f5f9 !important;
+      color: #1e293b !important;
+    }
+    /* High-contrast lime accent text on light backgrounds */
+    html[data-theme="light"] .text-\[\#d8ff4f\] {
+      color: #4d7c0f !important;
+    }
+    html[data-theme="light"] .text-\[\#a8dcff\] {
+      color: #0369a1 !important;
+    }
+    html[data-theme="light"] .text-\[\#c7a7ff\] {
+      color: #6d28d9 !important;
+    }
+    html[data-theme="light"] .text-emerald-300,
+    html[data-theme="light"] .text-emerald-400 {
+      color: #047857 !important;
+    }
+    html[data-theme="light"] .text-amber-200,
+    html[data-theme="light"] .text-amber-300 {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .text-rose-100,
+    html[data-theme="light"] .text-rose-300 {
+      color: #be123c !important;
+    }
+    html[data-theme="light"] .nav-item {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .nav-item:hover {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .nav-item.active {
+      background-color: #d8ff4f !important;
+      color: #0a0a0d !important;
+    }
+    html[data-theme="light"] .ql-brand-wave span {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .ql-live-dot {
+      background-color: #65a30d;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#d8ff4f]/30 selection:text-[#d8ff4f]">
@@ -846,6 +998,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button id="btnThemeToggle" type="button" aria-label="Ganti tema gelap atau terang" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-[#18181f] hover:bg-[#242432] border border-[#282834] text-zinc-200 transition">
+            <i id="themeToggleIcon" data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span id="themeToggleLabel">Tema Terang</span>
+          </button>
           <span id="engineStatusBadge" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-[#18181f] border border-[#282834] text-zinc-300">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             Mengecek WebCodecs...
@@ -12770,6 +12926,51 @@ TOPIK & DURASI VIDEO SAYA:
             });
             downloadCsvFile(`rekap-batch-klpcm-${new Date().toISOString().slice(0, 10)}.csv`, rows);
             showToast('Rekap CSV Batch KLPCM diunduh.', 'success');
+          });
+        }
+      })();
+
+      // =========================================================
+      // SAKELAR TEMA GELAP / TERANG (100% LOKAL)
+      // =========================================================
+      (function initThemeToggle() {
+        const THEME_KEY = 'qithlab_theme_v1';
+        const btn = document.getElementById('btnThemeToggle');
+        const label = document.getElementById('themeToggleLabel');
+
+        function applyTheme(mode, persist = true) {
+          const isLight = mode === 'light';
+          if (isLight) {
+            document.documentElement.setAttribute('data-theme', 'light');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+          if (label) label.textContent = isLight ? 'Tema Gelap' : 'Tema Terang';
+          if (btn) {
+            const oldIcon = btn.querySelector('i, svg');
+            if (oldIcon) {
+              oldIcon.outerHTML = isLight
+                ? '<i id="themeToggleIcon" data-lucide="moon" class="w-3.5 h-3.5 text-indigo-600"></i>'
+                : '<i id="themeToggleIcon" data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>';
+              if (window.lucide) lucide.createIcons({ nodes: [btn] });
+            }
+          }
+          if (persist) {
+            try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (_) {}
+          }
+        }
+
+        let savedTheme = 'dark';
+        try {
+          const t = localStorage.getItem(THEME_KEY);
+          if (t === 'light' || t === 'dark') savedTheme = t;
+        } catch (_) {}
+        applyTheme(savedTheme, false);
+
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            applyTheme(cur === 'light' ? 'dark' : 'light', true);
           });
         }
       })();
