@@ -11273,15 +11273,15 @@ TOPIK & DURASI VIDEO SAYA:
             .replace(/"/g, '&quot;');
         }
 
-        function isMeaningfulValue(val) {
+        function isMeaningfulValue(val, allowSingleChar = false) {
           const v = cleanVal(val);
-          if (!v || v.length < 2) return false;
+          if (!v || (!allowSingleChar && v.length < 2)) return false;
           if (PLACEHOLDER_RE.test(v)) return false;
           if (NEXT_LABEL_RE.test(v) && v.includes(':')) return false;
           return true;
         }
 
-        function findLabeledField(lines, labelRegex, valueValidator) {
+        function findLabeledField(lines, labelRegex, valueValidator, allowSingleChar = false) {
           let labelOnlyHit = null;
           for (let i = 0; i < lines.length; i++) {
             const line = lines[i];
@@ -11295,7 +11295,7 @@ TOPIK & DURASI VIDEO SAYA:
                 candidate = nextLine;
               }
             }
-            if (isMeaningfulValue(candidate)) {
+            if (isMeaningfulValue(candidate, allowSingleChar)) {
               if (!valueValidator || valueValidator(candidate)) {
                 return { status: 'complete', evidence: cleanVal(line).slice(0, 120), note: '' };
               }
@@ -11396,7 +11396,7 @@ TOPIK & DURASI VIDEO SAYA:
             forms: ['resume', 'bpjs', 'rajal', 'igd'],
             label: 'Jenis Kelamin (L/P)',
             check: (raw, lines) => {
-              const r = findLabeledField(lines, /\b(jenis\s*kelamin|kelamin|j\.?\s*k\.?|sex|gender)\b/i, (v) => /(laki|perempuan|pria|wanita|\bl\b|\bp\b|male|female)/i.test(v));
+              const r = findLabeledField(lines, /\b(jenis\s*kelamin|kelamin|j\.?\s*k\.?|sex|gender)\b/i, (v) => /(laki|perempuan|pria|wanita|\bl\b|\bp\b|male|female)/i.test(v), true);
               if (r.status === 'complete') return r;
               const direct = raw.match(/\b(laki[\s-]*laki|perempuan)\b/i);
               if (direct) return { status: 'complete', evidence: direct[0], note: '' };
@@ -11532,7 +11532,7 @@ TOPIK & DURASI VIDEO SAYA:
             check: (raw, lines) => {
               const codes = [];
               for (const line of lines) {
-                if (/(icd[\s-]*9|prosedur|tindakan|operasi|kode)/i.test(line)) {
+                if (/(icd[\s-]*9|prosedur|tindakan|operasi|kode|rontgen|usg|ekg|radiologi|penunjang|transfusi|bedah|\(\d{2}\.\d{1,2}\))/i.test(line)) {
                   const re = /\b(\d{2}\.\d{1,2})\b/g;
                   let m;
                   while ((m = re.exec(line)) !== null) {
@@ -11689,14 +11689,14 @@ TOPIK & DURASI VIDEO SAYA:
         function detectAnomalies(raw, lines, results) {
           const anomalies = [];
 
-          // 1. Tanggal Keluar < Tanggal Masuk
-          const mLine = lines.find((l) => /\b(tanggal\s*masuk|tgl\.?\s*masuk|mrs)\b/i.test(l));
-          const kLine = lines.find((l) => /\b(tanggal\s*keluar|tgl\.?\s*keluar|tanggal\s*pulang|tgl\.?\s*pulang|krs)\b/i.test(l));
-          if (mLine && kLine) {
-            const dIn = parseIndoDate(mLine);
-            const dOut = parseIndoDate(kLine);
+          // 1. Tanggal Keluar < Tanggal Masuk (aman untuk baris 2-kolom SIMRS)
+          const mMatch = raw.match(/\b(?:tanggal\s*masuk|tgl\.?\s*masuk|mrs)\b[^\n]{0,45}/i);
+          const kMatch = raw.match(/\b(?:tanggal\s*keluar|tgl\.?\s*keluar|tanggal\s*pulang|tgl\.?\s*pulang|krs)\b[^\n]{0,45}/i);
+          if (mMatch && kMatch) {
+            const dIn = parseIndoDate(mMatch[0]);
+            const dOut = parseIndoDate(kMatch[0]);
             if (dIn && dOut && dOut.getTime() < dIn.getTime()) {
-              anomalies.push(`Tanggal Keluar (${kLine.slice(0, 45)}) lebih awal daripada Tanggal Masuk (${mLine.slice(0, 45)}). Kemungkinan salah ketik tanggal/tahun.`);
+              anomalies.push(`Tanggal Keluar (${cleanVal(kMatch[0]).slice(0, 40)}) lebih awal daripada Tanggal Masuk (${cleanVal(mMatch[0]).slice(0, 40)}). Kemungkinan salah ketik tanggal/tahun.`);
             }
           }
 
