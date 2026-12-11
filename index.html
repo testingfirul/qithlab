@@ -777,6 +777,163 @@
     html[data-theme="light"] .ql-live-dot {
       background-color: #65a30d;
     }
+
+    /* === PRO UPGRADES: COMMAND PALETTE, SMART DROP, BEFORE/AFTER, ORGANIZE PDF & ACCESSIBILITY === */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .ql-cmd-item.active, .ql-cmd-item:hover {
+      background: rgba(216, 255, 79, 0.14);
+      border-color: rgba(216, 255, 79, 0.4);
+      color: #ffffff;
+    }
+    html[data-theme="light"] .ql-cmd-item.active,
+    html[data-theme="light"] .ql-cmd-item:hover {
+      background: #e6f5b0;
+      border-color: #65a30d;
+      color: #111827;
+    }
+    .ql-ba-stage {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-image:
+        linear-gradient(45deg, #1b1b24 25%, transparent 25%),
+        linear-gradient(-45deg, #1b1b24 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b1b24 75%),
+        linear-gradient(-45deg, transparent 75%, #1b1b24 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    html[data-theme="light"] .ql-ba-stage {
+      border-color: #cbd5e1;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    }
+    .ql-ba-after-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .ql-ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #d8ff4f;
+      box-shadow: 0 0 12px rgba(216, 255, 79, 0.7);
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .ql-ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: #d8ff4f;
+      color: #0a0a0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      border: 2px solid #0a0a0d;
+    }
+    .ql-org-page-card {
+      transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .ql-org-page-card.deleted {
+      opacity: 0.35;
+      border-color: rgba(244, 63, 94, 0.5) !important;
+    }
+    .ql-chain-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+    html[data-theme="light"] .ql-chain-bar {
+      border-top-color: #cbd5e1;
+    }
+    html[data-theme="light"] #qlNetStatusPill {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+    html[data-theme="light"] #btnOpenCmdPalette {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+    html[data-theme="light"] #btnOpenCmdPalette kbd {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+    html[data-theme="light"] .ql-ba-badge-dark {
+      color: #ffffff !important;
+      background: rgba(15, 23, 42, 0.85) !important;
+    }
+    html[data-theme="light"] #qlGlobalDropOverlay > div {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: #65a30d !important;
+    }
+    /* Fix ALL remaining dark surface hex classes in Light Mode (including Tes Kecepatan & OFFLINE GPU 2D) */
+    html[data-theme="light"] .bg-\[\#09090d\],
+    html[data-theme="light"] .bg-\[\#0c0c11\],
+    html[data-theme="light"] .bg-\[\#0d0d12\],
+    html[data-theme="light"] .bg-\[\#111117\],
+    html[data-theme="light"] .bg-\[\#131920\],
+    html[data-theme="light"] .bg-\[\#15151c\],
+    html[data-theme="light"] .bg-\[\#181822\],
+    html[data-theme="light"] .bg-\[\#1c1c26\],
+    html[data-theme="light"] .bg-\[\#1c1c28\],
+    html[data-theme="light"] .bg-\[\#1e1e28\],
+    html[data-theme="light"] .bg-\[\#1f1f29\],
+    html[data-theme="light"] .bg-\[\#232330\],
+    html[data-theme="light"] .bg-\[\#242432\],
+    html[data-theme="light"] .bg-\[\#252534\],
+    html[data-theme="light"] .bg-\[\#2a2a38\],
+    html[data-theme="light"] .bg-\[\#2b2b3d\],
+    html[data-theme="light"] .bg-\[\#2c2c3e\],
+    html[data-theme="light"] .bg-\[\#2d2d3e\],
+    html[data-theme="light"] .bg-\[\#2d2d40\],
+    html[data-theme="light"] .bg-\[\#2e2e40\] {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] #btnSpeedTest {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] #btnSpeedTest:hover {
+      background-color: #f1f5f9 !important;
+      border-color: #94a3b8 !important;
+    }
+    html[data-theme="light"] #sidebar .bg-\[\#15151c\] .bg-\[\#d8ff4f\] {
+      background-color: #16a34a !important;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#d8ff4f]/30 selection:text-[#d8ff4f]">
@@ -853,6 +1010,14 @@
             </div>
           </div>
 
+          <div id="qlPinnedSection" class="hidden">
+            <p class="px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-[#d8ff4f] flex items-center gap-1.5">
+              <i data-lucide="pin" class="w-3 h-3"></i>
+              Alat Dipin
+            </p>
+            <div id="qlPinnedList" class="space-y-1"></div>
+          </div>
+
           <div>
             <p class="px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500">Alat &amp; Utilitas</p>
             <div class="space-y-1">
@@ -915,6 +1080,14 @@
               <button type="button" data-tool-tab="rekam-medis" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-left">
                 <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i>
                 Cek Rekam Medis
+              </button>
+              <button type="button" data-tool-tab="organize-pdf" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-left">
+                <i data-lucide="layout-grid" class="w-4 h-4 text-amber-300"></i>
+                Atur Halaman PDF
+              </button>
+              <button type="button" data-tool-tab="sanitize-meta" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-left">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-cyan-300"></i>
+                Hapus Metadata
               </button>
               <button id="btnInstallPwa" type="button" class="hidden w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-left bg-[#d8ff4f]/15 text-[#d8ff4f] border border-[#d8ff4f]/35 hover:bg-[#d8ff4f] hover:text-[#0a0a0d] transition mt-2">
                 <span class="flex items-center gap-2">
@@ -998,6 +1171,15 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button id="btnOpenCmdPalette" type="button" aria-label="Buka pencarian cepat alat" class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#18181f] hover:bg-[#242432] border border-[#282834] text-zinc-300 hover:text-white transition">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#d8ff4f]"></i>
+            <span class="hidden sm:inline">Cari Alat</span>
+            <kbd class="text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-[#101016] border border-[#2d2d3a] text-zinc-400">Ctrl+K</kbd>
+          </button>
+          <button id="qlNetStatusPill" type="button" title="Klik untuk uji bukti 0% upload & status PWA offline" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#18181f] hover:bg-[#242432] border border-emerald-500/35 text-emerald-300 transition">
+            <span id="qlNetDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="qlNetLabel">Siap Offline</span>
+          </button>
           <button id="btnThemeToggle" type="button" aria-label="Ganti tema gelap atau terang" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-[#18181f] hover:bg-[#242432] border border-[#282834] text-zinc-200 transition">
             <i id="themeToggleIcon" data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>
             <span id="themeToggleLabel">Tema Terang</span>
@@ -1123,7 +1305,7 @@
             <span class="hidden sm:inline text-[10px] font-mono-code text-zinc-500">100% Lokal di Perangkat</span>
           </div>
           <button type="button" data-quick-tool="compress-pdf" class="text-[11px] font-bold text-[#d8ff4f] hover:underline shrink-0">
-            Lihat Semua (15) →
+            Lihat Semua (17) →
           </button>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1162,6 +1344,18 @@
           <button type="button" data-quick-tool="rekam-medis" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-emerald-500/30 hover:border-emerald-400/70 text-left transition">
             <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
             <span class="text-xs font-bold text-zinc-100 truncate">Cek Rekam Medis</span>
+          </button>
+          <button type="button" data-quick-tool="organize-pdf" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-amber-400/30 hover:border-amber-300/70 text-left transition">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-amber-300 shrink-0"></i>
+            <span class="text-xs font-bold text-zinc-100 truncate">Atur Halaman PDF</span>
+          </button>
+          <button type="button" data-quick-tool="sanitize-meta" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-cyan-400/30 hover:border-cyan-300/70 text-left transition">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-cyan-300 shrink-0"></i>
+            <span class="text-xs font-bold text-zinc-100 truncate">Hapus Metadata</span>
+          </button>
+          <button type="button" data-quick-tool="merge-pdf" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#1c1c26] border border-[#242430] hover:border-[#a8dcff]/60 text-left transition">
+            <i data-lucide="files" class="w-4 h-4 text-[#a8dcff] shrink-0"></i>
+            <span class="text-xs font-bold text-zinc-100 truncate">Gabung PDF</span>
           </button>
         </div>
       </section>
@@ -1639,10 +1833,20 @@
               Semua proses berjalan langsung di browser perangkatmu tanpa unggah ke server.
             </p>
           </div>
-          <button id="btnBackToStudio" type="button" class="inline-flex items-center gap-2 self-start md:self-auto text-xs font-bold px-4 py-2.5 rounded-xl bg-[#18181f] hover:bg-[#d8ff4f] text-zinc-200 hover:text-[#0a0a0d] border border-[#2b2b39] transition">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            Kembali ke Studio Video
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="qlPinActiveToolBtn" type="button" title="Pin alat ini ke sidebar favorit" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-[#18181f] hover:bg-[#23232f] text-zinc-200 border border-[#2a2a36] transition">
+              <i id="qlPinActiveIcon" data-lucide="pin" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span id="qlPinActiveLabel">Pin Favorit</span>
+            </button>
+            <button id="qlCopyToolLinkBtn" type="button" title="Salin link langsung ke alat ini" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-[#18181f] hover:bg-[#23232f] text-[#a8dcff] border border-[#a8dcff]/30 transition">
+              <i data-lucide="link" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Salin Link</span>
+            </button>
+            <button id="btnBackToStudio" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-[#18181f] hover:bg-[#23232f] text-zinc-200 border border-[#2a2a36] transition">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              Kembali ke Studio Video
+            </button>
+          </div>
         </div>
 
         <!-- Tool Switcher Pills -->
@@ -1691,6 +1895,12 @@
           </button>
           <button type="button" data-tool-pill="rekam-medis" class="tool-pill-btn text-xs font-bold px-4 py-2 rounded-full bg-[#18181f] text-zinc-300 border border-[#282834] hover:text-white transition">
             Cek Rekam Medis
+          </button>
+          <button type="button" data-tool-pill="organize-pdf" class="tool-pill-btn text-xs font-bold px-4 py-2 rounded-full bg-[#18181f] text-zinc-300 border border-[#282834] hover:text-white transition">
+            Atur Halaman PDF
+          </button>
+          <button type="button" data-tool-pill="sanitize-meta" class="tool-pill-btn text-xs font-bold px-4 py-2 rounded-full bg-[#18181f] text-zinc-300 border border-[#282834] hover:text-white transition">
+            Hapus Metadata
           </button>
         </div>
 
@@ -1776,6 +1986,13 @@
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               Unduh PDF
             </a>
+            <div class="ql-chain-bar w-full">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Lanjut ke:</span>
+              <button type="button" data-chain-src="compress-pdf" data-chain-target="organize-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-amber-300 hover:text-[#0a0a0d] text-amber-300 border border-amber-300/30 transition">Atur Halaman →</button>
+              <button type="button" data-chain-src="compress-pdf" data-chain-target="sign-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-cyan-300 hover:text-[#0a0a0d] text-cyan-300 border border-cyan-300/30 transition">Tanda Tangan →</button>
+              <button type="button" data-chain-src="compress-pdf" data-chain-target="rekam-medis" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-emerald-400 hover:text-[#0a0a0d] text-emerald-300 border border-emerald-400/30 transition">Cek Rekam Medis →</button>
+              <button type="button" data-chain-src="compress-pdf" data-chain-target="sanitize-meta" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-sky-300 hover:text-[#0a0a0d] text-sky-300 border border-sky-300/30 transition">Hapus Metadata →</button>
+            </div>
           </div>
         </section>
 
@@ -1822,6 +2039,13 @@
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               Unduh PDF
             </a>
+            </div>
+            <div class="ql-chain-bar w-full">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Lanjut ke:</span>
+              <button type="button" data-chain-src="merge-pdf" data-chain-target="compress-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-[#ffa575] hover:text-[#0a0a0d] text-[#ffa575] border border-[#ffa575]/30 transition">Kompres PDF →</button>
+              <button type="button" data-chain-src="merge-pdf" data-chain-target="organize-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-amber-300 hover:text-[#0a0a0d] text-amber-300 border border-amber-300/30 transition">Atur Halaman →</button>
+              <button type="button" data-chain-src="merge-pdf" data-chain-target="sign-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-cyan-300 hover:text-[#0a0a0d] text-cyan-300 border border-cyan-300/30 transition">Tanda Tangan →</button>
+              <button type="button" data-chain-src="merge-pdf" data-chain-target="rekam-medis" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-emerald-400 hover:text-[#0a0a0d] text-emerald-300 border border-emerald-400/30 transition">Cek Rekam Medis →</button>
             </div>
           </div>
         </section>
@@ -1990,18 +2214,43 @@
             Kompres Gambar Sekarang
           </button>
 
-          <div id="imgCompressResult" class="hidden rounded-2xl bg-[#111116] border border-[#d8ff4f]/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
-              <img id="imgCompressPreview" alt="Pratinjau hasil kompresi" class="w-16 h-16 rounded-xl object-cover border border-[#282834] shrink-0" />
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-white">Gambar berhasil dikompres!</p>
-                <p id="imgCompressStats" class="text-[11px] text-zinc-400 font-mono-code mt-0.5"></p>
+          <div id="imgCompressResult" class="hidden rounded-2xl bg-[#111116] border border-[#d8ff4f]/40 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <img id="imgCompressPreview" alt="Pratinjau hasil kompresi" class="w-14 h-14 rounded-xl object-cover border border-[#282834] shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-white">Gambar berhasil dikompres!</p>
+                  <p id="imgCompressStats" class="text-[11px] text-zinc-400 font-mono-code mt-0.5"></p>
+                </div>
               </div>
+              <a id="imgCompressDownload" href="#" download="gambar_terkompresi.jpg" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#d8ff4f] text-[#0a0a0d] text-xs font-extrabold hover:brightness-105 transition shrink-0">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Unduh Gambar
+              </a>
             </div>
-            <a id="imgCompressDownload" href="#" download="gambar_terkompresi.jpg" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#d8ff4f] text-[#0a0a0d] text-xs font-extrabold hover:brightness-105 transition shrink-0">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              Unduh Gambar
-            </a>
+            <!-- Interactive Before/After Comparison Slider -->
+            <div id="imgCompBaContainer" class="hidden space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                <span>Geser untuk bandingkan kualitas (Asli vs Kompresi)</span>
+                <span id="imgCompBaRatio" class="font-mono-code text-[#d8ff4f]">50%</span>
+              </div>
+              <div id="imgCompBaStage" class="ql-ba-stage w-full max-h-[320px] flex items-center justify-center">
+                <img id="imgCompBaBefore" alt="Gambar asli" class="block w-full max-h-[320px] object-contain pointer-events-none" />
+                <div id="imgCompBaAfterClip" class="ql-ba-after-clip" style="clip-path: inset(0 0 0 50%);">
+                  <img id="imgCompBaAfter" alt="Gambar hasil kompresi" class="block w-full h-full max-h-[320px] object-contain pointer-events-none" />
+                </div>
+                <div id="imgCompBaDivider" class="ql-ba-divider" style="left: 50%;"><div class="ql-ba-knob">⇄</div></div>
+                <span class="ql-ba-badge-dark absolute top-2 left-2 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-black/75 text-white border border-white/15 pointer-events-none">Asli</span>
+                <span class="absolute top-2 right-2 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#d8ff4f] text-[#0a0a0d] pointer-events-none">Kompresi</span>
+              </div>
+              <input id="imgCompBaRange" type="range" min="0" max="100" value="50" aria-label="Posisi pembanding sebelum sesudah" class="w-full accent-[#d8ff4f]" />
+            </div>
+            <div class="ql-chain-bar">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Lanjut ke:</span>
+              <button type="button" data-chain-src="compress-img" data-chain-target="img-to-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-[#c7a7ff] hover:text-[#0a0a0d] text-[#c7a7ff] border border-[#c7a7ff]/30 transition">Gambar ke PDF →</button>
+              <button type="button" data-chain-src="compress-img" data-chain-target="watermark-img" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-amber-400 hover:text-[#0a0a0d] text-amber-300 border border-amber-400/30 transition">Watermark KTP/Foto →</button>
+              <button type="button" data-chain-src="compress-img" data-chain-target="sanitize-meta" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-cyan-300 hover:text-[#0a0a0d] text-cyan-300 border border-cyan-300/30 transition">Hapus Metadata →</button>
+            </div>
           </div>
         </section>
 
@@ -2097,6 +2346,12 @@
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 Unduh PDF
               </a>
+            </div>
+            <div class="ql-chain-bar w-full">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Lanjut ke:</span>
+              <button type="button" data-chain-src="scan-pdf" data-chain-target="compress-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-[#ffa575] hover:text-[#0a0a0d] text-[#ffa575] border border-[#ffa575]/30 transition">Kompres PDF →</button>
+              <button type="button" data-chain-src="scan-pdf" data-chain-target="organize-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-amber-300 hover:text-[#0a0a0d] text-amber-300 border border-amber-300/30 transition">Atur Halaman →</button>
+              <button type="button" data-chain-src="scan-pdf" data-chain-target="rekam-medis" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-emerald-400 hover:text-[#0a0a0d] text-emerald-300 border border-emerald-400/30 transition">Cek Rekam Medis →</button>
             </div>
           </div>
         </section>
@@ -2376,8 +2631,26 @@
           </div>
 
           <div id="rmbgResultWrap" class="hidden rounded-2xl bg-[#111116] border border-violet-400/40 p-4 space-y-3">
-            <div class="rounded-xl p-3 flex items-center justify-center max-h-[360px] overflow-auto" style="background-image: linear-gradient(45deg, #1b1b24 25%, transparent 25%), linear-gradient(-45deg, #1b1b24 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1b1b24 75%), linear-gradient(-45deg, transparent 75%, #1b1b24 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-zinc-300">Pratinjau Hasil</span>
+              <button id="btnRmbgToggleCompare" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-violet-400/15 hover:bg-violet-400 text-violet-300 hover:text-[#0a0a0d] border border-violet-400/35 transition">
+                Bandingkan Sebelum/Sesudah ⇄
+              </button>
+            </div>
+            <div id="rmbgCanvasBox" class="rounded-xl p-3 flex items-center justify-center max-h-[360px] overflow-auto" style="background-image: linear-gradient(45deg, #1b1b24 25%, transparent 25%), linear-gradient(-45deg, #1b1b24 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1b1b24 75%), linear-gradient(-45deg, transparent 75%, #1b1b24 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;">
               <canvas id="rmbgPreviewCanvas" class="max-w-full max-h-[320px] rounded-lg cursor-crosshair" title="Ketuk area latar untuk pilih warna latar"></canvas>
+            </div>
+            <div id="rmbgBaBox" class="hidden space-y-1.5">
+              <div id="rmbgBaStage" class="ql-ba-stage w-full max-h-[320px] flex items-center justify-center">
+                <img id="rmbgBaBefore" alt="Foto asli" class="block w-full max-h-[320px] object-contain pointer-events-none" />
+                <div id="rmbgBaAfterClip" class="ql-ba-after-clip" style="clip-path: inset(0 0 0 50%);">
+                  <img id="rmbgBaAfter" alt="Hasil hapus background" class="block w-full h-full max-h-[320px] object-contain pointer-events-none" />
+                </div>
+                <div id="rmbgBaDivider" class="ql-ba-divider" style="left: 50%;"><div class="ql-ba-knob">⇄</div></div>
+                <span class="ql-ba-badge-dark absolute top-2 left-2 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-black/75 text-white border border-white/15 pointer-events-none">Asli</span>
+                <span class="absolute top-2 right-2 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-violet-400 text-[#0a0a0d] pointer-events-none">Hasil</span>
+              </div>
+              <input id="rmbgBaRange" type="range" min="0" max="100" value="50" aria-label="Posisi pembanding hapus background" class="w-full accent-violet-400" />
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="rmbgResultStats" class="text-[11px] text-zinc-400 font-mono-code"></span>
@@ -2885,6 +3158,10 @@
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                   Salin Ringkasan KLPCM
                 </button>
+                <button id="btnRmExportPdf" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-400 text-emerald-300 hover:text-[#0a0a0d] border border-emerald-400/35 transition">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                  Simpan Laporan PDF
+                </button>
                 <button id="btnRmExportCsv" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3.5 py-2 rounded-xl bg-[#222230] hover:bg-[#2d2d40] text-zinc-100 border border-white/10 transition">
                   <i data-lucide="download" class="w-3.5 h-3.5 text-[#d8ff4f]"></i>
                   Unduh Laporan CSV
@@ -2898,6 +3175,105 @@
             <p class="text-[10px] text-zinc-500 leading-relaxed">
               Catatan: Hasil ini merupakan alat bantu skrining administratif kuantitatif (KLPCM) di perangkat lokal dan tidak menggantikan verifikasi klinis maupun audit resmi petugas PMIK/DPJP. Klik tombol status pada tiap item untuk konfirmasi manual.
             </p>
+          </div>
+        </section>
+
+        <!-- PANEL 16: ATUR HALAMAN PDF (PUTAR / URUTKAN / HAPUS / DUPLIKAT) -->
+        <section id="toolPanelOrganizePdf" class="tool-panel hidden bento-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i data-lucide="layout-grid" class="w-4 h-4 text-amber-300"></i>
+                Atur Halaman PDF (Putar, Urutkan &amp; Hapus)
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Perbaiki halaman scan yang miring, geser urutan halaman, duplikat, atau buang halaman kosong — 100% lokal di browser.</p>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 shrink-0">0% Upload · Visual</span>
+          </div>
+
+          <div class="studio-input rounded-2xl p-3 flex flex-wrap items-center gap-3">
+            <label for="orgPdfInput" class="cursor-pointer shrink-0 bg-amber-300 hover:bg-white text-[#0a0a0d] font-bold text-xs px-4 py-2 rounded-full transition">
+              Pilih File PDF
+            </label>
+            <input id="orgPdfInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+            <span id="orgPdfFileName" class="text-xs text-zinc-400 truncate flex-1">Belum ada file PDF dipilih</span>
+            <span id="orgPdfCountBadge" class="hidden text-[11px] font-mono-code px-2.5 py-1 rounded-full bg-[#181822] text-amber-300 border border-amber-300/30">0 hal</span>
+          </div>
+
+          <div id="orgPdfToolbar" class="hidden flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#111118] border border-[#242430] p-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnOrgRotateAllRight" type="button" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-[#1c1c28] hover:bg-amber-300 hover:text-[#0a0a0d] text-zinc-200 border border-white/10 transition">↻ Putar Semua 90°</button>
+              <button id="btnOrgReverseOrder" type="button" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-[#1c1c28] hover:bg-[#a8dcff] hover:text-[#0a0a0d] text-zinc-200 border border-white/10 transition">⇄ Balik Urutan</button>
+              <button id="btnOrgRestoreAll" type="button" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-[#1c1c28] hover:bg-emerald-400 hover:text-[#0a0a0d] text-zinc-200 border border-white/10 transition">↺ Reset Semua</button>
+            </div>
+            <button id="btnRunOrgPdf" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-300 hover:brightness-105 text-[#0a0a0d] text-xs font-extrabold transition">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              Simpan Perubahan PDF
+            </button>
+          </div>
+
+          <div id="orgPdfGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+
+          <div id="orgPdfResult" class="hidden rounded-2xl bg-[#111116] border border-amber-300/40 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-white">Susunan PDF baru siap diunduh!</p>
+              <p id="orgPdfStats" class="text-[11px] text-zinc-400 font-mono-code mt-0.5"></p>
+            </div>
+            <a id="orgPdfDownload" href="#" download="pdf_teratur_qithlab.pdf" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-300 text-[#0a0a0d] text-xs font-extrabold hover:brightness-105 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Unduh PDF Baru
+            </a>
+            <div class="ql-chain-bar w-full">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Lanjut ke:</span>
+              <button type="button" data-chain-src="organize-pdf" data-chain-target="compress-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-[#ffa575] hover:text-[#0a0a0d] text-[#ffa575] border border-[#ffa575]/30 transition">Kompres PDF →</button>
+              <button type="button" data-chain-src="organize-pdf" data-chain-target="sign-pdf" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-cyan-300 hover:text-[#0a0a0d] text-cyan-300 border border-cyan-300/30 transition">Tanda Tangan →</button>
+              <button type="button" data-chain-src="organize-pdf" data-chain-target="rekam-medis" class="ql-chain-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1c1c26] hover:bg-emerald-400 hover:text-[#0a0a0d] text-emerald-300 border border-emerald-400/30 transition">Cek Rekam Medis →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 17: HAPUS METADATA / SANITIZE PDF & FOTO -->
+        <section id="toolPanelSanitizeMeta" class="tool-panel hidden bento-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-cyan-300"></i>
+                Hapus Metadata Tersembunyi (Sanitize PDF &amp; Foto)
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Bersihkan jejak nama penulis, aplikasi pembuat, tanggal edit pada PDF, serta data EXIF / lokasi GPS kamera pada foto sebelum dibagikan.</p>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 shrink-0">Privasi Maksimal</span>
+          </div>
+
+          <div class="studio-input rounded-2xl p-3 flex flex-wrap items-center gap-3">
+            <label for="sanMetaInput" class="cursor-pointer shrink-0 bg-cyan-300 hover:bg-white text-[#0a0a0d] font-bold text-xs px-4 py-2 rounded-full transition">
+              Pilih PDF atau Foto
+            </label>
+            <input id="sanMetaInput" type="file" accept="application/pdf,.pdf,image/*" class="hidden" />
+            <span id="sanMetaFileName" class="text-xs text-zinc-400 truncate flex-1">Mendukung PDF, JPG, PNG, dan WebP</span>
+          </div>
+
+          <div id="sanMetaInspectBox" class="hidden rounded-2xl bg-[#111118] border border-[#242430] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-extrabold text-cyan-300">Jejak Metadata yang Ditemukan</p>
+              <span id="sanMetaTypeBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/30"></span>
+            </div>
+            <div id="sanMetaList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
+            <button id="btnRunSanitizeMeta" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-300 hover:brightness-105 text-[#0a0a0d] text-xs font-extrabold transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Bersihkan Semua Metadata Sekarang
+            </button>
+          </div>
+
+          <div id="sanMetaResult" class="hidden rounded-2xl bg-[#111116] border border-cyan-300/40 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-white">File bersih tanpa metadata siap diunduh!</p>
+              <p id="sanMetaStats" class="text-[11px] text-zinc-400 font-mono-code mt-0.5"></p>
+            </div>
+            <a id="sanMetaDownload" href="#" download="file_bersih_qithlab" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-300 text-[#0a0a0d] text-xs font-extrabold hover:brightness-105 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Unduh File Bersih
+            </a>
           </div>
         </section>
 
@@ -3690,8 +4066,11 @@
         'qr-gen': document.getElementById('toolPanelQrGen'),
         'sensor-blur': document.getElementById('toolPanelSensorBlur'),
         'audio-trim': document.getElementById('toolPanelAudioTrim'),
-        'rekam-medis': document.getElementById('toolPanelRekamMedis')
+        'rekam-medis': document.getElementById('toolPanelRekamMedis'),
+        'organize-pdf': document.getElementById('toolPanelOrganizePdf'),
+        'sanitize-meta': document.getElementById('toolPanelSanitizeMeta')
       };
+      let currentActiveToolId = 'compress-pdf';
 
       function showStudioView(targetId) {
         const wasHidden = viewStudioEl && viewStudioEl.classList.contains('hidden');
@@ -3705,6 +4084,11 @@
           }
         }
         toolNavButtons.forEach((b) => b.classList.remove('active'));
+        try {
+          if (window.location.hash && window.location.hash.startsWith('#tool=') && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
         if (targetId) {
           const targetEl = document.getElementById(targetId);
           if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3727,9 +4111,16 @@
             ? 'tool-pill-btn text-xs font-bold px-4 py-2 rounded-full bg-[#d8ff4f] text-[#0a0a0d] transition'
             : 'tool-pill-btn text-xs font-bold px-4 py-2 rounded-full bg-[#18181f] text-zinc-300 border border-[#282834] hover:text-white transition';
         });
+        currentActiveToolId = tabId;
         Object.entries(toolPanelMap).forEach(([k, panel]) => {
           if (panel) panel.classList.toggle('hidden', k !== tabId);
         });
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#tool=' + encodeURIComponent(tabId));
+          }
+        } catch (_) {}
+        if (typeof window.__qlSyncPinUi === 'function') window.__qlSyncPinUi();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.lucide) lucide.createIcons();
       }
@@ -9030,6 +9421,7 @@ TOPIK & DURASI VIDEO SAYA:
             pdfCompressBar.style.width = '100%';
             pdfCompressPercent.textContent = '100%';
             const baseName = pdfCompressFile.name.replace(/\.pdf$/i, '');
+            window.__qlLastCompressPdf = { blob, name: `${baseName}_kompres.pdf` };
             setElementBlobUrl(pdfCompressDownload, 'href', blob);
             pdfCompressDownload.download = `${baseName}_kompres.pdf`;
 
@@ -9363,8 +9755,12 @@ TOPIK & DURASI VIDEO SAYA:
             const url = setElementBlobUrl(imgCompressDownload, 'href', blob);
             const ext = mime === 'image/webp' ? 'webp' : (mime === 'image/png' ? 'png' : 'jpg');
             const base = imgCompressFile.name.replace(/\.[^.]+$/, '');
+            window.__qlLastCompressImg = { blob, name: `${base}_kompres.${ext}` };
             imgCompressPreview.src = url;
             imgCompressDownload.download = `${base}_kompres.${ext}`;
+            if (typeof window.__qlUpdateImgCompBa === 'function') {
+              window.__qlUpdateImgCompBa(imgCompressFile, url);
+            }
             const savedPct = Math.max(0, Math.round((1 - blob.size / imgCompressFile.size) * 100));
             imgCompressStats.textContent = `${formatBytesLocal(imgCompressFile.size)} -> ${formatBytesLocal(blob.size)} (hemat ${savedPct}% · ${w}x${h})`;
             imgCompressResult.classList.remove('hidden');
@@ -10243,10 +10639,13 @@ TOPIK & DURASI VIDEO SAYA:
         const base = (rmbgFile?.name || 'foto').replace(/\.[^.]+$/, '');
         rmbgPreviewCanvas.toBlob((blob) => {
           if (!blob) return;
-          setElementBlobUrl(rmbgDownloadBtn, 'href', blob);
+          const outUrl = setElementBlobUrl(rmbgDownloadBtn, 'href', blob);
           rmbgDownloadBtn.download = `${base}_nobg.${ext}`;
           rmbgResultStats.textContent = `${w}x${h} px · ${ext.toUpperCase()} · ${formatBytesLocal(blob.size)}`;
           rmbgResultWrap.classList.remove('hidden');
+          if (typeof window.__qlUpdateRmbgBa === 'function' && rmbgFile) {
+            window.__qlUpdateRmbgBa(rmbgFile, outUrl);
+          }
         }, mime, 0.92);
       }
 
@@ -12911,6 +13310,121 @@ TOPIK & DURASI VIDEO SAYA:
           showToast('Laporan CSV KLPCM diunduh.', 'success');
         });
 
+        const btnExportPdf = document.getElementById('btnRmExportPdf');
+        if (btnExportPdf) {
+          btnExportPdf.addEventListener('click', async () => {
+            if (!rmLastResults.length) {
+              showToast('Analisis berkas terlebih dahulu sebelum membuat laporan PDF.', 'info');
+              return;
+            }
+            if (!window.PDFLib) {
+              showToast('Pustaka PDF belum siap.', 'error');
+              return;
+            }
+            try {
+              const mask = maskPrivacyEl && maskPrivacyEl.checked;
+              const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+              const pdfDoc = await PDFDocument.create();
+              const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
+              const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+              const cleanAscii = (s) => String(s || '').replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
+              const wrapText = (text, maxChars) => {
+                const words = cleanAscii(text).split(' ');
+                const out = [];
+                let cur = '';
+                for (const w of words) {
+                  if ((cur + ' ' + w).trim().length > maxChars) {
+                    if (cur) out.push(cur);
+                    cur = w;
+                  } else {
+                    cur = (cur + ' ' + w).trim();
+                  }
+                }
+                if (cur) out.push(cur);
+                return out.length ? out : [''];
+              };
+
+              let page = pdfDoc.addPage([595.28, 841.89]);
+              let y = 800;
+              const marginX = 42;
+              const ensureSpace = (need) => {
+                if (y - need < 54) {
+                  page = pdfDoc.addPage([595.28, 841.89]);
+                  y = 800;
+                }
+              };
+
+              // Header Banner
+              page.drawRectangle({ x: marginX, y: y - 46, width: 511, height: 54, color: rgb(0.08, 0.1, 0.14) });
+              page.drawText('LAPORAN AUDIT KELENGKAPAN REKAM MEDIS (KLPCM)', { x: marginX + 14, y: y - 18, size: 12, font: fontBold, color: rgb(0.85, 1, 0.31) });
+              const dateStr = new Date().toISOString().slice(0, 10);
+              const completeCount = rmLastResults.filter((r) => r.status === 'complete').length;
+              const pct = rmLastResults.length ? Math.round((completeCount / rmLastResults.length) * 100) : 0;
+              page.drawText(`Tanggal Audit: ${dateStr}  |  Skor: ${pct}% (${completeCount}/${rmLastResults.length} elemen)  |  Mode Privasi: ${mask ? 'Sensor Aktif' : 'Normal'}`, { x: marginX + 14, y: y - 36, size: 8.5, font: fontReg, color: rgb(0.88, 0.9, 0.94) });
+              y -= 66;
+
+              if (rmLastAnomalies.length) {
+                ensureSpace(34 + rmLastAnomalies.length * 14);
+                page.drawText('PERINGATAN ANOMALI & CEK LOGIKA:', { x: marginX, y, size: 9.5, font: fontBold, color: rgb(0.75, 0.12, 0.22) });
+                y -= 14;
+                rmLastAnomalies.forEach((a) => {
+                  wrapText('- ' + a, 88).forEach((ln) => {
+                    ensureSpace(14);
+                    page.drawText(ln, { x: marginX + 6, y, size: 8.5, font: fontReg, color: rgb(0.45, 0.08, 0.14) });
+                    y -= 12;
+                  });
+                });
+                y -= 8;
+              }
+
+              // Table Header
+              ensureSpace(26);
+              page.drawRectangle({ x: marginX, y: y - 4, width: 511, height: 18, color: rgb(0.92, 0.94, 0.96) });
+              page.drawText('Komponen / Elemen', { x: marginX + 6, y: y + 1, size: 8.5, font: fontBold, color: rgb(0.1, 0.12, 0.18) });
+              page.drawText('Status', { x: marginX + 225, y: y + 1, size: 8.5, font: fontBold, color: rgb(0.1, 0.12, 0.18) });
+              page.drawText('Bukti / Catatan', { x: marginX + 310, y: y + 1, size: 8.5, font: fontBold, color: rgb(0.1, 0.12, 0.18) });
+              y -= 20;
+
+              rmLastResults.forEach((r) => {
+                const statusTxt = r.status === 'complete' ? 'LENGKAP' : (r.status === 'review' ? 'PERLU CEK' : 'KURANG');
+                const statusColor = r.status === 'complete' ? rgb(0.05, 0.5, 0.28) : (r.status === 'review' ? rgb(0.72, 0.45, 0.02) : rgb(0.76, 0.12, 0.22));
+                const evRaw = (mask && (r.id === 'nama_pasien' || r.id === 'no_rm' || r.id === 'no_sep')) ? '[Disensor]' : (r.evidence || r.note || '-');
+                const evLines = wrapText(evRaw, 38).slice(0, 2);
+                const lblLines = wrapText(r.label, 36).slice(0, 2);
+                const rowH = Math.max(evLines.length, lblLines.length) * 11 + 7;
+                ensureSpace(rowH + 4);
+                lblLines.forEach((ln, idx) => {
+                  page.drawText(ln, { x: marginX + 6, y: y - idx * 11, size: 8.2, font: fontBold, color: rgb(0.12, 0.14, 0.2) });
+                });
+                page.drawText(statusTxt, { x: marginX + 225, y, size: 8.2, font: fontBold, color: statusColor });
+                evLines.forEach((ln, idx) => {
+                  page.drawText(ln, { x: marginX + 310, y: y - idx * 11, size: 8, font: fontReg, color: rgb(0.28, 0.32, 0.38) });
+                });
+                page.drawLine({ start: { x: marginX, y: y - rowH + 5 }, end: { x: marginX + 511, y: y - rowH + 5 }, thickness: 0.4, color: rgb(0.86, 0.88, 0.91) });
+                y -= rowH;
+              });
+
+              ensureSpace(26);
+              y -= 10;
+              page.drawText('Dihasilkan 100% lokal di browser melalui QithLab (qithlab.my.id) - 0% data pasien dikirim ke server.', { x: marginX, y, size: 7.5, font: fontReg, color: rgb(0.45, 0.48, 0.54) });
+
+              const pdfBytes = await pdfDoc.save();
+              const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `laporan-audit-klpcm-${dateStr}.pdf`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+              showToast('Laporan Audit KLPCM (PDF) berhasil disimpan!', 'success');
+            } catch (err) {
+              showToast(`Gagal membuat laporan PDF: ${err.message}`, 'error');
+            }
+          });
+        }
+
         if (btnExportBatchCsv) {
           btnExportBatchCsv.addEventListener('click', () => {
             if (!rmBatchRecords.length) return;
@@ -12975,6 +13489,898 @@ TOPIK & DURASI VIDEO SAYA:
           btn.addEventListener('click', () => {
             const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
             applyTheme(cur === 'light' ? 'dark' : 'light', true);
+          });
+        }
+      })();
+
+      // =========================================================
+      // PRO UPGRADE SUITE:
+      // 1) Organize PDF (Tool #16)
+      // 2) Sanitize Metadata PDF & Foto (Tool #17)
+      // 3) Before/After Comparison Sliders
+      // 4) File Chaining + Global Smart Drag & Drop
+      // 5) Command Palette (Ctrl+K) + Pin Favorit + Deep-Link Hash
+      // 6) Live Offline/Online Trust Pill & Uji 0% Upload Modal
+      // =========================================================
+      (function initQithLabProSuite() {
+        const TOOL_CATALOG = [
+          { id: 'compress-pdf', label: 'Kompres PDF', desc: 'Kecilkan ukuran file PDF hingga target KB', keywords: 'kompres pdf kecilkan ukuran cpns' },
+          { id: 'merge-pdf', label: 'Gabung PDF', desc: 'Satukan beberapa PDF jadi satu berkas', keywords: 'gabung merge pdf satukan' },
+          { id: 'split-pdf', label: 'Pisah PDF', desc: 'Ambil halaman tertentu dari PDF', keywords: 'pisah split extract halaman pdf' },
+          { id: 'organize-pdf', label: 'Atur Halaman PDF', desc: 'Putar 90°, geser urutan, duplikat, atau hapus halaman PDF', keywords: 'atur halaman putar rotate urutkan hapus duplikat organize pdf' },
+          { id: 'sanitize-meta', label: 'Hapus Metadata', desc: 'Bersihkan EXIF/GPS foto & jejak penulis/editor PDF', keywords: 'hapus metadata sanitize exif gps privasi pdf foto' },
+          { id: 'img-to-pdf', label: 'Gambar ke PDF', desc: 'Ubah kumpulan foto JPG/PNG jadi PDF', keywords: 'gambar foto ke pdf convert' },
+          { id: 'compress-img', label: 'Kompres Gambar', desc: 'Kecilkan JPG/PNG/WebP + pembanding sebelum/sesudah', keywords: 'kompres gambar foto jpg png webp ukuran' },
+          { id: 'scan-pdf', label: 'Scan PDF', desc: 'Scan dokumen dari kamera/galeri ke PDF rapi', keywords: 'scan dokumen kamera pdf' },
+          { id: 'watermark-img', label: 'Watermark KTP/Foto', desc: 'Beri teks pengaman di KTP & dokumen penting', keywords: 'watermark ktp foto pengaman' },
+          { id: 'sign-pdf', label: 'Tanda Tangan PDF', desc: 'Bubuhkan tanda tangan langsung di PDF', keywords: 'tanda tangan sign ttd pdf' },
+          { id: 'pdf-to-img', label: 'PDF ke Gambar', desc: 'Ubah halaman PDF menjadi gambar JPG/PNG', keywords: 'pdf ke gambar jpg png' },
+          { id: 'remove-bg', label: 'Hapus Background', desc: 'Hapus/ganti latar belakang pas foto secara instan', keywords: 'hapus background latar belakang pas foto merah biru' },
+          { id: 'pas-foto', label: 'Crop Pas Foto', desc: 'Potong ukuran 3x4, 4x6, 2x3 siap cetak', keywords: 'crop pas foto 3x4 4x6' },
+          { id: 'qr-gen', label: 'Buat QR Code', desc: 'Generate QR Code link, teks, atau Wi-Fi', keywords: 'qr code barcode' },
+          { id: 'sensor-blur', label: 'Sensor / Blur Data', desc: 'Blur NIK, rekening, atau wajah pada gambar', keywords: 'sensor blur tutup nik data' },
+          { id: 'audio-trim', label: 'Potong Audio / MP3', desc: 'Pangkas durasi rekaman atau musik lokal', keywords: 'potong audio mp3 wav trim' },
+          { id: 'rekam-medis', label: 'Cek Rekam Medis (KLPCM & BPJS)', desc: 'Audit kelengkapan resume medis, TTD/TTE, batch & laporan PDF', keywords: 'rekam medis klpcm bpjs sep icd pmik rumah sakit klinik audit' }
+        ];
+
+        function injectFilesToInput(inputEl, files) {
+          if (!inputEl || !files || !files.length) return false;
+          try {
+            const dt = new DataTransfer();
+            const list = Array.from(files);
+            if (!inputEl.multiple && list.length > 1) {
+              dt.items.add(list[0]);
+            } else {
+              list.forEach((f) => dt.items.add(f));
+            }
+            inputEl.files = dt.files;
+            inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+
+        const TOOL_INPUT_MAP = {
+          'compress-pdf': 'pdfCompressInput',
+          'merge-pdf': 'pdfMergeInput',
+          'split-pdf': 'pdfSplitInput',
+          'organize-pdf': 'orgPdfInput',
+          'sanitize-meta': 'sanMetaInput',
+          'img-to-pdf': 'imgToPdfInput',
+          'compress-img': 'imgCompressInput',
+          'scan-pdf': 'scanPdfGalleryInput',
+          'watermark-img': 'wmImgInput',
+          'sign-pdf': 'signPdfInput',
+          'pdf-to-img': 'pdfToImgInput',
+          'remove-bg': 'rmbgInput',
+          'pas-foto': 'pasFotoInput',
+          'sensor-blur': 'sensorBlurInput',
+          'audio-trim': 'audioTrimInput',
+          'rekam-medis': 'rmFileInput'
+        };
+
+        function sendFilesToTool(toolId, files) {
+          if (toolId === '__studio_zip__') {
+            showStudioView('topStage');
+            const first = files && files[0];
+            if (first && first.name && first.name.toLowerCase().endsWith('.json')) {
+              first.text().then((txt) => {
+                if (typeof loadProjectFromPastedCode === 'function') {
+                  loadProjectFromPastedCode(txt);
+                }
+              }).catch((err) => showToast(`Gagal membaca JSON: ${err.message}`, 'error'));
+              return;
+            }
+            const zipIn = document.getElementById('zipInput');
+            if (zipIn && injectFilesToInput(zipIn, files)) {
+              showToast('File proyek dimuat ke Studio Video 2D!', 'success');
+            }
+            return;
+          }
+          showToolView(toolId);
+          const inputId = TOOL_INPUT_MAP[toolId];
+          const inputEl = inputId ? document.getElementById(inputId) : null;
+          if (inputEl && injectFilesToInput(inputEl, files)) {
+            const meta = TOOL_CATALOG.find((t) => t.id === toolId);
+            showToast(`File diteruskan ke ${meta ? meta.label : toolId} (100% lokal di RAM).`, 'success');
+          }
+        }
+
+        // --- A. BEFORE / AFTER SLIDER ENGINE ---
+        function bindBeforeAfterSlider(stageId, afterClipId, dividerId, rangeId, ratioId) {
+          const stage = document.getElementById(stageId);
+          const clip = document.getElementById(afterClipId);
+          const div = document.getElementById(dividerId);
+          const range = document.getElementById(rangeId);
+          const ratioEl = ratioId ? document.getElementById(ratioId) : null;
+          if (!stage || !clip || !div || !range) return;
+
+          const setPct = (pct) => {
+            const clamped = Math.max(0, Math.min(100, Number(pct) || 50));
+            clip.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+            div.style.left = `${clamped}%`;
+            range.value = String(Math.round(clamped));
+            if (ratioEl) ratioEl.textContent = `${Math.round(clamped)}%`;
+          };
+
+          range.addEventListener('input', () => setPct(range.value));
+          let dragging = false;
+          const updateFromPointer = (clientX) => {
+            const rect = stage.getBoundingClientRect();
+            if (!rect.width) return;
+            const pct = ((clientX - rect.left) / rect.width) * 100;
+            setPct(pct);
+          };
+          stage.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+            updateFromPointer(e.clientX);
+          });
+          stage.addEventListener('pointermove', (e) => {
+            if (dragging) updateFromPointer(e.clientX);
+          });
+          stage.addEventListener('pointerup', () => { dragging = false; });
+          stage.addEventListener('pointercancel', () => { dragging = false; });
+          setPct(50);
+        }
+
+        bindBeforeAfterSlider('imgCompBaStage', 'imgCompBaAfterClip', 'imgCompBaDivider', 'imgCompBaRange', 'imgCompBaRatio');
+        bindBeforeAfterSlider('rmbgBaStage', 'rmbgBaAfterClip', 'rmbgBaDivider', 'rmbgBaRange', null);
+
+        let lastImgBeforeUrl = null;
+        window.__qlUpdateImgCompBa = function (origFile, afterUrl) {
+          const wrap = document.getElementById('imgCompBaContainer');
+          const beforeImg = document.getElementById('imgCompBaBefore');
+          const afterImg = document.getElementById('imgCompBaAfter');
+          if (!wrap || !beforeImg || !afterImg || !origFile) return;
+          if (lastImgBeforeUrl) { try { URL.revokeObjectURL(lastImgBeforeUrl); } catch (_) {} }
+          lastImgBeforeUrl = URL.createObjectURL(origFile);
+          beforeImg.src = lastImgBeforeUrl;
+          afterImg.src = afterUrl;
+          wrap.classList.remove('hidden');
+        };
+
+        let lastRmbgBeforeUrl = null;
+        window.__qlUpdateRmbgBa = function (origFile, afterUrl) {
+          const beforeImg = document.getElementById('rmbgBaBefore');
+          const afterImg = document.getElementById('rmbgBaAfter');
+          if (!beforeImg || !afterImg || !origFile) return;
+          if (lastRmbgBeforeUrl) { try { URL.revokeObjectURL(lastRmbgBeforeUrl); } catch (_) {} }
+          lastRmbgBeforeUrl = URL.createObjectURL(origFile);
+          beforeImg.src = lastRmbgBeforeUrl;
+          afterImg.src = afterUrl;
+        };
+
+        const btnRmbgToggleCompare = document.getElementById('btnRmbgToggleCompare');
+        const rmbgCanvasBox = document.getElementById('rmbgCanvasBox');
+        const rmbgBaBox = document.getElementById('rmbgBaBox');
+        if (btnRmbgToggleCompare && rmbgCanvasBox && rmbgBaBox) {
+          btnRmbgToggleCompare.addEventListener('click', () => {
+            const showCompare = rmbgBaBox.classList.contains('hidden');
+            rmbgBaBox.classList.toggle('hidden', !showCompare);
+            rmbgCanvasBox.classList.toggle('hidden', showCompare);
+            btnRmbgToggleCompare.textContent = showCompare ? 'Kembali ke Mode Ketuk Warna' : 'Bandingkan Sebelum/Sesudah ⇄';
+          });
+        }
+
+        // --- B. FILE CHAINING HANDLERS ---
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('.ql-chain-btn');
+          if (!btn) return;
+          const src = btn.getAttribute('data-chain-src');
+          const target = btn.getAttribute('data-chain-target');
+          const map = {
+            'compress-pdf': window.__qlLastCompressPdf,
+            'merge-pdf': window.__qlLastMergePdf,
+            'scan-pdf': window.__qlLastScanPdf,
+            'organize-pdf': window.__qlLastOrgPdf,
+            'compress-img': window.__qlLastCompressImg
+          };
+          const item = map[src];
+          if (!item || !item.blob) {
+            showToast('Belum ada file hasil untuk diteruskan.', 'info');
+            return;
+          }
+          const fileObj = new File([item.blob], item.name || 'hasil_qithlab.pdf', { type: item.blob.type || 'application/pdf' });
+          sendFilesToTool(target, [fileObj]);
+        });
+
+        // --- C. TOOL #16: ATUR HALAMAN PDF (ORGANIZE PDF) ---
+        const orgInput = document.getElementById('orgPdfInput');
+        const orgFileName = document.getElementById('orgPdfFileName');
+        const orgCountBadge = document.getElementById('orgPdfCountBadge');
+        const orgToolbar = document.getElementById('orgPdfToolbar');
+        const orgGrid = document.getElementById('orgPdfGrid');
+        const orgResult = document.getElementById('orgPdfResult');
+        const orgStats = document.getElementById('orgPdfStats');
+        const orgDownload = document.getElementById('orgPdfDownload');
+        const btnRunOrgPdf = document.getElementById('btnRunOrgPdf');
+        let orgSourceBytes = null;
+        let orgSourceName = 'dokumen.pdf';
+        let orgPagesState = []; // { origIndex, rotation, deleted, thumbUrl }
+        let orgInitialSnapshot = [];
+
+        function renderOrgGrid() {
+          if (!orgGrid) return;
+          orgGrid.innerHTML = '';
+          const activeCount = orgPagesState.filter((p) => !p.deleted).length;
+          if (orgCountBadge) {
+            orgCountBadge.textContent = `${activeCount} / ${orgPagesState.length} hal aktif`;
+            orgCountBadge.classList.remove('hidden');
+          }
+          orgPagesState.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = `ql-org-page-card rounded-2xl bg-[#111118] border border-[#262636] p-2.5 flex flex-col gap-2 ${p.deleted ? 'deleted' : ''}`;
+            card.innerHTML = `
+              <div class="flex items-center justify-between text-[10px] font-mono-code text-zinc-400">
+                <span class="font-bold text-white">#${idx + 1} (Asli ${p.origIndex + 1})</span>
+                <span class="text-amber-300">${p.rotation}°</span>
+              </div>
+              <div class="aspect-[3/4] rounded-xl bg-[#0a0a0f] border border-white/10 overflow-hidden flex items-center justify-center p-1">
+                <img src="${p.thumbUrl}" alt="Halaman ${idx + 1}" class="max-w-full max-h-full object-contain transition-transform duration-150" style="transform: rotate(${p.rotation}deg);" />
+              </div>
+              <div class="grid grid-cols-5 gap-1">
+                <button type="button" data-org-act="left" data-org-idx="${idx}" title="Geser kiri" class="py-1 rounded-lg bg-[#1d1d29] hover:bg-zinc-700 text-zinc-200 text-[11px] font-bold">←</button>
+                <button type="button" data-org-act="right" data-org-idx="${idx}" title="Geser kanan" class="py-1 rounded-lg bg-[#1d1d29] hover:bg-zinc-700 text-zinc-200 text-[11px] font-bold">→</button>
+                <button type="button" data-org-act="rot" data-org-idx="${idx}" title="Putar 90°" class="py-1 rounded-lg bg-[#1d1d29] hover:bg-amber-300 hover:text-[#0a0a0d] text-amber-300 text-[11px] font-bold">↻</button>
+                <button type="button" data-org-act="dup" data-org-idx="${idx}" title="Duplikat halaman" class="py-1 rounded-lg bg-[#1d1d29] hover:bg-[#a8dcff] hover:text-[#0a0a0d] text-[#a8dcff] text-[11px] font-bold">+</button>
+                <button type="button" data-org-act="del" data-org-idx="${idx}" title="${p.deleted ? 'Pulihkan' : 'Hapus'}" class="py-1 rounded-lg bg-[#1d1d29] hover:bg-rose-500 hover:text-white ${p.deleted ? 'text-emerald-300' : 'text-rose-400'} text-[11px] font-bold">${p.deleted ? '↺' : '✕'}</button>
+              </div>
+            `;
+            orgGrid.appendChild(card);
+          });
+        }
+
+        if (orgGrid) {
+          orgGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-org-act]');
+            if (!btn) return;
+            const act = btn.getAttribute('data-org-act');
+            const idx = Number(btn.getAttribute('data-org-idx'));
+            if (Number.isNaN(idx) || !orgPagesState[idx]) return;
+            if (act === 'left' && idx > 0) {
+              const tmp = orgPagesState[idx - 1];
+              orgPagesState[idx - 1] = orgPagesState[idx];
+              orgPagesState[idx] = tmp;
+            } else if (act === 'right' && idx < orgPagesState.length - 1) {
+              const tmp = orgPagesState[idx + 1];
+              orgPagesState[idx + 1] = orgPagesState[idx];
+              orgPagesState[idx] = tmp;
+            } else if (act === 'rot') {
+              orgPagesState[idx].rotation = (orgPagesState[idx].rotation + 90) % 360;
+            } else if (act === 'dup') {
+              orgPagesState.splice(idx + 1, 0, { ...orgPagesState[idx], deleted: false });
+            } else if (act === 'del') {
+              orgPagesState[idx].deleted = !orgPagesState[idx].deleted;
+            }
+            renderOrgGrid();
+          });
+        }
+
+        if (orgInput) {
+          orgInput.addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            if (!window.pdfjsLib) {
+              showToast('Mesin pratinjau PDF belum siap.', 'error');
+              return;
+            }
+            orgSourceName = f.name;
+            if (orgFileName) orgFileName.textContent = `${f.name} (${formatBytesLocal(f.size)}) — memuat pratinjau...`;
+            if (orgResult) orgResult.classList.add('hidden');
+            try {
+              const buf = await f.arrayBuffer();
+              orgSourceBytes = new Uint8Array(buf);
+              const pdf = await window.pdfjsLib.getDocument({ data: orgSourceBytes.slice() }).promise;
+              orgPagesState = [];
+              const maxThumb = Math.min(pdf.numPages, 80);
+              for (let i = 1; i <= maxThumb; i++) {
+                const page = await pdf.getPage(i);
+                const vp = page.getViewport({ scale: 0.42 });
+                const c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round(vp.width));
+                c.height = Math.max(1, Math.round(vp.height));
+                await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+                orgPagesState.push({ origIndex: i - 1, rotation: 0, deleted: false, thumbUrl: c.toDataURL('image/jpeg', 0.72) });
+              }
+              orgInitialSnapshot = orgPagesState.map((p) => ({ ...p }));
+              if (orgFileName) orgFileName.textContent = `${f.name} (${formatBytesLocal(f.size)})`;
+              if (orgToolbar) orgToolbar.classList.remove('hidden');
+              renderOrgGrid();
+              if (pdf.numPages > maxThumb) {
+                showToast(`Memuat ${maxThumb} halaman pertama dari total ${pdf.numPages} halaman agar RAM tetap ringan.`, 'info');
+              } else {
+                showToast(`Berhasil memuat ${orgPagesState.length} halaman PDF.`, 'success');
+              }
+            } catch (err) {
+              showToast(`Gagal membaca PDF: ${err.message}`, 'error');
+            }
+          });
+        }
+
+        const btnOrgRotateAll = document.getElementById('btnOrgRotateAllRight');
+        if (btnOrgRotateAll) {
+          btnOrgRotateAll.addEventListener('click', () => {
+            orgPagesState.forEach((p) => { if (!p.deleted) p.rotation = (p.rotation + 90) % 360; });
+            renderOrgGrid();
+          });
+        }
+        const btnOrgReverse = document.getElementById('btnOrgReverseOrder');
+        if (btnOrgReverse) {
+          btnOrgReverse.addEventListener('click', () => {
+            orgPagesState.reverse();
+            renderOrgGrid();
+          });
+        }
+        const btnOrgRestore = document.getElementById('btnOrgRestoreAll');
+        if (btnOrgRestore) {
+          btnOrgRestore.addEventListener('click', () => {
+            if (!orgInitialSnapshot.length) return;
+            orgPagesState = orgInitialSnapshot.map((p) => ({ ...p }));
+            renderOrgGrid();
+            showToast('Urutan, rotasi, dan duplikat halaman direset ke awal.', 'info');
+          });
+        }
+
+        if (btnRunOrgPdf) {
+          btnRunOrgPdf.addEventListener('click', async () => {
+            const kept = orgPagesState.filter((p) => !p.deleted);
+            if (!orgSourceBytes || !kept.length) {
+              showToast('Sisakan minimal 1 halaman aktif sebelum menyimpan.', 'error');
+              return;
+            }
+            btnRunOrgPdf.disabled = true;
+            try {
+              const { PDFDocument, degrees } = window.PDFLib;
+              const srcDoc = await PDFDocument.load(orgSourceBytes);
+              const outDoc = await PDFDocument.create();
+              for (const item of kept) {
+                const [copied] = await outDoc.copyPages(srcDoc, [item.origIndex]);
+                const baseRot = copied.getRotation ? (copied.getRotation().angle || 0) : 0;
+                if (item.rotation) copied.setRotation(degrees((baseRot + item.rotation) % 360));
+                outDoc.addPage(copied);
+              }
+              const outBytes = await outDoc.save();
+              const blob = new Blob([outBytes], { type: 'application/pdf' });
+              const outName = orgSourceName.replace(/\.pdf$/i, '') + '_teratur.pdf';
+              window.__qlLastOrgPdf = { blob, name: outName };
+              setElementBlobUrl(orgDownload, 'href', blob);
+              orgDownload.download = outName;
+              if (orgStats) orgStats.textContent = `${kept.length} halaman aktif · ${formatBytesLocal(blob.size)}`;
+              if (orgResult) orgResult.classList.remove('hidden');
+              showToast('Susunan halaman PDF berhasil disimpan!', 'success');
+            } catch (err) {
+              showToast(`Gagal menyimpan PDF: ${err.message}`, 'error');
+            } finally {
+              btnRunOrgPdf.disabled = false;
+            }
+          });
+        }
+
+        // --- D. TOOL #17: HAPUS METADATA / SANITIZE (PDF & FOTO) ---
+        const sanInput = document.getElementById('sanMetaInput');
+        const sanFileName = document.getElementById('sanMetaFileName');
+        const sanInspectBox = document.getElementById('sanMetaInspectBox');
+        const sanTypeBadge = document.getElementById('sanMetaTypeBadge');
+        const sanList = document.getElementById('sanMetaList');
+        const btnRunSan = document.getElementById('btnRunSanitizeMeta');
+        const sanResult = document.getElementById('sanMetaResult');
+        const sanStats = document.getElementById('sanMetaStats');
+        const sanDownload = document.getElementById('sanMetaDownload');
+        let sanFile = null;
+        let sanMode = null; // 'pdf' | 'image'
+
+        function renderMetaCards(entries) {
+          if (!sanList) return;
+          sanList.innerHTML = entries.map(([k, v]) => `
+            <div class="rounded-xl bg-[#181822] border border-[#262636] px-3 py-2">
+              <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">${k}</p>
+              <p class="text-xs text-zinc-200 font-mono-code truncate mt-0.5">${String(v || 'Kosong / Tidak ada').replace(/</g, '&lt;')}</p>
+            </div>
+          `).join('');
+        }
+
+        if (sanInput) {
+          sanInput.addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            sanFile = f;
+            if (sanResult) sanResult.classList.add('hidden');
+            if (sanFileName) sanFileName.textContent = `${f.name} (${formatBytesLocal(f.size)})`;
+            const isPdf = f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf');
+            sanMode = isPdf ? 'pdf' : 'image';
+            if (sanTypeBadge) sanTypeBadge.textContent = isPdf ? 'Dokumen PDF' : 'Gambar / Foto';
+            try {
+              if (isPdf && window.PDFLib) {
+                const bytes = await f.arrayBuffer();
+                const doc = await window.PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+                renderMetaCards([
+                  ['Judul (Title)', doc.getTitle() || '-'],
+                  ['Penulis (Author)', doc.getAuthor() || '-'],
+                  ['Aplikasi Pembuat (Creator)', doc.getCreator() || '-'],
+                  ['Mesin PDF (Producer)', doc.getProducer() || '-'],
+                  ['Subjek / Kata Kunci', [doc.getSubject(), doc.getKeywords()].filter(Boolean).join(' · ') || '-'],
+                  ['Jumlah Halaman', `${doc.getPageCount()} halaman`]
+                ]);
+              } else {
+                const imgEl = await loadImageFromBlob(f);
+                renderMetaCards([
+                  ['Nama Berkas Asli', f.name],
+                  ['Format & Ukuran', `${f.type || 'image'} · ${formatBytesLocal(f.size)}`],
+                  ['Dimensi Piksel', `${imgEl.naturalWidth || imgEl.width} × ${imgEl.naturalHeight || imgEl.height} px`],
+                  ['Data EXIF / GPS / Kamera', 'Akan dibersihkan total melalui re-encode kanvas lokal']
+                ]);
+              }
+              if (sanInspectBox) sanInspectBox.classList.remove('hidden');
+            } catch (err) {
+              showToast(`Gagal membaca metadata: ${err.message}`, 'error');
+            }
+          });
+        }
+
+        if (btnRunSan) {
+          btnRunSan.addEventListener('click', async () => {
+            if (!sanFile) return;
+            btnRunSan.disabled = true;
+            try {
+              let outBlob = null;
+              let outName = '';
+              if (sanMode === 'pdf') {
+                const bytes = await sanFile.arrayBuffer();
+                const srcDoc = await window.PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+                const cleanDoc = await window.PDFLib.PDFDocument.create();
+                const copied = await cleanDoc.copyPages(srcDoc, srcDoc.getPageIndices());
+                copied.forEach((p) => cleanDoc.addPage(p));
+                cleanDoc.setTitle('');
+                cleanDoc.setAuthor('');
+                cleanDoc.setSubject('');
+                cleanDoc.setCreator('');
+                cleanDoc.setProducer('');
+                cleanDoc.setKeywords([]);
+                const outBytes = await cleanDoc.save();
+                outBlob = new Blob([outBytes], { type: 'application/pdf' });
+                outName = sanFile.name.replace(/\.pdf$/i, '') + '_bersih.pdf';
+              } else {
+                const imgEl = await loadImageFromBlob(sanFile);
+                const c = document.createElement('canvas');
+                c.width = imgEl.naturalWidth || imgEl.width;
+                c.height = imgEl.naturalHeight || imgEl.height;
+                const ctx = c.getContext('2d');
+                const isPng = sanFile.type === 'image/png';
+                if (!isPng) {
+                  ctx.fillStyle = '#ffffff';
+                  ctx.fillRect(0, 0, c.width, c.height);
+                }
+                ctx.drawImage(imgEl, 0, 0);
+                const outMime = isPng ? 'image/png' : 'image/jpeg';
+                outBlob = await new Promise((res) => c.toBlob(res, outMime, 0.94));
+                const ext = isPng ? 'png' : 'jpg';
+                outName = sanFile.name.replace(/\.[^.]+$/, '') + `_bersih.${ext}`;
+              }
+              if (!outBlob) throw new Error('Gagal menghasilkan file bersih.');
+              setElementBlobUrl(sanDownload, 'href', outBlob);
+              sanDownload.download = outName;
+              if (sanStats) sanStats.textContent = `${formatBytesLocal(sanFile.size)} → ${formatBytesLocal(outBlob.size)} · Semua jejak metadata dihapus`;
+              if (sanResult) sanResult.classList.remove('hidden');
+              showToast('Metadata berhasil dibersihkan total!', 'success');
+            } catch (err) {
+              showToast(`Gagal membersihkan metadata: ${err.message}`, 'error');
+            } finally {
+              btnRunSan.disabled = false;
+            }
+          });
+        }
+
+        // --- E. PIN ALAT FAVORIT & DEEP-LINK URL HASH ---
+        const PIN_KEY = 'qithlab_pinned_tools_v1';
+        let pinnedIds = [];
+        try {
+          const raw = localStorage.getItem(PIN_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) pinnedIds = parsed.filter((id) => TOOL_CATALOG.some((t) => t.id === id));
+          }
+        } catch (_) {}
+
+        function savePins() {
+          try { localStorage.setItem(PIN_KEY, JSON.stringify(pinnedIds)); } catch (_) {}
+        }
+
+        function renderPinnedSidebar() {
+          const sec = document.getElementById('qlPinnedSection');
+          const list = document.getElementById('qlPinnedList');
+          if (!sec || !list) return;
+          if (!pinnedIds.length) {
+            sec.classList.add('hidden');
+            list.innerHTML = '';
+            return;
+          }
+          sec.classList.remove('hidden');
+          list.innerHTML = pinnedIds.map((id) => {
+            const meta = TOOL_CATALOG.find((t) => t.id === id);
+            if (!meta) return '';
+            return `<button type="button" data-pinned-jump="${id}" class="nav-item w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-left">
+              <span class="truncate">★ ${meta.label}</span>
+            </button>`;
+          }).join('');
+        }
+
+        const pinnedListEl = document.getElementById('qlPinnedList');
+        if (pinnedListEl) {
+          pinnedListEl.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-pinned-jump]');
+            if (!b) return;
+            showToolView(b.getAttribute('data-pinned-jump'));
+            closeSidebar();
+          });
+        }
+
+        const btnPinActive = document.getElementById('qlPinActiveToolBtn');
+        const pinActiveLabel = document.getElementById('qlPinActiveLabel');
+        window.__qlSyncPinUi = function () {
+          if (!btnPinActive || !pinActiveLabel) return;
+          const isPinned = pinnedIds.includes(currentActiveToolId);
+          pinActiveLabel.textContent = isPinned ? 'Dipin ★' : 'Pin Favorit';
+          btnPinActive.classList.toggle('border-amber-300/60', isPinned);
+          btnPinActive.classList.toggle('text-amber-300', isPinned);
+        };
+
+        if (btnPinActive) {
+          btnPinActive.addEventListener('click', () => {
+            const idx = pinnedIds.indexOf(currentActiveToolId);
+            if (idx >= 0) {
+              pinnedIds.splice(idx, 1);
+              showToast('Alat dilepas dari favorit.', 'info');
+            } else {
+              pinnedIds.unshift(currentActiveToolId);
+              if (pinnedIds.length > 6) pinnedIds = pinnedIds.slice(0, 6);
+              showToast('Alat dipin ke bagian atas sidebar!', 'success');
+            }
+            savePins();
+            renderPinnedSidebar();
+            window.__qlSyncPinUi();
+          });
+        }
+
+        const btnCopyToolLink = document.getElementById('qlCopyToolLinkBtn');
+        if (btnCopyToolLink) {
+          btnCopyToolLink.addEventListener('click', () => {
+            const base = (window.location.origin && window.location.origin !== 'null' && !window.location.hostname.includes('googleusercontent'))
+              ? window.location.origin + window.location.pathname
+              : 'https://qithlab.my.id/';
+            const fullUrl = `${base}#tool=${encodeURIComponent(currentActiveToolId)}`;
+            const fallbackCopy = () => {
+              const ta = document.createElement('textarea');
+              ta.value = fullUrl;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (_) {}
+              ta.remove();
+              showToast(`Link alat disalin: #tool=${currentActiveToolId}`, 'success');
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(fullUrl).then(() => {
+                showToast(`Link langsung alat disalin!`, 'success');
+              }).catch(fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          });
+        }
+
+        renderPinnedSidebar();
+        window.__qlSyncPinUi();
+
+        // Deep-link on initial load (#tool=rekam-medis, #rekam-medis, etc.)
+        function applyHashDeepLink() {
+          const h = (window.location.hash || '').replace(/^#/, '');
+          if (!h) return;
+          const id = h.startsWith('tool=') ? decodeURIComponent(h.slice(5)) : decodeURIComponent(h);
+          if (toolPanelMap[id]) showToolView(id);
+        }
+        applyHashDeepLink();
+        window.addEventListener('hashchange', applyHashDeepLink);
+
+        // --- F. COMMAND PALETTE (Ctrl+K / Cmd+K) ---
+        const cmdModal = document.getElementById('qlCmdModal');
+        const cmdInput = document.getElementById('qlCmdInput');
+        const cmdList = document.getElementById('qlCmdList');
+        const btnOpenCmd = document.getElementById('btnOpenCmdPalette');
+        let cmdFiltered = [];
+        let cmdSelectedIdx = 0;
+
+        const CMD_ACTIONS = [
+          ...TOOL_CATALOG.map((t) => ({
+            title: t.label,
+            desc: t.desc,
+            badge: 'ALAT',
+            keywords: `${t.label} ${t.desc} ${t.keywords}`.toLowerCase(),
+            run: () => showToolView(t.id)
+          })),
+          {
+            title: 'Studio Video 2D',
+            desc: 'Kembali ke halaman utama render video 9:16',
+            badge: 'STUDIO',
+            keywords: 'studio video render mp4 2d utama home',
+            run: () => showStudioView('topStage')
+          },
+          {
+            title: 'Galeri 20 Gaya Video',
+            desc: 'Buka pratinjau langsung semua 20 tema visual Kreatorlab',
+            badge: 'STUDIO',
+            keywords: 'galeri gaya style tema visual video',
+            run: () => { const b = document.getElementById('navGallery'); if (b) b.click(); }
+          },
+          {
+            title: 'Ganti Tema Gelap / Terang',
+            desc: 'Ubah tampilan QithLab antara Mode Gelap dan Mode Terang',
+            badge: 'AKSI',
+            keywords: 'tema gelap terang light dark mode sakelar',
+            run: () => { const b = document.getElementById('btnThemeToggle'); if (b) b.click(); }
+          },
+          {
+            title: 'Uji Bukti 0% Upload & Status Offline',
+            desc: 'Lihat status Service Worker PWA dan cara cek privasi 0 byte',
+            badge: 'PRIVASI',
+            keywords: 'offline privasi pwa bukti 0 upload aman',
+            run: () => openZeroUploadModal()
+          },
+          {
+            title: 'Panduan & Tutorial Lengkap',
+            desc: 'Buka panduan pemakaian semua fitur QithLab',
+            badge: 'BANTUAN',
+            keywords: 'tutorial panduan cara pakai bantuan',
+            run: () => { if (typeof openTutorialModal === 'function') openTutorialModal(); }
+          }
+        ];
+
+        function renderCmdList() {
+          if (!cmdList) return;
+          const q = (cmdInput ? cmdInput.value : '').trim().toLowerCase();
+          cmdFiltered = q
+            ? CMD_ACTIONS.filter((a) => a.keywords.includes(q) || a.title.toLowerCase().includes(q))
+            : CMD_ACTIONS;
+          if (cmdSelectedIdx >= cmdFiltered.length) cmdSelectedIdx = 0;
+          if (!cmdFiltered.length) {
+            cmdList.innerHTML = '<div class="px-4 py-6 text-center text-xs text-zinc-500">Tidak ada alat yang cocok. Coba kata kunci lain.</div>';
+            return;
+          }
+          cmdList.innerHTML = cmdFiltered.map((item, i) => `
+            <button type="button" data-cmd-idx="${i}" class="ql-cmd-item ${i === cmdSelectedIdx ? 'active' : ''} w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-left transition">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">${item.title}</p>
+                <p class="text-[11px] text-zinc-400 truncate">${item.desc}</p>
+              </div>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1a1a24] text-zinc-300 border border-white/10 shrink-0">${item.badge}</span>
+            </button>
+          `).join('');
+          const actEl = cmdList.querySelector('.ql-cmd-item.active');
+          if (actEl && typeof actEl.scrollIntoView === 'function') {
+            actEl.scrollIntoView({ block: 'nearest' });
+          }
+        }
+
+        function openCmdPalette() {
+          if (!cmdModal) return;
+          cmdModal.classList.remove('hidden');
+          cmdModal.classList.add('flex');
+          cmdSelectedIdx = 0;
+          if (cmdInput) { cmdInput.value = ''; setTimeout(() => cmdInput.focus(), 20); }
+          renderCmdList();
+        }
+        function closeCmdPalette() {
+          if (!cmdModal) return;
+          cmdModal.classList.add('hidden');
+          cmdModal.classList.remove('flex');
+        }
+
+        if (btnOpenCmd) btnOpenCmd.addEventListener('click', openCmdPalette);
+        if (cmdModal) {
+          cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmdPalette(); });
+        }
+        if (cmdInput) {
+          cmdInput.addEventListener('input', () => { cmdSelectedIdx = 0; renderCmdList(); });
+          cmdInput.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              cmdSelectedIdx = (cmdSelectedIdx + 1) % Math.max(1, cmdFiltered.length);
+              renderCmdList();
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              cmdSelectedIdx = (cmdSelectedIdx - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length);
+              renderCmdList();
+            } else if (e.key === 'Enter' && cmdFiltered[cmdSelectedIdx]) {
+              e.preventDefault();
+              const act = cmdFiltered[cmdSelectedIdx];
+              closeCmdPalette();
+              act.run();
+            }
+          });
+        }
+        if (cmdList) {
+          cmdList.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-cmd-idx]');
+            if (!b) return;
+            const act = cmdFiltered[Number(b.getAttribute('data-cmd-idx'))];
+            closeCmdPalette();
+            if (act) act.run();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (cmdModal && !cmdModal.classList.contains('hidden')) closeCmdPalette();
+            else openCmdPalette();
+          } else if (e.key === 'Escape') {
+            if (cmdModal && !cmdModal.classList.contains('hidden')) closeCmdPalette();
+            if (dropModal && !dropModal.classList.contains('hidden')) closeDropPicker();
+            if (zeroModal && !zeroModal.classList.contains('hidden')) closeZeroUploadModal();
+          }
+        });
+
+        // --- G. GLOBAL SMART DRAG & DROP ANYWHERE ---
+        const dropOverlay = document.getElementById('qlGlobalDropOverlay');
+        const dropModal = document.getElementById('qlDropPickerModal');
+        const dropMeta = document.getElementById('qlDropPickerMeta');
+        const dropOptions = document.getElementById('qlDropPickerOptions');
+        const btnCloseDrop = document.getElementById('btnCloseDropPicker');
+        let dragDepth = 0;
+        let pendingDroppedFiles = [];
+
+        function closeDropPicker() {
+          if (!dropModal) return;
+          dropModal.classList.add('hidden');
+          dropModal.classList.remove('flex');
+        }
+        if (btnCloseDrop) btnCloseDrop.addEventListener('click', closeDropPicker);
+        if (dropModal) dropModal.addEventListener('click', (e) => { if (e.target === dropModal) closeDropPicker(); });
+
+        function openDropPicker(files) {
+          if (!dropModal || !dropOptions || !files || !files.length) return;
+          pendingDroppedFiles = Array.from(files);
+          const first = pendingDroppedFiles[0];
+          const totalBytes = pendingDroppedFiles.reduce((s, f) => s + (f.size || 0), 0);
+          if (dropMeta) {
+            dropMeta.textContent = pendingDroppedFiles.length > 1
+              ? `${pendingDroppedFiles.length} file (${formatBytesLocal(totalBytes)})`
+              : `${first.name} (${formatBytesLocal(first.size)})`;
+          }
+          const nameLow = (first.name || '').toLowerCase();
+          const typeLow = (first.type || '').toLowerCase();
+          let choices = [];
+          if (typeLow.includes('pdf') || nameLow.endsWith('.pdf')) {
+            choices = [
+              ['rekam-medis', 'Cek Rekam Medis (KLPCM)', 'Audit kelengkapan & TTD'],
+              ['compress-pdf', 'Kompres PDF', 'Kecilkan ukuran file'],
+              ['organize-pdf', 'Atur Halaman PDF', 'Putar, urutkan, atau hapus hal'],
+              ['merge-pdf', 'Gabung PDF', 'Satukan beberapa PDF'],
+              ['sign-pdf', 'Tanda Tangan PDF', 'Bubuhkan TTD langsung'],
+              ['pdf-to-img', 'PDF ke Gambar', 'Konversi ke JPG/PNG'],
+              ['sanitize-meta', 'Hapus Metadata PDF', 'Bersihkan jejak dokumen']
+            ];
+          } else if (typeLow.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif)$/.test(nameLow)) {
+            choices = [
+              ['compress-img', 'Kompres Gambar', 'Kecilkan + slider bandingkan'],
+              ['remove-bg', 'Hapus Background', 'Latar transparan / merah / biru'],
+              ['watermark-img', 'Watermark KTP/Foto', 'Beri teks pengaman'],
+              ['pas-foto', 'Crop Pas Foto', 'Ukuran 3x4 / 4x6'],
+              ['sensor-blur', 'Sensor / Blur Data', 'Tutup NIK atau wajah'],
+              ['img-to-pdf', 'Gambar ke PDF', 'Gabung foto jadi PDF'],
+              ['sanitize-meta', 'Hapus Metadata Foto', 'Bersihkan EXIF & GPS']
+            ];
+          } else if (typeLow.startsWith('audio/') || /\.(mp3|wav|m4a|ogg)$/.test(nameLow)) {
+            choices = [['audio-trim', 'Potong Audio / MP3', 'Pangkas durasi audio lokal']];
+          } else if (nameLow.endsWith('.zip') || nameLow.endsWith('.json')) {
+            choices = [['__studio_zip__', 'Muat ke Studio Video 2D', 'Render proyek .zip / .json']];
+          } else {
+            choices = [['rekam-medis', 'Cek Rekam Medis (Teks)', 'Skrining teks dokumen']];
+          }
+          dropOptions.innerHTML = choices.map(([id, title, sub]) => `
+            <button type="button" data-drop-tool="${id}" class="rounded-xl bg-[#151520] hover:bg-[#d8ff4f] hover:text-[#0a0a0d] border border-[#282838] p-3 text-left transition group">
+              <p class="text-xs font-extrabold text-white group-hover:text-[#0a0a0d]">${title}</p>
+              <p class="text-[10px] text-zinc-400 group-hover:text-[#0a0a0d]/80 mt-0.5">${sub}</p>
+            </button>
+          `).join('');
+          dropModal.classList.remove('hidden');
+          dropModal.classList.add('flex');
+        }
+
+        if (dropOptions) {
+          dropOptions.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-drop-tool]');
+            if (!b) return;
+            const id = b.getAttribute('data-drop-tool');
+            const files = pendingDroppedFiles.slice();
+            closeDropPicker();
+            sendFilesToTool(id, files);
+          });
+        }
+
+        window.addEventListener('dragenter', (e) => {
+          if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes('Files')) return;
+          e.preventDefault();
+          dragDepth++;
+          if (dropOverlay) { dropOverlay.classList.remove('hidden'); dropOverlay.classList.add('flex'); }
+        });
+        window.addEventListener('dragover', (e) => {
+          if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes('Files')) return;
+          e.preventDefault();
+        });
+        function hideDragOverlay() {
+          dragDepth = 0;
+          if (dropOverlay) { dropOverlay.classList.add('hidden'); dropOverlay.classList.remove('flex'); }
+        }
+        window.addEventListener('dragleave', (e) => {
+          dragDepth = Math.max(0, dragDepth - 1);
+          if (dragDepth === 0 || !e.relatedTarget) hideDragOverlay();
+        });
+        window.addEventListener('dragend', hideDragOverlay);
+        window.addEventListener('blur', hideDragOverlay);
+        window.addEventListener('drop', (e) => {
+          if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+          e.preventDefault();
+          dragDepth = 0;
+          if (dropOverlay) { dropOverlay.classList.add('hidden'); dropOverlay.classList.remove('flex'); }
+          // Skip picker if user dropped directly inside a dedicated dropzone
+          if (e.target && e.target.closest && e.target.closest('#dropZone, #rmDropZone')) return;
+          openDropPicker(e.dataTransfer.files);
+        });
+
+        // --- H. LIVE OFFLINE / ONLINE TRUST PILL & ZERO-UPLOAD MODAL ---
+        const netPill = document.getElementById('qlNetStatusPill');
+        const netDot = document.getElementById('qlNetDot');
+        const netLabel = document.getElementById('qlNetLabel');
+        const zeroModal = document.getElementById('qlZeroUploadModal');
+        const zeroStatusLine = document.getElementById('qlZeroUploadStatusLine');
+        const swCacheStatus = document.getElementById('qlSwCacheStatus');
+        const btnCloseZero = document.getElementById('btnCloseZeroUpload');
+        const btnModalInstall = document.getElementById('btnModalInstallPwa');
+
+        function updateNetStatusUi() {
+          const online = navigator.onLine !== false;
+          if (netLabel) netLabel.textContent = online ? 'Siap Offline' : 'Mode Offline Aktif';
+          if (netDot) {
+            netDot.className = online
+              ? 'w-2 h-2 rounded-full bg-emerald-400'
+              : 'w-2 h-2 rounded-full bg-[#d8ff4f] animate-pulse';
+          }
+          if (zeroStatusLine) {
+            zeroStatusLine.textContent = online
+              ? 'Online · Seluruh 17 alat tetap memproses 100% lokal di perangkat Anda'
+              : 'Anda sedang OFFLINE — seluruh alat tetap berjalan 100% normal tanpa internet!';
+          }
+        }
+        updateNetStatusUi();
+        window.addEventListener('online', () => { updateNetStatusUi(); showToast('Koneksi kembali online.', 'info'); });
+        window.addEventListener('offline', () => { updateNetStatusUi(); showToast('Mode Offline Aktif — seluruh alat QithLab tetap berjalan 100% normal!', 'success'); });
+
+        function openZeroUploadModal() {
+          if (!zeroModal) return;
+          updateNetStatusUi();
+          if (swCacheStatus) {
+            const hasSw = ('serviceWorker' in navigator) && navigator.serviceWorker.controller;
+            swCacheStatus.textContent = hasSw ? 'Service Worker: Aktif (Cache Offline Siap)' : 'Mode Lokal: 0% Upload ke Server';
+          }
+          if (btnModalInstall) {
+            btnModalInstall.classList.toggle('hidden', !deferredInstallPrompt);
+          }
+          zeroModal.classList.remove('hidden');
+          zeroModal.classList.add('flex');
+          if (window.lucide) lucide.createIcons();
+        }
+        function closeZeroUploadModal() {
+          if (!zeroModal) return;
+          zeroModal.classList.add('hidden');
+          zeroModal.classList.remove('flex');
+        }
+        if (netPill) netPill.addEventListener('click', openZeroUploadModal);
+        if (btnCloseZero) btnCloseZero.addEventListener('click', closeZeroUploadModal);
+        if (zeroModal) zeroModal.addEventListener('click', (e) => { if (e.target === zeroModal) closeZeroUploadModal(); });
+        if (btnModalInstall) {
+          btnModalInstall.addEventListener('click', () => {
+            closeZeroUploadModal();
+            if (btnInstallPwa) btnInstallPwa.click();
           });
         }
       })();
@@ -13255,8 +14661,86 @@ TOPIK & DURASI VIDEO SAYA:
         if (btnFallback) btnFallback.addEventListener('click', switchToCanvasDemo);
         if (btnTryCanvas) btnTryCanvas.addEventListener('click', switchToCanvasDemo);
       }
+
     })();
   </script>
+
+  <!-- COMMAND PALETTE MODAL (Ctrl+K / Cmd+K) -->
+  <div id="qlCmdModal" class="fixed inset-0 z-[80] hidden items-start justify-center bg-black/75 backdrop-blur-sm p-4 pt-16 sm:pt-24">
+    <div class="bento-card max-w-xl w-full overflow-hidden shadow-2xl border border-[#2f2f40]">
+      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-[#242432]">
+        <i data-lucide="search" class="w-4 h-4 text-[#d8ff4f] shrink-0"></i>
+        <input id="qlCmdInput" type="text" autocomplete="off" placeholder="Cari alat (misal: rekam medis, kompres, atur halaman, metadata, tema)..." class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none" />
+        <kbd class="text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-[#15151f] border border-[#2c2c3c] text-zinc-400 shrink-0">ESC</kbd>
+      </div>
+      <div id="qlCmdList" class="max-h-[58vh] overflow-y-auto p-2 space-y-1"></div>
+      <div class="px-4 py-2 border-t border-[#222230] bg-[#101016] flex items-center justify-between text-[10px] text-zinc-500">
+        <span>Gunakan ↑ ↓ untuk memilih, Enter untuk buka</span>
+        <span class="font-mono-code text-[#d8ff4f]">17 Alat · 100% Lokal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL SMART DRAG & DROP OVERLAY -->
+  <div id="qlGlobalDropOverlay" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/80 backdrop-blur-md p-6 pointer-events-none">
+    <div class="max-w-md w-full rounded-[28px] border-2 border-dashed border-[#d8ff4f] bg-[#12121a]/95 p-8 text-center space-y-3 shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#d8ff4f]/15 border border-[#d8ff4f]/40 flex items-center justify-center text-[#d8ff4f]">
+        <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-lg font-black text-white">Jatuhkan File di Sini</h3>
+      <p class="text-xs text-zinc-300 leading-relaxed">QithLab akan otomatis mendeteksi jenis file (PDF, Gambar, Audio, atau ZIP) dan menawarkan alat terbaik — <strong class="text-[#d8ff4f]">0% upload ke server</strong>.</p>
+    </div>
+  </div>
+
+  <!-- SMART FILE DROP ACTION PICKER MODAL -->
+  <div id="qlDropPickerModal" class="fixed inset-0 z-[86] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bento-card max-w-lg w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#d8ff4f]">Smart File Drop · 100% Lokal</p>
+          <h3 id="qlDropPickerTitle" class="text-sm font-extrabold text-white mt-0.5">Mau diapakan file ini?</h3>
+          <p id="qlDropPickerMeta" class="text-[11px] font-mono-code text-zinc-400 mt-0.5 truncate"></p>
+        </div>
+        <button id="btnCloseDropPicker" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#242430] hover:bg-zinc-700 text-zinc-300 transition">Tutup</button>
+      </div>
+      <div id="qlDropPickerOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ZERO-UPLOAD TRUST PROOF & OFFLINE PWA MODAL -->
+  <div id="qlZeroUploadModal" class="fixed inset-0 z-[82] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bento-card max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300 shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Status Offline &amp; Bukti 0% Upload</h3>
+            <p id="qlZeroUploadStatusLine" class="text-[11px] text-emerald-300 font-semibold">Memeriksa status jaringan...</p>
+          </div>
+        </div>
+        <button id="btnCloseZeroUpload" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#242430] hover:bg-zinc-700 text-zinc-300 transition">Tutup</button>
+      </div>
+
+      <div class="rounded-2xl bg-[#111118] border border-[#242432] p-4 space-y-2.5 text-xs text-zinc-300 leading-relaxed">
+        <p class="font-bold text-white">Cara membuktikan sendiri bahwa QithLab 100% tanpa upload:</p>
+        <ol class="list-decimal pl-4 space-y-1.5 text-[11px]">
+          <li><strong class="text-[#d8ff4f]">Uji Matikan Wi-Fi / Mode Pesawat:</strong> Putuskan internet di HP atau PC Anda sekarang, lalu coba kompres PDF, cek Rekam Medis, atau hapus metadata. Semua tetap berjalan normal.</li>
+          <li><strong class="text-[#a8dcff]">Cek Tab Network (PC):</strong> Tekan <kbd class="px-1 py-0.5 rounded bg-[#1d1d29] font-mono-code">F12</kbd> → buka tab <strong>Network</strong> → proses dokumen Anda. Akan terlihat <strong>0 byte</strong> file yang dikirim keluar.</li>
+          <li><strong class="text-emerald-300">RAM Otomatis Bersih:</strong> Tidak ada database, tidak ada akun, tidak ada pelacak. Saat tab ditutup, memori file langsung dikosongkan.</li>
+        </ol>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <span id="qlSwCacheStatus" class="text-[11px] font-mono-code text-zinc-400">Service Worker: mengecek...</span>
+        <button id="btnModalInstallPwa" type="button" class="hidden inline-flex items-center gap-1.5 text-xs font-extrabold px-4 py-2 rounded-xl bg-[#d8ff4f] text-[#0a0a0d] hover:brightness-105 transition">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          Install App ke Perangkat
+        </button>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>
